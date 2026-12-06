@@ -27,10 +27,15 @@ on:
       - 'settings.gradle'
   workflow_dispatch:
 
+concurrency:
+  group: android-ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: Build APKs
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
         with:
@@ -52,16 +57,18 @@ jobs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v5
+        with:
+          cache-read-only: false
 
       - name: Build Release APK
         if: github.event_name != 'pull_request'
         env:
           SKETCHUB_API_KEY: ${{ secrets.SKETCHUB_API_KEY }}
-        run: gradle assembleRelease
+        run: ./gradlew assembleRelease --build-cache --parallel --stacktrace
 
       - name: Build Debug APK
         if: github.event_name == 'pull_request'
-        run: gradle assembleDebug
+        run: ./gradlew assembleDebug --build-cache --parallel --stacktrace
 
       - name: Set short SHA
         id: set_sha
