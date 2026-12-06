@@ -7,19 +7,16 @@ import java.util.zip.ZipOutputStream
  */
 tasks.register('createMockGoogleServices') {
     doLast {
+        def rootFile = file("google-services.json")
         def secrets = System.getenv("GOOGLE_SERVICES_JSON")
         if (secrets != null && !secrets.trim().isEmpty()) {
-            new File("$projectDir/google-services.json").text = secrets
+            rootFile.text = secrets
             return
         }
-        def rootMockFile = file("google-services.json")
-        if (rootMockFile.exists() && rootMockFile.length() == 0) {
-            rootMockFile.delete()
+        if (rootFile.exists() && rootFile.length() > 0) {
+            return
         }
-        def mockFile = file("src/debug/google-services.json")
-        if (!mockFile.exists()) {
-            mockFile.parentFile.mkdirs()
-            def mockContent = """{
+        def mockContent = """{
   "project_info": {
     "project_number": "123456789000",
     "firebase_url": "https://mock-project-default-rtdb.firebaseio.com",
@@ -49,12 +46,17 @@ tasks.register('createMockGoogleServices') {
   ],
   "configuration_version": "1"
 }"""
-            mockFile.text = mockContent
-        }
+        rootFile.text = mockContent
     }
 }
 
 preBuild.dependsOn createMockGoogleServices
+
+tasks.configureEach { task ->
+    if (task.name.startsWith("process") && task.name.endsWith("GoogleServices")) {
+        task.dependsOn createMockGoogleServices
+    }
+}
 
 /**
  * Strips embedded .dex entries from bundletool.jar to prevent R8 bytecode collision errors.
