@@ -1,8 +1,11 @@
-def secrets = System.getenv("GOOGLE_SERVICES_JSON")
-
 apply plugin: "com.android.application"
 apply plugin: "com.google.gms.google-services"
 apply plugin: "com.google.firebase.crashlytics"
+
+def googleServicesJson = System.getenv("GOOGLE_SERVICES_JSON")
+def googleServicesFile = file("google-services.json")
+def hasRealGoogleServices = (googleServicesJson != null && !googleServicesJson.trim().isEmpty()) ||
+        (googleServicesFile.exists() && !googleServicesFile.text.contains('"project_id": "mock-project"'))
 
 android {
     compileSdk = 37
@@ -31,6 +34,9 @@ android {
             minifyEnabled = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.debug
+            firebaseCrashlytics {
+                mappingFileUploadEnabled = hasRealGoogleServices
+            }
         }
     }
 
