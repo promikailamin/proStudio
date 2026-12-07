@@ -793,6 +793,47 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         if (fProgress != null) {
             fProgress.stop();
         }
+
+        syncExternalSourceChanges();
+    }
+
+    private void syncExternalSourceChanges() {
+        try {
+            if (sc_id == null) return;
+            pro.studio.project.sync.SourceFileSync sync = new pro.studio.project.sync.SourceFileSync(sc_id);
+            a.a.a.hC fileManager = DataManagerProvider.b(sc_id);
+            eC dataManager = DataManagerProvider.a(sc_id);
+            // Ensure plain source files exist (non-encrypted, editable by external tools)
+            if (q != null) {
+                sync.exportAll(q, fileManager, dataManager);
+            }
+            boolean changed = false;
+            for (ProjectFileBean activity : fileManager.b()) {
+                if (sync.syncLayoutIfChanged(activity.getXmlName())) {
+                    changed = true;
+                }
+                if (sync.syncJavaIfChanged(activity)) {
+                    changed = true;
+                }
+            }
+            for (ProjectFileBean custom : fileManager.c()) {
+                if (sync.syncLayoutIfChanged(custom.getXmlName())) {
+                    changed = true;
+                }
+            }
+            if (changed) {
+                runOnUiThread(() -> {
+                    try {
+                        if (viewPager != null && viewPager.getAdapter() != null) {
+                            viewPager.getAdapter().notifyDataSetChanged();
+                        }
+                        ProStudioUtil.toast("Updated layout from external source files");
+                    } catch (Exception ignored) {
+                    }
+                });
+            }
+        } catch (Exception ignored) {
+        }
     }
 
     @Override
