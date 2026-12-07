@@ -25,30 +25,30 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Map.Entry;
 
-import a.a.a.Cx;
+import a.a.a.RecentlyUsedStore;
 import a.a.a.Gx;
-import a.a.a.Kw;
-import a.a.a.Lw;
-import a.a.a.cC;
-import a.a.a.jC;
+import a.a.a.PropertyValueChangeListener;
+import a.a.a.PropertyValueChangedListener;
+import a.a.a.ViewHistoryManager;
+import a.a.a.DataManagerProvider;
 import a.a.a.UiUtils;
-import a.a.a.oq;
+import a.a.a.EventRegistry;
 import mod.hey.studios.project.ProjectSettings;
 import mod.pranav.viewbinding.ViewBindingBuilder;
 import pro.sketchware.R;
 
-public class ViewPropertyItems extends LinearLayout implements Kw, View.OnClickListener {
+public class ViewPropertyItems extends LinearLayout implements PropertyValueChangeListener, View.OnClickListener {
     private final boolean b = false;
     private final HashMap<String, View> f = new HashMap<>();
     private String sc_id;
     private ViewBean c;
-    private Lw d;
+    private PropertyValueChangedListener d;
     private ProjectFileBean e;
     private ProjectSettings settings;
 
     public ViewPropertyItems(Context var1) {
         super(var1);
-        Cx.a().a(var1);
+        RecentlyUsedStore.a().a(var1);
     }
 
     private void setupViews() {
@@ -261,7 +261,7 @@ public class ViewPropertyItems extends LinearLayout implements Kw, View.OnClickL
         sc_id = scId;
         boolean isSameView = c != null && c.id.equals(bean.id);
         c = bean;
-        Cx.a().b(c.getClassInfo().getClassName());
+        RecentlyUsedStore.a().b(c.getClassInfo().getClassName());
 
         // Always remove views to clear empty-state labels or stale items
         removeAllViews();
@@ -288,12 +288,12 @@ public class ViewPropertyItems extends LinearLayout implements Kw, View.OnClickL
 
     @Override
     public void a(String var1, Object var2) {
-        Cx.a().a(c.getClassInfo().getClassName(), var1);
+        RecentlyUsedStore.a().a(c.getClassInfo().getClassName(), var1);
         if (d != null) {
             ViewBean cloned = c.clone();
             updateBeanFromUI(c);
             if (!b) {
-                cC.c(sc_id).a(e.getXmlName(), cloned, c.clone());
+                ViewHistoryManager.c(sc_id).a(e.getXmlName(), cloned, c.clone());
                 d.a(c);
             }
         }
@@ -310,7 +310,7 @@ public class ViewPropertyItems extends LinearLayout implements Kw, View.OnClickL
             f.put(key, propertyCustomViewItem);
         }
 
-        propertyCustomViewItem.setCustomView(jC.b(sc_id).c());
+        propertyCustomViewItem.setCustomView(DataManagerProvider.b(sc_id).c());
         propertyCustomViewItem.setValue(value);
 
         if (propertyCustomViewItem.getParent() == null) {
@@ -347,7 +347,7 @@ public class ViewPropertyItems extends LinearLayout implements Kw, View.OnClickL
     }
 
     public void save() {
-        Cx.a().b();
+        RecentlyUsedStore.a().b();
     }
 
     private void setupBasicAndLayoutProperties(ViewBean bean) {
@@ -566,7 +566,7 @@ public class ViewPropertyItems extends LinearLayout implements Kw, View.OnClickL
         params.gravity = Gravity.LEFT;
         setLayoutParams(params);
         setGravity(Gravity.LEFT);
-        ArrayList<String> items = Cx.a().a(bean.getClassInfo().getClassName());
+        ArrayList<String> items = RecentlyUsedStore.a().a(bean.getClassInfo().getClassName());
         if (items == null) {
             setupViews();
         } else {
@@ -609,7 +609,7 @@ public class ViewPropertyItems extends LinearLayout implements Kw, View.OnClickL
     }
 
     private void setupAttributes(String key, HashMap<String, String> value) {
-        ArrayList<ViewBean> viewBeans = jC.a(sc_id).d(e.getXmlName());
+        ArrayList<ViewBean> viewBeans = DataManagerProvider.a(sc_id).d(e.getXmlName());
         List<String> ids = new ArrayList<>();
         for (ViewBean bean : viewBeans) {
             if (!bean.id.equals(c.id) && bean.parent.equals(c.parent)) {
@@ -919,7 +919,7 @@ public class ViewPropertyItems extends LinearLayout implements Kw, View.OnClickL
 
         if (!bean.id.equals(bean.preId)) {
             boolean viewBinding = settings.getValue(ProjectSettings.SETTING_ENABLE_VIEWBINDING, "false").equals("true");
-            for (ViewBean viewBean : jC.a(sc_id).d(e.getXmlName())) {
+            for (ViewBean viewBean : DataManagerProvider.a(sc_id).d(e.getXmlName())) {
                 if (viewBean.parent.equals(bean.preId)) {
                     viewBean.parent = bean.id;
                 }
@@ -932,8 +932,8 @@ public class ViewPropertyItems extends LinearLayout implements Kw, View.OnClickL
                 // Rule: a key that is currently owned by another EventBean is never touched;
                 // any other <preId>_<...> key of this view (including events its converted
                 // widget class no longer offers, and legacy drawer raw-id keys) moves with it.
-                HashMap<String, ArrayList<BlockBean>> beanMap = jC.a(sc_id).b(e.getJavaName());
-                ArrayList<EventBean> eventBeans = jC.a(sc_id).g(e.getJavaName());
+                HashMap<String, ArrayList<BlockBean>> beanMap = DataManagerProvider.a(sc_id).b(e.getJavaName());
+                ArrayList<EventBean> eventBeans = DataManagerProvider.a(sc_id).g(e.getJavaName());
 
                 // Snapshot orphan candidates BEFORE the event pass moves keys: after the pass,
                 // a moved key (e.g. button_onClick -> button_new_onClick) would still start with
@@ -989,7 +989,7 @@ public class ViewPropertyItems extends LinearLayout implements Kw, View.OnClickL
                     events.add("onCreate_initializeLogic");
                 }
 
-                for (Pair<String, String> moreblocks : jC.a(sc_id).i(e.getJavaName())) {
+                for (Pair<String, String> moreblocks : DataManagerProvider.a(sc_id).i(e.getJavaName())) {
                     String key = moreblocks.first +
                             "_" +
                             "moreBlock";
@@ -998,7 +998,7 @@ public class ViewPropertyItems extends LinearLayout implements Kw, View.OnClickL
                     }
                 }
 
-                for (EventBean eventBean : jC.a(sc_id).g(e.getJavaName())) {
+                for (EventBean eventBean : DataManagerProvider.a(sc_id).g(e.getJavaName())) {
                     if (!eventBean.eventName.equals("onBindCustomView")) {
                         String eventKey = eventBean.getEventKey();
                         if (beanMap.containsKey(eventKey)) {
@@ -1031,8 +1031,8 @@ public class ViewPropertyItems extends LinearLayout implements Kw, View.OnClickL
             } else {
                 ArrayList<Pair<String, String>> viewBeanItems = new ArrayList<>();
 
-                for (ProjectFileBean projectFileBean : jC.b(sc_id).b()) {
-                    for (ViewBean viewBean : jC.a(sc_id).f(projectFileBean.getXmlName())) {
+                for (ProjectFileBean projectFileBean : DataManagerProvider.b(sc_id).b()) {
+                    for (ViewBean viewBean : DataManagerProvider.a(sc_id).f(projectFileBean.getXmlName())) {
                         if (viewBean.customView.equals(e.fileName)) {
                             String javaName = projectFileBean.getJavaName();
                             String key = viewBean.id +
@@ -1044,7 +1044,7 @@ public class ViewPropertyItems extends LinearLayout implements Kw, View.OnClickL
                 }
 
                 for (Pair<String, String> viewBean : viewBeanItems) {
-                    ArrayList<BlockBean> blockBeans = jC.a(sc_id).b(viewBean.first).get(viewBean.second);
+                    ArrayList<BlockBean> blockBeans = DataManagerProvider.a(sc_id).b(viewBean.first).get(viewBean.second);
                     if (blockBeans != null) {
                         for (BlockBean blockBean : blockBeans) {
                             Gx classInfo = blockBean.getClassInfo();
@@ -1068,19 +1068,19 @@ public class ViewPropertyItems extends LinearLayout implements Kw, View.OnClickL
         }
 
         if (bean.type == ViewBean.VIEW_TYPE_WIDGET_LISTVIEW) {
-            ViewBean viewBean = jC.a(sc_id).c(e.getXmlName(), bean.preId);
+            ViewBean viewBean = DataManagerProvider.a(sc_id).c(e.getXmlName(), bean.preId);
             String custom = bean.customView;
             if (custom != null && viewBean != null) {
                 String customView = viewBean.customView;
                 if (customView != null && !customView.equals(custom)) {
-                    ArrayList<EventBean> eventBeans = jC.a(sc_id).g(e.getJavaName());
+                    ArrayList<EventBean> eventBeans = DataManagerProvider.a(sc_id).g(e.getJavaName());
                     int size = eventBeans.size();
 
                     while (true) {
                         childCount = size - 1;
                         if (childCount < 0) {
                             if (bean.customView.isEmpty() || bean.customView.equals("none")) {
-                                Iterator<Entry<String, ArrayList<BlockBean>>> blocks = jC.a(sc_id).b(e.getJavaName()).entrySet().iterator();
+                                Iterator<Entry<String, ArrayList<BlockBean>>> blocks = DataManagerProvider.a(sc_id).b(e.getJavaName()).entrySet().iterator();
 
                                 while (blocks.hasNext()) {
                                     for (BlockBean blockBean : blocks.next().getValue()) {
@@ -1098,7 +1098,7 @@ public class ViewPropertyItems extends LinearLayout implements Kw, View.OnClickL
                         if (eventBean.targetId.equals(bean.id)) {
                             if (eventBean.eventName.equals("onBindCustomView")) {
                                 eventBeans.remove(eventBean);
-                                HashMap<String, ArrayList<BlockBean>> blocks = jC.a(sc_id).b(e.getJavaName());
+                                HashMap<String, ArrayList<BlockBean>> blocks = DataManagerProvider.a(sc_id).b(e.getJavaName());
                                 blocks.remove(eventBean.getEventKey());
                             }
                         }
@@ -1113,7 +1113,7 @@ public class ViewPropertyItems extends LinearLayout implements Kw, View.OnClickL
         this.settings = settings;
     }
 
-    public void setOnPropertyValueChangedListener(Lw listener) {
+    public void setOnPropertyValueChangedListener(PropertyValueChangedListener listener) {
         d = listener;
     }
 

@@ -76,7 +76,7 @@ import java.util.regex.Pattern;
 
 import a.a.a.Gx;
 import a.a.a.kC;
-import a.a.a.lC;
+import a.a.a.ProjectListManager;
 import a.a.a.ViewUtil;
 import a.a.a.wq;
 import a.a.a.MapUtils;
@@ -1430,7 +1430,7 @@ public class ViewPane extends RelativeLayout {
         stringsEditorManager.convertXmlStringsToListMap(FileUtil.readFileIfExist(filePath), stringsListMap);
 
         if (key.equals("@string/app_name") && !stringsEditorManager.isXmlStringsExist(stringsListMap, "app_name")) {
-            return MapUtils.c(lC.b(sc_id), "my_app_name");
+            return MapUtils.c(ProjectListManager.b(sc_id), "my_app_name");
         }
 
         for (HashMap<String, Object> map : stringsListMap) {

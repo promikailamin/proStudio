@@ -57,11 +57,11 @@ public class ViewEditorFragment extends BaseFragment {
                 }
 
                 if (data != null && data.getBooleanExtra("is_edit_image", false)) {
-                    for (ViewBean viewBean : jC.a(sc_id).d(projectFileBean.getXmlName())) {
+                    for (ViewBean viewBean : DataManagerProvider.a(sc_id).d(projectFileBean.getXmlName())) {
                         c(viewBean);
                     }
                     if (isFabEnabled) {
-                        c(jC.a(sc_id).h(projectFileBean.getXmlName()));
+                        c(DataManagerProvider.a(sc_id).h(projectFileBean.getXmlName()));
                     }
                 }
                 invalidateOptionsMenu();
@@ -77,10 +77,10 @@ public class ViewEditorFragment extends BaseFragment {
         widgetsCreatorManager = new WidgetsCreatorManager(this);
         viewEditor.widgetsCreatorManager = widgetsCreatorManager;
         viewProperty = requireActivity().findViewById(R.id.view_property);
-        viewProperty.setOnPropertyListener(new Iw() {
+        viewProperty.setOnPropertyListener(new PropertyClickListener() {
             @Override
             public void a() {
-                viewEditor.setFavoriteData(Rp.h().f());
+                viewEditor.setFavoriteData(WidgetCollectionManager.h().f());
             }
 
             @Override
@@ -101,7 +101,7 @@ public class ViewEditorFragment extends BaseFragment {
             SketchwareUtil.toast(Helper.getResString(R.string.common_word_deleted));
         });
         viewProperty.setOnPropertyMoved((viewBean, up) -> {
-            ArrayList<ViewBean> allViews = jC.a(sc_id).d(projectFileBean.getXmlName());
+            ArrayList<ViewBean> allViews = DataManagerProvider.a(sc_id).d(projectFileBean.getXmlName());
             ArrayList<ViewBean> siblings = new ArrayList<>();
             for(ViewBean child : allViews) {
                 if(child.parent != null && child.parent.equals(viewBean.parent)) {
@@ -131,8 +131,8 @@ public class ViewEditorFragment extends BaseFragment {
                 target.preParent = target.parent;
                 target.preParentType = target.parentType;
 
-                cC.c(sc_id).b(projectFileBean.getXmlName(), viewBean);
-                cC.c(sc_id).b(projectFileBean.getXmlName(), target);
+                ViewHistoryManager.c(sc_id).b(projectFileBean.getXmlName(), viewBean);
+                ViewHistoryManager.c(sc_id).b(projectFileBean.getXmlName(), target);
 
                 viewEditor.b(target, false);
                 viewEditor.a(viewEditor.b(viewBean, false), true);
@@ -147,7 +147,7 @@ public class ViewEditorFragment extends BaseFragment {
         });
         viewProperty.setOnEventClickListener(eventBean -> toLogicEditorActivity(eventBean.targetId, eventBean.eventName, eventBean.eventName));
         viewProperty.setOnPropertyTargetChangeListener(viewEditor::updateSelection);
-        viewEditor.setOnWidgetSelectedListener(new cy() {
+        viewEditor.setOnWidgetSelectedListener(new WidgetSelectedListener() {
             @Override
             public void a() {
                 n();
@@ -174,7 +174,7 @@ public class ViewEditorFragment extends BaseFragment {
         viewEditor.setOnDraggingListener(new DraggingListener() {
             @Override
             public boolean isAdmobEnabled() {
-                return jC.c(sc_id).b().isEnabled();
+                return DataManagerProvider.c(sc_id).b().isEnabled();
             }
 
             @Override
@@ -185,7 +185,7 @@ public class ViewEditorFragment extends BaseFragment {
 
             @Override
             public boolean isGoogleMapEnabled() {
-                return jC.c(sc_id).e().isEnabled();
+                return DataManagerProvider.c(sc_id).e().isEnabled();
             }
 
             @Override
@@ -195,7 +195,7 @@ public class ViewEditorFragment extends BaseFragment {
             }
         });
         viewEditor.setOnHistoryChangeListener(this::invalidateOptionsMenu);
-        viewEditor.setFavoriteData(Rp.h().f());
+        viewEditor.setFavoriteData(WidgetCollectionManager.h().f());
     }
 
     public void initialize(ProjectFileBean projectFileBean) {
@@ -217,9 +217,9 @@ public class ViewEditorFragment extends BaseFragment {
     private void a(String viewId) {
         ViewBean viewBean;
         if (viewId.equals("_fab")) {
-            viewBean = jC.a(sc_id).h(projectFileBean.getXmlName());
+            viewBean = DataManagerProvider.a(sc_id).h(projectFileBean.getXmlName());
         } else {
-            viewBean = jC.a(sc_id).c(projectFileBean.getXmlName(), viewId);
+            viewBean = DataManagerProvider.a(sc_id).c(projectFileBean.getXmlName(), viewId);
         }
         c(viewBean);
         viewProperty.e();
@@ -379,12 +379,12 @@ public class ViewEditorFragment extends BaseFragment {
 
     private void onRedo() {
         if (!isDragging) {
-            HistoryViewBean historyViewBean = cC.c(sc_id).h(projectFileBean.getXmlName());
+            HistoryViewBean historyViewBean = ViewHistoryManager.c(sc_id).h(projectFileBean.getXmlName());
             if (historyViewBean != null) {
                 int actionType = historyViewBean.getActionType();
                 if (actionType == HistoryViewBean.ACTION_TYPE_ADD) {
                     for (ViewBean viewBean : historyViewBean.getAddedData()) {
-                        jC.a(sc_id).a(projectFileBean.getXmlName(), viewBean);
+                        DataManagerProvider.a(sc_id).a(projectFileBean.getXmlName(), viewBean);
                     }
                     viewEditor.a(viewEditor.a(historyViewBean.getAddedData(), false), false);
                 } else if (actionType == HistoryViewBean.ACTION_TYPE_UPDATE) {
@@ -395,25 +395,25 @@ public class ViewEditorFragment extends BaseFragment {
                     }
 
                     if (currentUpdateData.id.equals("_fab")) {
-                        jC.a(sc_id).h(projectFileBean.getXmlName()).copy(currentUpdateData);
+                        DataManagerProvider.a(sc_id).h(projectFileBean.getXmlName()).copy(currentUpdateData);
                     } else {
-                        jC.a(sc_id).c(projectFileBean.getXmlName(), prevUpdateData.id).copy(currentUpdateData);
+                        DataManagerProvider.a(sc_id).c(projectFileBean.getXmlName(), prevUpdateData.id).copy(currentUpdateData);
                     }
 
                     viewEditor.a(viewEditor.e(currentUpdateData), false);
                 } else if (actionType == HistoryViewBean.ACTION_TYPE_REMOVE) {
                     for (ViewBean viewBean : historyViewBean.getRemovedData()) {
-                        jC.a(sc_id).a(projectFileBean, viewBean);
+                        DataManagerProvider.a(sc_id).a(projectFileBean, viewBean);
                     }
                     viewEditor.b(historyViewBean.getRemovedData(), false);
                     viewEditor.i();
                 } else if (actionType == HistoryViewBean.ACTION_TYPE_MOVE) {
                     ViewBean movedData = historyViewBean.getMovedData();
-                    ViewBean viewBean = jC.a(sc_id).c(projectFileBean.getXmlName(), movedData.id);
+                    ViewBean viewBean = DataManagerProvider.a(sc_id).c(projectFileBean.getXmlName(), movedData.id);
                     viewBean.copy(movedData);
                     viewEditor.a(viewEditor.b(viewBean, false), false);
                 } else if (actionType == HistoryViewBean.ACTION_TYPE_OVERRIDE) {
-                    jC.a(sc_id).c.put(projectFileBean.getXmlName(), historyViewBean.getAddedData());
+                    DataManagerProvider.a(sc_id).c.put(projectFileBean.getXmlName(), historyViewBean.getAddedData());
                     i();
                 }
             }
@@ -424,13 +424,13 @@ public class ViewEditorFragment extends BaseFragment {
     public void i() {
         invalidateOptionsMenu();
         if (projectFileBean != null) {
-            b(jC.a(sc_id).d(projectFileBean.getXmlName()));
-            a(jC.a(sc_id).h(projectFileBean.getXmlName()));
+            b(DataManagerProvider.a(sc_id).d(projectFileBean.getXmlName()));
+            a(DataManagerProvider.a(sc_id).h(projectFileBean.getXmlName()));
         }
     }
 
     public void j() {
-        viewEditor.setFavoriteData(Rp.h().f());
+        viewEditor.setFavoriteData(WidgetCollectionManager.h().f());
     }
 
     private void invalidateOptionsMenu() {
@@ -445,12 +445,12 @@ public class ViewEditorFragment extends BaseFragment {
 
     private void onUndo() {
         if (!isDragging) {
-            HistoryViewBean historyViewBean = cC.c(sc_id).i(projectFileBean.getXmlName());
+            HistoryViewBean historyViewBean = ViewHistoryManager.c(sc_id).i(projectFileBean.getXmlName());
             if (historyViewBean != null) {
                 int actionType = historyViewBean.getActionType();
                 if (actionType == HistoryViewBean.ACTION_TYPE_ADD) {
                     for (ViewBean view : historyViewBean.getAddedData()) {
-                        jC.a(sc_id).a(projectFileBean, view);
+                        DataManagerProvider.a(sc_id).a(projectFileBean, view);
                     }
                     viewEditor.b(historyViewBean.getAddedData(), false);
                     viewEditor.i();
@@ -461,19 +461,19 @@ public class ViewEditorFragment extends BaseFragment {
                         prevUpdateData.preId = currentUpdateData.id;
                     }
                     if (currentUpdateData.id.equals("_fab")) {
-                        jC.a(sc_id).h(projectFileBean.getXmlName()).copy(prevUpdateData);
+                        DataManagerProvider.a(sc_id).h(projectFileBean.getXmlName()).copy(prevUpdateData);
                     } else {
-                        jC.a(sc_id).c(projectFileBean.getXmlName(), currentUpdateData.id).copy(prevUpdateData);
+                        DataManagerProvider.a(sc_id).c(projectFileBean.getXmlName(), currentUpdateData.id).copy(prevUpdateData);
                     }
                     viewEditor.a(viewEditor.e(prevUpdateData), false);
                 } else if (actionType == HistoryViewBean.ACTION_TYPE_REMOVE) {
                     for (ViewBean view : historyViewBean.getRemovedData()) {
-                        jC.a(sc_id).a(projectFileBean.getXmlName(), view);
+                        DataManagerProvider.a(sc_id).a(projectFileBean.getXmlName(), view);
                     }
                     viewEditor.a(viewEditor.a(historyViewBean.getRemovedData(), false), false);
                 } else if (actionType == HistoryViewBean.ACTION_TYPE_MOVE) {
                     ViewBean movedData = historyViewBean.getMovedData();
-                    ViewBean viewBean = jC.a(sc_id).c(projectFileBean.getXmlName(), movedData.id);
+                    ViewBean viewBean = DataManagerProvider.a(sc_id).c(projectFileBean.getXmlName(), movedData.id);
                     viewBean.preIndex = movedData.index;
                     viewBean.index = movedData.preIndex;
                     viewBean.parent = movedData.preParent;
@@ -482,7 +482,7 @@ public class ViewEditorFragment extends BaseFragment {
                     viewBean.preParentType = movedData.parentType;
                     viewEditor.a(viewEditor.b(viewBean, false), false);
                 } else if (actionType == HistoryViewBean.ACTION_TYPE_OVERRIDE) {
-                    jC.a(sc_id).c.put(projectFileBean.getXmlName(), historyViewBean.getRemovedData());
+                    DataManagerProvider.a(sc_id).c.put(projectFileBean.getXmlName(), historyViewBean.getRemovedData());
                     i();
                 }
             }
@@ -491,10 +491,10 @@ public class ViewEditorFragment extends BaseFragment {
     }
 
     public void n() {
-        ArrayList<ViewBean> viewBeanArrayList = eC.a(jC.a(sc_id).d(projectFileBean.getXmlName()));
+        ArrayList<ViewBean> viewBeanArrayList = eC.a(DataManagerProvider.a(sc_id).d(projectFileBean.getXmlName()));
         ViewBean viewBean;
         if (projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_FAB)) {
-            viewBean = jC.a(sc_id).h(projectFileBean.getXmlName());
+            viewBean = DataManagerProvider.a(sc_id).h(projectFileBean.getXmlName());
         } else {
             viewBean = null;
         }
@@ -528,8 +528,8 @@ public class ViewEditorFragment extends BaseFragment {
         menu.findItem(R.id.menu_view_redo).setEnabled(false);
         menu.findItem(R.id.menu_view_undo).setEnabled(false);
         if (projectFileBean != null) {
-            menu.findItem(R.id.menu_view_redo).setEnabled(cC.c(sc_id).f(projectFileBean.getXmlName()));
-            menu.findItem(R.id.menu_view_undo).setEnabled(cC.c(sc_id).g(projectFileBean.getXmlName()));
+            menu.findItem(R.id.menu_view_redo).setEnabled(ViewHistoryManager.c(sc_id).f(projectFileBean.getXmlName()));
+            menu.findItem(R.id.menu_view_undo).setEnabled(ViewHistoryManager.c(sc_id).g(projectFileBean.getXmlName()));
         }
     }
 

@@ -40,8 +40,8 @@ import java.util.HashMap;
 import java.util.Objects;
 import java.util.concurrent.Executors;
 
-import a.a.a.HB;
-import a.a.a.iB;
+import a.a.a.UriUtils;
+import a.a.a.BitmapUtils;
 import a.a.a.wq;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
@@ -82,17 +82,17 @@ public class IconCreatorActivity extends BaseAppCompatActivity {
                 }
                 Uri uri = data.getData();
                 if (result.getResultCode() == RESULT_OK && uri != null) {
-                    String resolvedPath = HB.a(getApplicationContext(), uri);
+                    String resolvedPath = UriUtils.a(getApplicationContext(), uri);
                     if (resolvedPath == null) {
                         SketchwareUtil.toastError("Failed to resolve selected image");
                         return;
                     }
                     iconFilePath = resolvedPath;
                     appIconBitmap = null;
-                    Bitmap bitmap = iB.a(iconFilePath, 96, 96);
+                    Bitmap bitmap = BitmapUtils.a(iconFilePath, 96, 96);
                     try {
                         int attributeInt = new ExifInterface(iconFilePath).getAttributeInt("Orientation", -1);
-                        Bitmap newBitmap = iB.a(bitmap, attributeInt != 3 ? attributeInt != 6 ? attributeInt != 8 ? 0 : 270 : 90 : 180);
+                        Bitmap newBitmap = BitmapUtils.a(bitmap, attributeInt != 3 ? attributeInt != 6 ? attributeInt != 8 ? 0 : 270 : 90 : 180);
                         BitmapDrawable bd = new BitmapDrawable(getResources(), newBitmap);
                         binding.appIcoImg.setBackground(bd);
                     } catch (Exception ignored) {
@@ -128,7 +128,7 @@ public class IconCreatorActivity extends BaseAppCompatActivity {
                 }
                 Uri uri = data.getData();
                 if (result.getResultCode() == RESULT_OK && uri != null) {
-                    String resolvedPath = HB.a(getApplicationContext(), uri);
+                    String resolvedPath = UriUtils.a(getApplicationContext(), uri);
                     if (resolvedPath == null) {
                         SketchwareUtil.toastError("Failed to resolve selected image");
                         return;
@@ -441,10 +441,10 @@ public class IconCreatorActivity extends BaseAppCompatActivity {
 
     private void setAppIcoTexture(String texturesFilePath) {
         this.texturesFilePath = texturesFilePath;
-        Bitmap bitmap = iB.a(texturesFilePath, 96, 96);
+        Bitmap bitmap = BitmapUtils.a(texturesFilePath, 96, 96);
         try {
             int attributeInt = new ExifInterface(texturesFilePath).getAttributeInt("Orientation", -1);
-            Bitmap newBitmap = iB.a(bitmap, attributeInt != 3 ? attributeInt != 6 ? attributeInt != 8 ? 0 : 270 : 90 : 180);
+            Bitmap newBitmap = BitmapUtils.a(bitmap, attributeInt != 3 ? attributeInt != 6 ? attributeInt != 8 ? 0 : 270 : 90 : 180);
             binding.appIcoTexture.setPattern(newBitmap);
             selectedTextureType = 3;
         } catch (Exception ignored) {
@@ -793,10 +793,10 @@ public class IconCreatorActivity extends BaseAppCompatActivity {
         // Restore icon from app_icon.png
         String iconImgFilePath = baseDir() + "app_icon.png";
         if (FileUtil.isExistFile(iconImgFilePath)) {
-            Bitmap bitmap = iB.a(iconImgFilePath, 96, 96);
+            Bitmap bitmap = BitmapUtils.a(iconImgFilePath, 96, 96);
             try {
                 int attributeInt = new ExifInterface(iconImgFilePath).getAttributeInt("Orientation", -1);
-                Bitmap newBitmap = iB.a(bitmap, attributeInt != 3 ? attributeInt != 6 ? attributeInt != 8 ? 0 : 270 : 90 : 180);
+                Bitmap newBitmap = BitmapUtils.a(bitmap, attributeInt != 3 ? attributeInt != 6 ? attributeInt != 8 ? 0 : 270 : 90 : 180);
                 BitmapDrawable bd = new BitmapDrawable(getResources(), newBitmap);
                 binding.appIcoImg.setBackground(bd);
                 iconFilePath = iconImgFilePath;

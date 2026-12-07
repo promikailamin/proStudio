@@ -30,7 +30,7 @@ import java.io.File;
 import java.util.ArrayList;
 
 import a.a.a.UiUtils;
-import a.a.a.Op;
+import a.a.a.ImageCollectionManager;
 import a.a.a.BaseFragment;
 import a.a.a.wq;
 
@@ -71,7 +71,7 @@ public class CollectionImagesFragment extends BaseFragment implements View.OnCli
     private MaterialCardView layoutBtnImport;
 
     public void refreshData() {
-        collectionImages = Op.g().f();
+        collectionImages = ImageCollectionManager.g().f();
         adapter.notifyDataSetChanged();
         updateGuideVisibility();
     }

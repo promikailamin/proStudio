@@ -34,10 +34,10 @@ import java.util.HashMap;
 
 import a.a.a.DeviceUtils;
 import a.a.a.ToastUtil;
-import a.a.a.jC;
-import a.a.a.sq;
+import a.a.a.DataManagerProvider;
+import a.a.a.BlockPropertyConstants;
 import a.a.a.wq;
-import a.a.a.yq;
+import a.a.a.ProjectFilePaths;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
 import pro.sketchware.activities.resourceseditor.components.models.ColorModel;
@@ -72,7 +72,7 @@ public class ColorPickerDialog extends PopupWindow {
     private int m = -1;
     private boolean hasMaterialColors;
     private Material3LibraryManager material3LibraryManager;
-    private yq yq;
+    private ProjectFilePaths filePaths;
     private ColorsEditorManager colorsEditorManager;
 
     public ColorPickerDialog(Activity activity, int var3, boolean isTransparentColor, boolean isNoneColor) {
@@ -85,8 +85,8 @@ public class ColorPickerDialog extends PopupWindow {
         super(activity);
         binding = ColorPickerBinding.inflate(activity.getLayoutInflater());
         sc_id = scId;
-        yq = new yq(activity, sc_id);
-        yq.a(jC.c(sc_id), jC.b(sc_id), jC.a(sc_id), a.a.a.yq.ExportType.SOURCE_CODE_VIEWING);
+        filePaths = new ProjectFilePaths(activity, sc_id);
+        filePaths.a(DataManagerProvider.c(sc_id), DataManagerProvider.b(sc_id), DataManagerProvider.a(sc_id), a.a.a.ProjectFilePaths.ExportType.SOURCE_CODE_VIEWING);
         material3LibraryManager = new Material3LibraryManager(scId);
         colorsEditorManager = new ColorsEditorManager();
         hasMaterialColors = true;
@@ -459,60 +459,60 @@ public class ColorPickerDialog extends PopupWindow {
             colorList.add(new ColorBean("#FFF6F6F6", "colors.xml", "#212121", R.drawable.checked_grey_32));
         if (hasMaterialColors)
             colorList.add(new ColorBean("#FFF6F6F6", Helper.getResString(R.string.color_picker_material3_colors), "#212121", R.drawable.checked_grey_32));
-        colorList.add(sq.p[0]);
-        colorList.add(sq.q[0]);
-        colorList.add(sq.r[0]);
-        colorList.add(sq.s[0]);
-        colorList.add(sq.t[0]);
-        colorList.add(sq.u[0]);
-        colorList.add(sq.v[0]);
-        colorList.add(sq.w[0]);
-        colorList.add(sq.x[0]);
-        colorList.add(sq.y[0]);
-        colorList.add(sq.z[0]);
-        colorList.add(sq.A[0]);
-        colorList.add(sq.B[0]);
-        colorList.add(sq.C[0]);
-        colorList.add(sq.D[0]);
-        colorList.add(sq.E[0]);
-        colorList.add(sq.F[0]);
-        colorList.add(sq.G[0]);
-        colorList.add(sq.H[0]);
-        colorList.add(sq.I[0]);
-        colorList.add(sq.J[0]);
+        colorList.add(BlockPropertyConstants.p[0]);
+        colorList.add(BlockPropertyConstants.q[0]);
+        colorList.add(BlockPropertyConstants.r[0]);
+        colorList.add(BlockPropertyConstants.s[0]);
+        colorList.add(BlockPropertyConstants.t[0]);
+        colorList.add(BlockPropertyConstants.u[0]);
+        colorList.add(BlockPropertyConstants.v[0]);
+        colorList.add(BlockPropertyConstants.w[0]);
+        colorList.add(BlockPropertyConstants.x[0]);
+        colorList.add(BlockPropertyConstants.y[0]);
+        colorList.add(BlockPropertyConstants.z[0]);
+        colorList.add(BlockPropertyConstants.A[0]);
+        colorList.add(BlockPropertyConstants.B[0]);
+        colorList.add(BlockPropertyConstants.C[0]);
+        colorList.add(BlockPropertyConstants.D[0]);
+        colorList.add(BlockPropertyConstants.E[0]);
+        colorList.add(BlockPropertyConstants.F[0]);
+        colorList.add(BlockPropertyConstants.G[0]);
+        colorList.add(BlockPropertyConstants.H[0]);
+        colorList.add(BlockPropertyConstants.I[0]);
+        colorList.add(BlockPropertyConstants.J[0]);
         colorGroups.add(getSavedColorBeans());
         if (sc_id != null)
-            colorGroups.add(sq.p);
+            colorGroups.add(BlockPropertyConstants.p);
         if (hasMaterialColors)
-            colorGroups.add(sq.p);
-        colorGroups.add(sq.p);
-        colorGroups.add(sq.q);
-        colorGroups.add(sq.r);
-        colorGroups.add(sq.s);
-        colorGroups.add(sq.t);
-        colorGroups.add(sq.u);
-        colorGroups.add(sq.v);
-        colorGroups.add(sq.w);
-        colorGroups.add(sq.x);
-        colorGroups.add(sq.y);
-        colorGroups.add(sq.z);
-        colorGroups.add(sq.A);
-        colorGroups.add(sq.B);
-        colorGroups.add(sq.C);
-        colorGroups.add(sq.D);
-        colorGroups.add(sq.E);
-        colorGroups.add(sq.F);
-        colorGroups.add(sq.G);
-        colorGroups.add(sq.H);
-        colorGroups.add(sq.I);
-        colorGroups.add(sq.J);
+            colorGroups.add(BlockPropertyConstants.p);
+        colorGroups.add(BlockPropertyConstants.p);
+        colorGroups.add(BlockPropertyConstants.q);
+        colorGroups.add(BlockPropertyConstants.r);
+        colorGroups.add(BlockPropertyConstants.s);
+        colorGroups.add(BlockPropertyConstants.t);
+        colorGroups.add(BlockPropertyConstants.u);
+        colorGroups.add(BlockPropertyConstants.v);
+        colorGroups.add(BlockPropertyConstants.w);
+        colorGroups.add(BlockPropertyConstants.x);
+        colorGroups.add(BlockPropertyConstants.y);
+        colorGroups.add(BlockPropertyConstants.z);
+        colorGroups.add(BlockPropertyConstants.A);
+        colorGroups.add(BlockPropertyConstants.B);
+        colorGroups.add(BlockPropertyConstants.C);
+        colorGroups.add(BlockPropertyConstants.D);
+        colorGroups.add(BlockPropertyConstants.E);
+        colorGroups.add(BlockPropertyConstants.F);
+        colorGroups.add(BlockPropertyConstants.G);
+        colorGroups.add(BlockPropertyConstants.H);
+        colorGroups.add(BlockPropertyConstants.I);
+        colorGroups.add(BlockPropertyConstants.J);
         if (isColorTransparent) {
-            colorList.add(sq.K[0]);
-            colorGroups.add(sq.K);
+            colorList.add(BlockPropertyConstants.K[0]);
+            colorGroups.add(BlockPropertyConstants.K);
         }
         if (isColorNone) {
-            colorList.add(sq.L[0]);
-            colorGroups.add(sq.L);
+            colorList.add(BlockPropertyConstants.L[0]);
+            colorGroups.add(BlockPropertyConstants.L);
         }
     }
 
@@ -634,14 +634,14 @@ public class ColorPickerDialog extends PopupWindow {
     }
 
     private void initializeResColors() {
-        if (sc_id == null || yq == null)
+        if (sc_id == null || filePaths == null)
             return;
         String fileNightPath = wq.b(sc_id) + "/files/resource/values-night/colors.xml";
 
         ArrayList<ColorModel> colorList = new ArrayList<>();
         ArrayList<ColorModel> colorNightList = new ArrayList<>();
 
-        colorsEditorManager.parseColorsXML(colorList, yq.getXMLColor());
+        colorsEditorManager.parseColorsXML(colorList, filePaths.getXMLColor());
         colorsEditorManager.parseColorsXML(colorNightList, FileUtil.readFileIfExist(fileNightPath));
 
         HashMap<String, String> nightColorsMap = new HashMap<>();

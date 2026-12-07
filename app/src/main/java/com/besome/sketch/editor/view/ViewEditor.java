@@ -54,16 +54,16 @@ import java.util.HashMap;
 
 import a.a.a.SharedPrefsStore;
 import a.a.a.DeviceUtils;
-import a.a.a.Iw;
-import a.a.a.Op;
-import a.a.a.Rp;
-import a.a.a.ay;
+import a.a.a.PropertyClickListener;
+import a.a.a.ImageCollectionManager;
+import a.a.a.WidgetCollectionManager;
+import a.a.a.HistoryChangeListener;
 import a.a.a.ToastUtil;
-import a.a.a.cC;
-import a.a.a.cy;
-import a.a.a.jC;
+import a.a.a.ViewHistoryManager;
+import a.a.a.WidgetSelectedListener;
+import a.a.a.DataManagerProvider;
 import a.a.a.FileHelper;
-import a.a.a.uy;
+import a.a.a.CollectionWidgetIcon;
 import a.a.a.ViewUtil;
 import a.a.a.wq;
 import mod.agus.jcoderz.beans.ViewBeans;
@@ -90,10 +90,10 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
     private int defaultIconWidth = 50;
     private int defaultIconHeight = 30;
     private boolean useVibrate;
-    private cy widgetSelectedListener;
-    private Iw propertyClickListener;
+    private WidgetSelectedListener widgetSelectedListener;
+    private PropertyClickListener propertyClickListener;
     private DraggingListener draggingListener;
-    private ay historyChangeListener;
+    private HistoryChangeListener historyChangeListener;
     private ProjectFileBean projectFileBean;
     private boolean S = true;
     private boolean T = false;
@@ -199,7 +199,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
     }
 
     public void h() {
-        viewPane.setResourceManager(jC.d(a));
+        viewPane.setResourceManager(DataManagerProvider.d(a));
     }
 
     public void i() {
@@ -367,7 +367,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
                     deleteWidget(widget.getBean());
                     break lol;
                 }
-                if (D && currentTouchedView instanceof uy collectionWidget) {
+                if (D && currentTouchedView instanceof CollectionWidgetIcon collectionWidget) {
                     deleteWidgetFromCollection(collectionWidget.getName());
                     break lol;
                 }
@@ -376,7 +376,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
                     break lol;
                 }
                 viewPane.resetView(false);
-                if (currentTouchedView instanceof uy uyVar) {
+                if (currentTouchedView instanceof CollectionWidgetIcon uyVar) {
                     ArrayList<ViewBean> arrayList = new ArrayList<>();
                     FileHelper oBVar = new FileHelper();
                     boolean areImagesAdded = false;
@@ -386,27 +386,27 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
                         String backgroundResource = viewBean.layout.backgroundResource;
                         String resName = viewBean.image.resName;
                         if (backgroundResource != null && !backgroundResource.isEmpty()
-                                && !jC.d(a).l(backgroundResource)
-                                && Op.g().b(backgroundResource)) {
-                            ProjectResourceBean a2 = Op.g().a(backgroundResource);
+                                && !DataManagerProvider.d(a).l(backgroundResource)
+                                && ImageCollectionManager.g().b(backgroundResource)) {
+                            ProjectResourceBean a2 = ImageCollectionManager.g().a(backgroundResource);
                             try {
                                 oBVar.a(wq.a() + File.separator + "image" + File.separator + "data" + File.separator + a2.resFullName, wq.g() + File.separator + a + File.separator + a2.resFullName);
                             } catch (Exception e) {
                                 LogUtil.e("ViewEditor", "", e);
                             }
-                            jC.d(a).b.add(a2);
+                            DataManagerProvider.d(a).b.add(a2);
                             areImagesAdded = true;
                         }
                         if (resName != null && !resName.isEmpty()
-                                && !jC.d(a).l(resName)
-                                && Op.g().b(resName)) {
-                            ProjectResourceBean a3 = Op.g().a(resName);
+                                && !DataManagerProvider.d(a).l(resName)
+                                && ImageCollectionManager.g().b(resName)) {
+                            ProjectResourceBean a3 = ImageCollectionManager.g().a(resName);
                             try {
                                 oBVar.a(wq.a() + File.separator + "image" + File.separator + "data" + File.separator + a3.resFullName, wq.g() + File.separator + a + File.separator + a3.resFullName);
                             } catch (Exception e2) {
                                 LogUtil.e("ViewEditor", "", e2);
                             }
-                            jC.d(a).b.add(a3);
+                            DataManagerProvider.d(a).b.add(a3);
                             areImagesAdded = true;
                         }
                     }
@@ -417,7 +417,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
                         HashMap<String, String> idMappings = new HashMap<>();
                         viewPane.updateViewBeanProperties(arrayList.get(0), (int) motionEvent.getRawX(), (int) motionEvent.getRawY());
                         for (ViewBean next : arrayList) {
-                            if (jC.a(a).h(projectFileBean.getXmlName(), next.id)) {
+                            if (DataManagerProvider.a(a).h(projectFileBean.getXmlName(), next.id)) {
                                 idMappings.put(next.id, generateWidgetId(next));
                             } else {
                                 idMappings.put(next.id, next.id);
@@ -426,7 +426,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
                             if (arrayList.indexOf(next) != 0 && (str = next.parent) != null && !str.isEmpty()) {
                                 next.parent = idMappings.get(next.parent);
                             }
-                            jC.a(a).a(b, next);
+                            DataManagerProvider.a(a).a(b, next);
                         }
                         a(a(arrayList, true), true);
                     }
@@ -434,10 +434,10 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
                     ViewBean bean = icon.getBean();
                     bean.id = generateWidgetId(bean);
                     viewPane.updateViewBeanProperties(bean, (int) motionEvent.getRawX(), (int) motionEvent.getRawY());
-                    jC.a(a).a(b, bean);
+                    DataManagerProvider.a(a).a(b, bean);
                     AnalyticsHelper.logUiComponentAdded(getContext(), icon.getWidgetName());
                     if (bean.type == 3 && projectFileBean.fileType == ProjectFileBean.PROJECT_FILE_TYPE_ACTIVITY) {
-                        jC.a(a).a(projectFileBean.getJavaName(), 1, bean.type, bean.id, "onClick");
+                        DataManagerProvider.a(a).a(projectFileBean.getJavaName(), 1, bean.type, bean.id, "onClick");
                     }
                     a(a(bean, true), true);
                 } else if (currentTouchedView instanceof ItemView sy) {
@@ -466,9 +466,9 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
     }
 
     public void deleteWidget(ViewBean viewBean) {
-        ArrayList<ViewBean> b2 = jC.a(a).b(b, viewBean);
+        ArrayList<ViewBean> b2 = DataManagerProvider.a(a).b(b, viewBean);
         for (int size = b2.size() - 1; size >= 0; size--) {
-            jC.a(a).a(projectFileBean, b2.get(size));
+            DataManagerProvider.a(a).a(projectFileBean, b2.get(size));
         }
         b(b2, true);
     }
@@ -488,15 +488,15 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
         draggingListener = dragListener;
     }
 
-    public void setOnHistoryChangeListener(ay ayVar) {
+    public void setOnHistoryChangeListener(HistoryChangeListener ayVar) {
         historyChangeListener = ayVar;
     }
 
-    public void setOnPropertyClickListener(Iw iw) {
+    public void setOnPropertyClickListener(PropertyClickListener iw) {
         propertyClickListener = iw;
     }
 
-    public void setOnWidgetSelectedListener(cy cyVar) {
+    public void setOnWidgetSelectedListener(WidgetSelectedListener cyVar) {
         widgetSelectedListener = cyVar;
     }
 
@@ -627,7 +627,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
 
     public void b(ArrayList<ViewBean> arrayList, boolean z) {
         if (z) {
-            cC.c(a).b(projectFileBean.getXmlName(), arrayList);
+            ViewHistoryManager.c(a).b(projectFileBean.getXmlName(), arrayList);
             if (historyChangeListener != null) {
                 historyChangeListener.a();
             }
@@ -665,8 +665,8 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
     private void e() {
         if (currentTouchedView == null) return;
         if (isViewAnIconBase(currentTouchedView)) {
-            boolean isAppCompatEnabled = jC.c(a).c().isEnabled();
-            if (currentTouchedView instanceof uy collectionWidget) {
+            boolean isAppCompatEnabled = DataManagerProvider.c(a).c().isEnabled();
+            if (currentTouchedView instanceof CollectionWidgetIcon collectionWidget) {
                 var collectionData = collectionWidget.getData();
                 boolean isAdViewUsed = false;
                 for (ViewBean view : collectionData) {
@@ -735,7 +735,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
         dummyView.a(currentTouchedView, posInitX, posInitY, posInitX, posInitY);
         dummyView.a(posDummy);
         if (isViewAnIconBase(currentTouchedView)) {
-            if (currentTouchedView instanceof uy || currentTouchedView instanceof IconCustomWidget) {
+            if (currentTouchedView instanceof CollectionWidgetIcon || currentTouchedView instanceof IconCustomWidget) {
                 b(true, currentTouchedView instanceof IconCustomWidget);
                 viewPane.addRootLayout(null);
             } else {
@@ -763,7 +763,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
 
     public ItemView b(ViewBean viewBean, boolean z) {
         if (z) {
-            cC.c(a).b(projectFileBean.getXmlName(), viewBean);
+            ViewHistoryManager.c(a).b(projectFileBean.getXmlName(), viewBean);
             if (historyChangeListener != null) {
                 historyChangeListener.a();
             }
@@ -817,8 +817,8 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
         dialog.setIcon(R.drawable.ic_mtrl_delete);
         dialog.setMessage(R.string.view_widget_favorites_delete_message);
         dialog.setPositiveButton(R.string.common_word_delete, (v, which) -> {
-            Rp.h().a(str, true);
-            setFavoriteData(Rp.h().f());
+            WidgetCollectionManager.h().a(str, true);
+            setFavoriteData(WidgetCollectionManager.h().f());
             v.dismiss();
         });
         dialog.setNegativeButton(R.string.common_word_cancel, null);
@@ -895,7 +895,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
             S = projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_TOOLBAR);
             T = projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_FULLSCREEN);
             if (projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_FAB)) {
-                addFab(jC.a(str).h(projectFileBean.getXmlName()));
+                addFab(DataManagerProvider.a(str).h(projectFileBean.getXmlName()));
             }
         } else {
             S = false;
@@ -1030,7 +1030,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
         countItems[type] = i2;
         sb.append(i2);
         String sb2 = sb.toString();
-        ArrayList<ViewBean> d = jC.a(a).d(b);
+        ArrayList<ViewBean> d = DataManagerProvider.a(a).d(b);
         while (true) {
             boolean isIdUsed = false;
             for (ViewBean view : d) {
@@ -1053,7 +1053,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
 
     public ItemView a(ArrayList<ViewBean> arrayList, boolean z) {
         if (z) {
-            cC.c(a).a(projectFileBean.getXmlName(), arrayList);
+            ViewHistoryManager.c(a).a(projectFileBean.getXmlName(), arrayList);
             if (historyChangeListener != null) {
                 historyChangeListener.a();
             }
@@ -1071,7 +1071,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
 
     public ItemView a(ViewBean viewBean, boolean isInHistory) {
         if (isInHistory) {
-            cC.c(a).a(projectFileBean.getXmlName(), viewBean);
+            ViewHistoryManager.c(a).a(projectFileBean.getXmlName(), viewBean);
             if (historyChangeListener != null) {
                 historyChangeListener.a();
             }

@@ -26,7 +26,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.stream.Collectors;
 
-import a.a.a.jC;
+import a.a.a.DataManagerProvider;
 import a.a.a.FileHelper;
 import a.a.a.BaseFragment;
 
@@ -181,10 +181,10 @@ public class ProjectFontsFragment extends BaseFragment {
             }
         }
 
-        jC.d(sc_id).a(projectResourceBeans);
-        jC.d(sc_id).y();
-        jC.a(sc_id).a(jC.d(sc_id));
-        jC.a(sc_id).k();
+        DataManagerProvider.d(sc_id).a(projectResourceBeans);
+        DataManagerProvider.d(sc_id).y();
+        DataManagerProvider.a(sc_id).a(DataManagerProvider.d(sc_id));
+        DataManagerProvider.a(sc_id).k();
     }
 
     public final void toggleEmptyStateVisibility() {
@@ -214,8 +214,8 @@ public class ProjectFontsFragment extends BaseFragment {
         projectResourceBeans = new ArrayList<>();
         if (bundle == null) {
             sc_id = requireActivity().getIntent().getStringExtra("sc_id");
-            dirPath = jC.d(sc_id).j();
-            ArrayList<ProjectResourceBean> resourceBeans = jC.d(sc_id).d;
+            dirPath = DataManagerProvider.d(sc_id).j();
+            ArrayList<ProjectResourceBean> resourceBeans = DataManagerProvider.d(sc_id).d;
             if (resourceBeans != null) {
                 projectResourceBeans.addAll(resourceBeans);
             }

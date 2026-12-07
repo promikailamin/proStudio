@@ -25,9 +25,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 
-import a.a.a.jC;
+import a.a.a.DataManagerProvider;
 import a.a.a.ViewUtil;
-import a.a.a.yq;
+import a.a.a.ProjectFilePaths;
 import mod.hey.studios.code.SrcCodeEditor;
 import mod.hey.studios.util.Helper;
 import mod.hilal.saif.android_manifest.AndroidManifestInjector;
@@ -339,7 +339,7 @@ public class AndroidManifestInjection extends BaseAppCompatActivity {
     private void showQuickManifestSourceDialog() {
         k();
         new Thread(() -> {
-            String source = new yq(getApplicationContext(), sc_id).getFileSrc("AndroidManifest.xml", jC.b(sc_id), jC.a(sc_id), jC.c(sc_id));
+            String source = new ProjectFilePaths(getApplicationContext(), sc_id).getFileSrc("AndroidManifest.xml", DataManagerProvider.b(sc_id), DataManagerProvider.a(sc_id), DataManagerProvider.c(sc_id));
 
             runOnUiThread(() -> {
                 if (isFinishing()) return;

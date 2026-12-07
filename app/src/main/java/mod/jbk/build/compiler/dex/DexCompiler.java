@@ -29,9 +29,9 @@ public class DexCompiler {
 
         Collection<Path> programFiles = new LinkedList<>();
         if (builder.proguard.isShrinkingEnabled() && !builder.shrinkerSkipped) {
-            programFiles.add(Paths.get(builder.yq.proguardClassesPath));
+            programFiles.add(Paths.get(builder.filePaths.proguardClassesPath));
         } else {
-            for (File file : FileUtil.listFilesRecursively(new File(builder.yq.compiledClassesPath), ".class")) {
+            for (File file : FileUtil.listFilesRecursively(new File(builder.filePaths.compiledClassesPath), ".class")) {
                 programFiles.add(file.toPath());
             }
         }
@@ -46,7 +46,7 @@ public class DexCompiler {
                 .setIntermediate(true)
                 .setMinApiLevel(minApiLevel)
                 .addLibraryFiles(libraryFiles)
-                .setOutput(new File(builder.yq.binDirectoryPath, "dex").toPath(), OutputMode.DexIndexed)
+                .setOutput(new File(builder.filePaths.binDirectoryPath, "dex").toPath(), OutputMode.DexIndexed)
                 .addProgramFiles(programFiles)
                 .build());
     }

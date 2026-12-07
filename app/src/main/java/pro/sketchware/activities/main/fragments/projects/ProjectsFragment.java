@@ -39,9 +39,9 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.stream.IntStream;
 
-import a.a.a.DA;
+import a.a.a.BaseProjectsFragment;
 import a.a.a.SharedPrefsStore;
-import a.a.a.lC;
+import a.a.a.ProjectListManager;
 import dev.chrisbanes.insetter.Insetter;
 import mod.hey.studios.project.ProjectTracker;
 import mod.hey.studios.project.backup.BackupRestoreManager;
@@ -51,7 +51,7 @@ import pro.sketchware.databinding.MyprojectsBinding;
 import pro.sketchware.databinding.SortProjectDialogBinding;
 import pro.sketchware.utility.UI;
 
-public class ProjectsFragment extends DA {
+public class ProjectsFragment extends BaseProjectsFragment {
     private final ExecutorService executorService = Executors.newSingleThreadExecutor();
     private final List<HashMap<String, Object>> projectsList = new ArrayList<>();
     private MyprojectsBinding binding;
@@ -228,7 +228,7 @@ public class ProjectsFragment extends DA {
         final int generation = ++refreshGeneration;
         List<HashMap<String, Object>> oldProjectsSnapshot = new ArrayList<>(projectsList);
         executorService.execute(() -> {
-            List<HashMap<String, Object>> loadedProjects = lC.a();
+            List<HashMap<String, Object>> loadedProjects = ProjectListManager.a();
             loadedProjects.sort(new ProjectComparator(preference.d("sortBy"),preference.a("pinnedProject", "-1")));
 
             DiffUtil.DiffResult diffResult = DiffUtil.calculateDiff(new ProjectDiffCallback(oldProjectsSnapshot, loadedProjects));
@@ -255,7 +255,7 @@ public class ProjectsFragment extends DA {
 
     private void addProject(String sc_id) {
         executorService.execute(() -> {
-            HashMap<String, Object> newProject = lC.b(sc_id);
+            HashMap<String, Object> newProject = ProjectListManager.b(sc_id);
             if (newProject != null) {
                 Activity activity = getActivity();
                 if (activity != null && !activity.isFinishing()) {
@@ -274,7 +274,7 @@ public class ProjectsFragment extends DA {
 
     private void updateProject(String sc_id) {
         executorService.execute(() -> {
-            HashMap<String, Object> updatedProject = lC.b(sc_id);
+            HashMap<String, Object> updatedProject = ProjectListManager.b(sc_id);
             if (updatedProject != null) {
                 Activity activity = getActivity();
                 if (activity != null && !activity.isFinishing()) {

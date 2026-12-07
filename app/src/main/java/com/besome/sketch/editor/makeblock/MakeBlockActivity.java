@@ -15,7 +15,7 @@ import com.besome.sketch.beans.ProjectFileBean;
 import com.besome.sketch.lib.base.BaseAppCompatActivity;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-import a.a.a.jC;
+import a.a.a.DataManagerProvider;
 import a.a.a.UiUtils;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
@@ -79,7 +79,7 @@ public class MakeBlockActivity extends BaseAppCompatActivity {
             }
         });
         makeBlock = new MoreBlockBuilderView(this);
-        makeBlock.setFuncNameValidator(jC.a(sc_id).a(project));
+        makeBlock.setFuncNameValidator(DataManagerProvider.a(sc_id).a(project));
         binding.makeblockView.addView(this.makeBlock);
     }
 

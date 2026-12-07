@@ -20,8 +20,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import a.a.a.DeviceUtils;
-import a.a.a.NB;
-import a.a.a.Pp;
+import a.a.a.PredefinedNameValidator;
+import a.a.a.MoreBlockCollectionManager;
 import a.a.a.Rs;
 import a.a.a.Ss;
 import a.a.a.Ts;
@@ -37,7 +37,7 @@ public class ShowMoreBlockCollectionActivity extends BaseAppCompatActivity imple
 
     private String moreBlockName;
     private BlockPane pane;
-    private NB moreBlockNameValidator;
+    private PredefinedNameValidator moreBlockNameValidator;
     private ManageCollectionShowBlockBinding binding;
 
     private void addBlocks(ArrayList<BlockBean> blockBeans) {
@@ -121,7 +121,7 @@ public class ShowMoreBlockCollectionActivity extends BaseAppCompatActivity imple
     @Override
     public void onClick(View v) {
         if (v.getId() == R.id.save_button && moreBlockNameValidator.b()) {
-            Pp.h().a(moreBlockName, Helper.getText(binding.edInput), true);
+            MoreBlockCollectionManager.h().a(moreBlockName, Helper.getText(binding.edInput), true);
             ToastUtil.a(getApplicationContext(), Helper.getResString(R.string.design_manager_message_edit_complete), ToastUtil.TOAST_NORMAL).show();
             finish();
         }
@@ -153,7 +153,7 @@ public class ShowMoreBlockCollectionActivity extends BaseAppCompatActivity imple
 
         binding.saveButton.setText(Helper.getResString(R.string.common_word_save));
         binding.saveButton.setOnClickListener(this);
-        moreBlockNameValidator = new NB(this, binding.tiInput, Pp.h().g());
+        moreBlockNameValidator = new PredefinedNameValidator(this, binding.tiInput, MoreBlockCollectionManager.h().g());
     }
 
     @Override
@@ -166,7 +166,7 @@ public class ShowMoreBlockCollectionActivity extends BaseAppCompatActivity imple
     public void onPostCreate(Bundle savedInstanceState) {
         super.onPostCreate(savedInstanceState);
 
-        MoreBlockCollectionBean moreBlock = Pp.h().a(moreBlockName);
+        MoreBlockCollectionBean moreBlock = MoreBlockCollectionManager.h().a(moreBlockName);
         if (moreBlock != null) {
             addHeaderBlock(moreBlock.spec);
             addBlocks(moreBlock.blocks);

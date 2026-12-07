@@ -51,8 +51,8 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 
-import a.a.a.iB;
-import a.a.a.jC;
+import a.a.a.BitmapUtils;
+import a.a.a.DataManagerProvider;
 import a.a.a.kC;
 import a.a.a.FileHelper;
 import a.a.a.BaseFragment;
@@ -156,8 +156,8 @@ public class ProjectImagesFragment extends BaseFragment {
 
     private void initialize() {
         sc_id = requireActivity().getIntent().getStringExtra("sc_id");
-        projectImagesDirectory = jC.d(sc_id).l();
-        ArrayList<ProjectResourceBean> arrayList = jC.d(sc_id).b;
+        projectImagesDirectory = DataManagerProvider.d(sc_id).l();
+        ArrayList<ProjectResourceBean> arrayList = DataManagerProvider.d(sc_id).b;
         svgUtils = new SvgUtils(requireContext());
         svgUtils.initImageLoader();
         if (arrayList != null) {
@@ -229,7 +229,7 @@ public class ProjectImagesFragment extends BaseFragment {
                             svgUtils.convert(svgPath, projectImagesDirectory, readColorHex(index));
                         }
                     } else {
-                        iB.a(path, image.isNinePatch() ? str + ".9.png" : str + ".png", image.rotate, image.flipHorizontal, image.flipVertical);
+                        BitmapUtils.a(path, image.isNinePatch() ? str + ".9.png" : str + ".png", image.rotate, image.flipHorizontal, image.flipVertical);
                     }
                 } catch (Exception e) {
                     e.printStackTrace();
@@ -259,13 +259,13 @@ public class ProjectImagesFragment extends BaseFragment {
                 ));
             }
         }
-        jC.d(sc_id).b(images);
-        jC.d(sc_id).y();
+        DataManagerProvider.d(sc_id).b(images);
+        DataManagerProvider.d(sc_id).y();
 
         // This method is replaces not exist images to default_image, I removed it because it changes vector images to default_images
         // jC.a(sc_id).b(jC.d(sc_id));
 
-        jC.a(sc_id).k();
+        DataManagerProvider.a(sc_id).k();
     }
 
     /**
@@ -558,7 +558,7 @@ public class ProjectImagesFragment extends BaseFragment {
 
                                 @Override
                                 protected Bitmap transform(@NonNull BitmapPool pool, @NonNull Bitmap toTransform, int outWidth, int outHeight) {
-                                    return iB.a(toTransform, image.rotate, image.flipHorizontal, image.flipVertical);
+                                    return BitmapUtils.a(toTransform, image.rotate, image.flipHorizontal, image.flipVertical);
                                 }
 
                                 @Override

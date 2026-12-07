@@ -6,11 +6,11 @@ import com.google.android.material.textfield.TextInputLayout;
 
 import java.util.regex.Pattern;
 
-import a.a.a.MB;
-import a.a.a.uq;
+import a.a.a.BaseInputValidator;
+import a.a.a.ReservedNames;
 import pro.sketchware.R;
 
-public class PackageNameValidator extends MB {
+public class PackageNameValidator extends BaseInputValidator {
 
     private static final Pattern packagePattern = Pattern.compile("([a-zA-Z][a-zA-Z\\d]*\\.)*[a-zA-Z][a-zA-Z\\d]*");
 
@@ -49,7 +49,7 @@ public class PackageNameValidator extends MB {
         }
         boolean containsReservedWord = false;
         for (String packagePart : s.toString().split("\\.")) {
-            String[] reservedWords = uq.b;
+            String[] reservedWords = ReservedNames.b;
             int length = reservedWords.length;
             int reservedWordIndex = 0;
             while (true) {

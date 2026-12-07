@@ -27,7 +27,7 @@ import java.util.List;
 import java.util.Objects;
 
 import a.a.a.SharedPrefsStore;
-import a.a.a.lC;
+import a.a.a.ProjectListManager;
 import a.a.a.UiUtils;
 import a.a.a.wq;
 import a.a.a.MapUtils;
@@ -144,12 +144,12 @@ public class ProjectsAdapter extends RecyclerView.Adapter<ProjectsAdapter.Projec
         if (MapUtils.c(projectMap, "sc_ver_code").isEmpty()) {
             projectMap.put("sc_ver_code", "1");
             projectMap.put("sc_ver_name", "1.0");
-            lC.b(scId, projectMap);
+            ProjectListManager.b(scId, projectMap);
         }
 
         if (MapUtils.b(projectMap, "sketchware_ver") <= 0) {
             projectMap.put("sketchware_ver", 61);
-            lC.b(scId, projectMap);
+            ProjectListManager.b(scId, projectMap);
         }
 
         if (MapUtils.a(projectMap, "custom_icon")) {
@@ -229,7 +229,7 @@ public class ProjectsAdapter extends RecyclerView.Adapter<ProjectsAdapter.Projec
 
         String scId = MapUtils.c(projectMap, "sc_id");
         new Thread(() -> {
-            lC.a(activity, scId);
+            ProjectListManager.a(activity, scId);
             activity.runOnUiThread(() -> {
                 progressDialog.dismiss();
                 if (shownProjects.removeIf(item -> scId.equals(MapUtils.c(item, "sc_id")))) {

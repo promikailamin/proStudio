@@ -26,7 +26,7 @@ import com.google.firebase.analytics.FirebaseAnalytics;
 import java.util.ArrayList;
 
 import a.a.a.BaseAsyncTask;
-import a.a.a.lC;
+import a.a.a.ProjectListManager;
 import dev.chrisbanes.insetter.Insetter;
 import pro.sketchware.dialogs.ProgressDialog;
 
@@ -114,7 +114,7 @@ public abstract class BaseAppCompatActivity extends AppCompatActivity {
         e = getApplicationContext();
         taskList = new ArrayList<>();
         lottieDialog = new LoadingDialog(this);
-        lC.a(getApplicationContext(), false);
+        ProjectListManager.a(getApplicationContext(), false);
         progressDialog = new ProgressDialog(this);
         mAnalytics = FirebaseAnalytics.getInstance(this);
     }

@@ -24,15 +24,15 @@ import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.stream.Collectors;
 
-import a.a.a.NB;
-import a.a.a.Uu;
+import a.a.a.PredefinedNameValidator;
+import a.a.a.AdMobStepView;
 import a.a.a.ToastUtil;
-import a.a.a.gB;
+import a.a.a.ViewAnimationUtils;
 import a.a.a.ViewUtil;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
 
-public class TestDevicesStepView extends LinearLayout implements Uu, View.OnClickListener {
+public class TestDevicesStepView extends LinearLayout implements AdMobStepView, View.OnClickListener {
     private TestDeviceAdapter adapter;
     private ArrayList<AdTestDeviceBean> testDevices;
 
@@ -71,7 +71,7 @@ public class TestDevicesStepView extends LinearLayout implements Uu, View.OnClic
 
     private void initialize(Context context) {
         ViewUtil.a(context, this, R.layout.manage_library_admob_test_device);
-        gB.b(this, 600, 200, null);
+        ViewAnimationUtils.b(this, 600, 200, null);
         ((TextView) findViewById(R.id.tv_set_test_device)).setText(R.string.design_library_admob_button_set_test_device);
         findViewById(R.id.layout_set_test_device).setOnClickListener(this);
         RecyclerView testDevices = findViewById(R.id.list_test_device);
@@ -107,7 +107,7 @@ public class TestDevicesStepView extends LinearLayout implements Uu, View.OnClic
         View content = ViewUtil.a(getContext(), R.layout.manage_library_setting_admob_test_device_add);
         EditText edDeviceId = content.findViewById(R.id.ed_device_id);
         ((TextInputLayout) content.findViewById(R.id.ti_device_id)).setHint(getContext().getString(R.string.design_library_admob_dialog_set_test_device_hint_device_id));
-        NB validator = new NB(getContext(), content.findViewById(R.id.ti_device_id), testDevices.stream()
+        PredefinedNameValidator validator = new PredefinedNameValidator(getContext(), content.findViewById(R.id.ti_device_id), testDevices.stream()
                 .map(AdTestDeviceBean::getDeviceId)
                 .collect(Collectors.toCollection(ArrayList::new)));
         edDeviceId.setText(getCurrentDeviceId());

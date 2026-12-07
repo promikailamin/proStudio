@@ -14,9 +14,9 @@ import com.google.android.material.textfield.TextInputLayout;
 
 import java.io.File;
 
-import a.a.a.RB;
-import a.a.a.SB;
-import a.a.a.VB;
+import a.a.a.OrganizationNameValidator;
+import a.a.a.LengthValidator;
+import a.a.a.IdentifierValidator;
 import a.a.a.ToastUtil;
 import a.a.a.UiUtils;
 import a.a.a.FileHelper;
@@ -39,12 +39,12 @@ public class NewKeyStoreActivity extends BaseAppCompatActivity implements OnClic
     private String saveToken;
 
     private final int validityInYears = StrongKeyStoreCreator.DEFAULT_VALIDITY_YEARS;
-    private RB organizationValidator;
-    private RB localityValidator;
-    private RB stateValidator;
-    private RB countryValidator;
-    private RB commonNameValidator;
-    private RB organizationalUnitValidator;
+    private OrganizationNameValidator organizationValidator;
+    private OrganizationNameValidator localityValidator;
+    private OrganizationNameValidator stateValidator;
+    private OrganizationNameValidator countryValidator;
+    private OrganizationNameValidator commonNameValidator;
+    private OrganizationNameValidator organizationalUnitValidator;
     private EditText alias;
     private EditText password;
     private EditText passwordConfirm;
@@ -54,8 +54,8 @@ public class NewKeyStoreActivity extends BaseAppCompatActivity implements OnClic
     private EditText locality;
     private EditText state;
     private EditText country;
-    private VB aliasValidator;
-    private SB passwordValidator, passwordConfirmValidator;
+    private IdentifierValidator aliasValidator;
+    private LengthValidator passwordValidator, passwordConfirmValidator;
 
     private void showDoneDialog(boolean success, String password) {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
@@ -234,15 +234,15 @@ public class NewKeyStoreActivity extends BaseAppCompatActivity implements OnClic
         TextInputLayout tilCountry = binding.tiDnC;
 
 
-        aliasValidator = new VB(getApplicationContext(), tilAlias);
-        passwordValidator = new SB(getApplicationContext(), tilPassword, 4, 32);
-        passwordConfirmValidator = new SB(getApplicationContext(), tilPasswordConfirm, 4, 32);
-        commonNameValidator = new RB(getApplicationContext(), tilCommonName);
-        organizationalUnitValidator = new RB(getApplicationContext(), tilOrganizationalUnit);
-        organizationValidator = new RB(getApplicationContext(), tilOrganization);
-        localityValidator = new RB(getApplicationContext(), tilLocality);
-        stateValidator = new RB(getApplicationContext(), tilState);
-        countryValidator = new RB(getApplicationContext(), tilCountry);
+        aliasValidator = new IdentifierValidator(getApplicationContext(), tilAlias);
+        passwordValidator = new LengthValidator(getApplicationContext(), tilPassword, 4, 32);
+        passwordConfirmValidator = new LengthValidator(getApplicationContext(), tilPasswordConfirm, 4, 32);
+        commonNameValidator = new OrganizationNameValidator(getApplicationContext(), tilCommonName);
+        organizationalUnitValidator = new OrganizationNameValidator(getApplicationContext(), tilOrganizationalUnit);
+        organizationValidator = new OrganizationNameValidator(getApplicationContext(), tilOrganization);
+        localityValidator = new OrganizationNameValidator(getApplicationContext(), tilLocality);
+        stateValidator = new OrganizationNameValidator(getApplicationContext(), tilState);
+        countryValidator = new OrganizationNameValidator(getApplicationContext(), tilCountry);
 
 
         alias.setPrivateImeOptions("defaultInputmode=english;");

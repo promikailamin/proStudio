@@ -13,8 +13,8 @@ import java.util.regex.Pattern;
 
 import a.a.a.Ss;
 import a.a.a.eC;
-import a.a.a.jC;
-import a.a.a.uq;
+import a.a.a.DataManagerProvider;
+import a.a.a.ReservedNames;
 import a.a.a.wq;
 import mod.agus.jcoderz.editor.manage.block.makeblock.BlockMenu;
 import mod.hey.studios.util.Helper;
@@ -30,7 +30,7 @@ public class DefaultExtraMenuBean {
     public DefaultExtraMenuBean(LogicEditorActivity logicEditor) {
         this.logicEditor = logicEditor;
         sc_id = logicEditor.scId;
-        projectDataManager = jC.a(sc_id);
+        projectDataManager = DataManagerProvider.a(sc_id);
     }
 
     public static String getName(String menuName) {
@@ -111,7 +111,7 @@ public class DefaultExtraMenuBean {
                 String path = getPath(sc_id, menuName);
                 title = "Select a " + menuName;
                 if (menuName.equals("layout")) {
-                    for (String name : jC.b(sc_id).e()) {
+                    for (String name : DataManagerProvider.b(sc_id).e()) {
                         menus.add(name.substring(0, name.indexOf(".xml")));
                     }
                 }
@@ -133,73 +133,73 @@ public class DefaultExtraMenuBean {
             }
             case "til_box_mode" -> {
                 title = "Select box mode";
-                menus.addAll(Arrays.asList(uq.TIL_BOX_MODE));
+                menus.addAll(Arrays.asList(ReservedNames.TIL_BOX_MODE));
             }
             case "fabsize" -> {
                 title = "Select fab size";
-                menus.addAll(Arrays.asList(uq.FAB_SIZE));
+                menus.addAll(Arrays.asList(ReservedNames.FAB_SIZE));
             }
             case "fabvisible" -> {
                 title = "Select fab visibility";
-                menus.addAll(Arrays.asList(uq.FAB_VISIBLE));
+                menus.addAll(Arrays.asList(ReservedNames.FAB_VISIBLE));
             }
             case "menuaction" -> {
                 title = "Select menu action";
-                menus.addAll(Arrays.asList(uq.MENU_ACTION));
+                menus.addAll(Arrays.asList(ReservedNames.MENU_ACTION));
             }
             case "porterduff" -> {
                 title = "Select porterduff mode";
-                menus.addAll(Arrays.asList(uq.PORTER_DUFF));
+                menus.addAll(Arrays.asList(ReservedNames.PORTER_DUFF));
             }
             case "transcriptmode" -> {
                 title = "Select transcript mode";
-                menus.addAll(Arrays.asList(uq.TRANSCRIPT_MODE));
+                menus.addAll(Arrays.asList(ReservedNames.TRANSCRIPT_MODE));
             }
             // idk, but it seems this isn't used anywhere, yet it was included in the menu file.
             case "listscrollparam" -> {
                 title = "Select scroll param";
-                menus.addAll(Arrays.asList(uq.LIST_SCROLL_STATES));
+                menus.addAll(Arrays.asList(ReservedNames.LIST_SCROLL_STATES));
             }
             // same with listscrollparam
             case "recyclerscrollparam", "pagerscrollparam" -> {
                 title = "Select scroll param";
-                menus.addAll(Arrays.asList(uq.RECYCLER_SCROLL_STATES));
+                menus.addAll(Arrays.asList(ReservedNames.RECYCLER_SCROLL_STATES));
             }
             case "gridstretchmode" -> {
                 title = "Select stretch mode";
-                menus.addAll(Arrays.asList(uq.GRID_STRETCH_MODE));
+                menus.addAll(Arrays.asList(ReservedNames.GRID_STRETCH_MODE));
             }
             case "gravity_v" -> {
                 title = "Select gravity vertical";
-                menus.addAll(Arrays.asList(uq.GRAVITY_VERTICAL));
+                menus.addAll(Arrays.asList(ReservedNames.GRAVITY_VERTICAL));
             }
             case "gravity_h" -> {
                 title = "Select gravity horizontal";
-                menus.addAll(Arrays.asList(uq.GRAVITY_HORIZONTAL));
+                menus.addAll(Arrays.asList(ReservedNames.GRAVITY_HORIZONTAL));
             }
             case "gravity_t" -> {
                 title = "Select gravity toast";
-                menus.addAll(Arrays.asList(uq.GRAVITY_TOAST));
+                menus.addAll(Arrays.asList(ReservedNames.GRAVITY_TOAST));
             }
             case "patternviewmode" -> {
                 title = "Select patternview mode";
-                menus.addAll(Arrays.asList(uq.PATTERNVIEW_MODE));
+                menus.addAll(Arrays.asList(ReservedNames.PATTERNVIEW_MODE));
             }
             case "styleprogress" -> {
                 title = "Select progress style";
-                menus.addAll(Arrays.asList(uq.PROGRESS_STYLE));
+                menus.addAll(Arrays.asList(ReservedNames.PROGRESS_STYLE));
             }
             case "cv_theme" -> {
                 title = "Select theme";
-                menus.addAll(Arrays.asList(uq.CODEVIEW_THEME));
+                menus.addAll(Arrays.asList(ReservedNames.CODEVIEW_THEME));
             }
             case "cv_language" -> {
                 title = "Select language";
-                menus.addAll(Arrays.asList(uq.CODEVIEW_LANGUAGE));
+                menus.addAll(Arrays.asList(ReservedNames.CODEVIEW_LANGUAGE));
             }
             case "import" -> {
                 title = "Select language";
-                menus.addAll(Arrays.asList(uq.IMPORT_CLASS_PATH));
+                menus.addAll(Arrays.asList(ReservedNames.IMPORT_CLASS_PATH));
             }
             //end
         }

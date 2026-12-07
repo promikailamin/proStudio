@@ -42,12 +42,12 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Stream;
 
-import a.a.a.KB;
+import a.a.a.ZipUtils;
 import a.a.a.BaseAsyncTask;
 import a.a.a.ResNameValidator;
 import a.a.a.UiUtils;
 import a.a.a.FileHelper;
-import a.a.a.uq;
+import a.a.a.ReservedNames;
 import a.a.a.wq;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
@@ -109,7 +109,7 @@ public class ImportIconActivity extends BaseAppCompatActivity implements IconAda
     }
 
     private void extractIcons() {
-        KB.a(this, "icons" + File.separator + "icon_pack.zip", wq.getExtractedIconPackStoreLocation());
+        ZipUtils.a(this, "icons" + File.separator + "icon_pack.zip", wq.getExtractedIconPackStoreLocation());
     }
 
     @Override
@@ -445,7 +445,7 @@ public class ImportIconActivity extends BaseAppCompatActivity implements IconAda
 
         svgUtils.loadImage(dialogBinding.icon, adapter.getCurrentList().get(iconPosition).second + File.separator + selected_icon_type + ".svg");
         dialogBinding.icon.setColorFilter(selected_color, PorterDuff.Mode.SRC_IN);
-        iconNameValidator = new ResNameValidator(getApplicationContext(), dialogBinding.textInputLayout, uq.b, alreadyAddedImageNames);
+        iconNameValidator = new ResNameValidator(getApplicationContext(), dialogBinding.textInputLayout, ReservedNames.b, alreadyAddedImageNames);
         dialogBinding.licenceInfo.setOnClickListener(v -> {
             Uri webpage = Uri.parse("https://www.apache.org/licenses/LICENSE-2.0.txt");
             Intent intent = new Intent(Intent.ACTION_VIEW, webpage);

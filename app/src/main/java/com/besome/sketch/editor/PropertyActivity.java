@@ -38,17 +38,17 @@ import com.besome.sketch.lib.ui.CustomScrollView;
 import java.util.ArrayList;
 import java.util.Map;
 
-import a.a.a.Kw;
-import a.a.a.cC;
-import a.a.a.jC;
+import a.a.a.PropertyValueChangeListener;
+import a.a.a.ViewHistoryManager;
+import a.a.a.DataManagerProvider;
 import a.a.a.UiUtils;
-import a.a.a.ro;
+import a.a.a.FeatureUsageConfig;
 import mod.hey.studios.project.ProjectSettings;
 import pro.sketchware.R;
 import pro.sketchware.databinding.CommonCategoryTriangleItemBinding;
 import pro.sketchware.databinding.PropertyBinding;
 
-public class PropertyActivity extends BaseAppCompatActivity implements Kw {
+public class PropertyActivity extends BaseAppCompatActivity implements PropertyValueChangeListener {
 
     public PropertyBinding binding;
     private final ArrayList<Integer> propertyGroups = new ArrayList<>();
@@ -64,11 +64,11 @@ public class PropertyActivity extends BaseAppCompatActivity implements Kw {
     private final ActivityResultLauncher<Intent> manageImageLauncher =
             registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
                 Intent data = result.getData();
-                if (result.getResultCode() == RESULT_OK && jC.d(sc_id) != null && data != null) {
+                if (result.getResultCode() == RESULT_OK && DataManagerProvider.d(sc_id) != null && data != null) {
                     String var4 = data.getStringExtra("sc_id");
                     ArrayList<ProjectResourceBean> resList = data.getParcelableArrayListExtra("result");
-                    if (jC.d(var4) != null) {
-                        jC.d(var4).b(resList);
+                    if (DataManagerProvider.d(var4) != null) {
+                        DataManagerProvider.d(var4).b(resList);
                         m();
                     }
                 }
@@ -85,7 +85,7 @@ public class PropertyActivity extends BaseAppCompatActivity implements Kw {
     }
 
     private void m() {
-        ArrayList<String> var1 = jC.d(sc_id).m();
+        ArrayList<String> var1 = DataManagerProvider.d(sc_id).m();
         PropertyResourceItem resourceProperty;
         if (!var1.contains(viewBean.layout.backgroundResource)) {
             viewBean.layout.backgroundResource = null;
@@ -103,8 +103,8 @@ public class PropertyActivity extends BaseAppCompatActivity implements Kw {
             }
         }
 
-        for (String fileName : jC.b(sc_id).e()) {
-            for (ViewBean bean : jC.a(sc_id).d(fileName)) {
+        for (String fileName : DataManagerProvider.b(sc_id).e()) {
+            for (ViewBean bean : DataManagerProvider.a(sc_id).d(fileName)) {
                 if (bean.type == 6 && !var1.contains(bean.image.resName)) {
                     bean.image.resName = "default_image";
                     p = true;
@@ -117,8 +117,8 @@ public class PropertyActivity extends BaseAppCompatActivity implements Kw {
             }
         }
 
-        for (String fileName : jC.b(sc_id).d()) {
-            for (Map.Entry<String, ArrayList<BlockBean>> var4 : jC.a(sc_id).b(fileName).entrySet()) {
+        for (String fileName : DataManagerProvider.b(sc_id).d()) {
+            for (Map.Entry<String, ArrayList<BlockBean>> var4 : DataManagerProvider.a(sc_id).b(fileName).entrySet()) {
                 for (BlockBean bean : var4.getValue()) {
                     if ("setImage".equals(bean.opCode)) {
                         if (!var1.contains(bean.parameters.get(1))) {
@@ -135,12 +135,12 @@ public class PropertyActivity extends BaseAppCompatActivity implements Kw {
     public void o() {
         ViewBean viewBean;
         if (this.viewBean.id.equals("_fab")) {
-            viewBean = jC.a(sc_id).h(projectFileBean.getXmlName());
+            viewBean = DataManagerProvider.a(sc_id).h(projectFileBean.getXmlName());
         } else {
-            viewBean = jC.a(sc_id).c(projectFileBean.getXmlName(), this.viewBean.preId);
+            viewBean = DataManagerProvider.a(sc_id).c(projectFileBean.getXmlName(), this.viewBean.preId);
         }
 
-        cC.c(sc_id).a(projectFileBean.getXmlName(), viewBean.clone(), this.viewBean);
+        ViewHistoryManager.c(sc_id).a(projectFileBean.getXmlName(), viewBean.clone(), this.viewBean);
         viewBean.copy(this.viewBean);
         Intent var2 = new Intent();
         var2.putExtra("view_id", this.viewBean.id);
@@ -165,7 +165,7 @@ public class PropertyActivity extends BaseAppCompatActivity implements Kw {
             return;
         }
 
-        ro w = new ro(getApplicationContext());
+        FeatureUsageConfig w = new FeatureUsageConfig(getApplicationContext());
 
         Toolbar toolbar = binding.toolbar.toolbar;
         setSupportActionBar(toolbar);

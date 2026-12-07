@@ -19,7 +19,7 @@ import com.besome.sketch.lib.base.BaseAppCompatActivity;
 import java.lang.ref.WeakReference;
 
 import a.a.a.BaseAsyncTask;
-import a.a.a.Op;
+import a.a.a.ImageCollectionManager;
 import a.a.a.UiUtils;
 import pro.sketchware.R;
 import pro.sketchware.databinding.ManageImageBinding;
@@ -146,7 +146,7 @@ public class ManageImageActivity extends BaseAppCompatActivity implements ViewPa
             activity.h();
             activity.setResult(Activity.RESULT_OK);
             activity.finish();
-            Op.g().d();
+            ImageCollectionManager.g().d();
         }
 
         @Override

@@ -22,7 +22,7 @@ import com.besome.sketch.editor.manage.common.ResourceType;
 import java.io.File;
 import java.util.ArrayList;
 
-import a.a.a.Np;
+import a.a.a.FontCollectionManager;
 import a.a.a.FileHelper;
 import a.a.a.BaseFragment;
 import a.a.a.wq;
@@ -72,7 +72,7 @@ public class CollectionFontsFragment extends BaseFragment {
     }
 
     public void loadProjectResources() {
-        projectResourceBeans = Np.g().f();
+        projectResourceBeans = FontCollectionManager.g().f();
         adapter.notifyDataSetChanged();
 
         if (projectResourceBeans.isEmpty()) {
@@ -184,7 +184,7 @@ public class CollectionFontsFragment extends BaseFragment {
     @Override
     public void onDestroy() {
         super.onDestroy();
-        Np.g().d();
+        FontCollectionManager.g().d();
     }
 
     @Override

@@ -24,11 +24,11 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import a.a.a.DeviceUtils;
 import a.a.a.ToastUtil;
 import a.a.a.iC;
-import a.a.a.kv;
-import a.a.a.lv;
+import a.a.a.FirebasePreviewStepView;
+import a.a.a.FirebaseProjectSettingsView;
 import a.a.a.UiUtils;
-import a.a.a.mv;
-import a.a.a.nv;
+import a.a.a.FirebaseStorageUrlView;
+import a.a.a.FirebaseStepView;
 import mod.jbk.editor.manage.library.LibrarySettingsImporter;
 import pro.sketchware.R;
 import pro.sketchware.databinding.ManageLibraryFirebaseBinding;
@@ -40,7 +40,7 @@ public class FirebaseActivity extends BaseAppCompatActivity implements View.OnCl
     private static final int STEP_3 = 2;
     private String[] stepTitles;
     private String[] stepDescriptions;
-    private nv step;
+    private FirebaseStepView step;
     private ProjectLibraryBean firebaseSettings;
     private String sc_id;
     private int stepNumber = STEP_1;
@@ -64,19 +64,19 @@ public class FirebaseActivity extends BaseAppCompatActivity implements View.OnCl
         layout_container.removeAllViews();
         if (stepNumber == STEP_1) {
             cv_console.setVisibility(View.VISIBLE);
-            lv lvVar = new lv(this);
+            FirebaseProjectSettingsView lvVar = new FirebaseProjectSettingsView(this);
             layout_container.addView(lvVar);
             lvVar.setData(firebaseSettings);
             step = lvVar;
         } else if (stepNumber == STEP_2) {
             cv_console.setVisibility(View.VISIBLE);
-            mv mvVar = new mv(this);
+            FirebaseStorageUrlView mvVar = new FirebaseStorageUrlView(this);
             layout_container.addView(mvVar);
             mvVar.setData(firebaseSettings);
             step = mvVar;
         } else if (stepNumber == STEP_3) {
             cv_console.setVisibility(View.GONE);
-            kv kvVar = new kv(this);
+            FirebasePreviewStepView kvVar = new FirebasePreviewStepView(this);
             layout_container.addView(kvVar);
             kvVar.setData(firebaseSettings);
             step = kvVar;

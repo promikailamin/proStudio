@@ -86,30 +86,30 @@ import java.util.concurrent.atomic.AtomicReference;
 
 import a.a.a.SharedPrefsStore;
 import a.a.a.FB;
-import a.a.a.Fx;
+import a.a.a.BlockCodeGenerator;
 import a.a.a.DeviceUtils;
 import a.a.a.BaseAsyncTask;
-import a.a.a.Mp;
-import a.a.a.NB;
-import a.a.a.Ox;
-import a.a.a.Pp;
+import a.a.a.BlockCollectionManager;
+import a.a.a.PredefinedNameValidator;
+import a.a.a.LayoutXmlGenerator;
+import a.a.a.MoreBlockCollectionManager;
 import a.a.a.Rs;
 import a.a.a.Ss;
 import a.a.a.Ts;
-import a.a.a.Us;
-import a.a.a.Vs;
-import a.a.a.ZB;
-import a.a.a.bC;
+import a.a.a.CollectionBlockView;
+import a.a.a.BlockCategorySelectListener;
+import a.a.a.VariableNameValidator;
+import a.a.a.BlockHistoryManager;
 import a.a.a.eC;
-import a.a.a.jC;
+import a.a.a.DataManagerProvider;
 import a.a.a.jq;
 import a.a.a.kC;
 import a.a.a.UiUtils;
-import a.a.a.sq;
-import a.a.a.uq;
+import a.a.a.BlockPropertyConstants;
+import a.a.a.ReservedNames;
 import a.a.a.ViewUtil;
 import a.a.a.xB;
-import a.a.a.yq;
+import a.a.a.ProjectFilePaths;
 import dev.aldi.sayuti.block.ExtraPaletteBlock;
 import mod.bobur.VectorDrawableLoader;
 import mod.hey.studios.editor.view.IdGenerator;
@@ -142,7 +142,7 @@ import pro.sketchware.utility.FilePathUtil;
 import pro.sketchware.utility.SvgUtils;
 
 @SuppressLint({"ClickableViewAccessibility", "RtlHardcoded", "SetTextI18n", "DefaultLocale"})
-public class LogicEditorActivity extends BaseAppCompatActivity implements View.OnClickListener, Vs, View.OnTouchListener, MoreblockImporterDialog.CallBack {
+public class LogicEditorActivity extends BaseAppCompatActivity implements View.OnClickListener, BlockCategorySelectListener, View.OnTouchListener, MoreblockImporterDialog.CallBack {
 
     public LogicEditorBinding binding;
     private final Handler handler = new Handler();
@@ -192,7 +192,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
 
     public static ArrayList<String> getAllJavaFileNames(String projectScId) {
         ArrayList<String> javaFileNames = new ArrayList<>();
-        for (ProjectFileBean projectFile : jC.b(projectScId).b()) {
+        for (ProjectFileBean projectFile : DataManagerProvider.b(projectScId).b()) {
             javaFileNames.add(projectFile.getJavaName());
         }
         return javaFileNames;
@@ -200,7 +200,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
 
     public static ArrayList<String> getAllXmlFileNames(String projectScId) {
         ArrayList<String> xmlFileNames = new ArrayList<>();
-        for (ProjectFileBean projectFile : jC.b(projectScId).b()) {
+        for (ProjectFileBean projectFile : DataManagerProvider.b(projectScId).b()) {
             String xmlName = projectFile.getXmlName();
             if (xmlName != null && !xmlName.isEmpty()) {
                 xmlFileNames.add(xmlName);
@@ -215,7 +215,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         // construction and mutation (including the o.g next-id counter) runs as a single
         // UI-thread batch. Previously Rs views were constructed and o.g updated on the
         // worker thread, racing UI-thread copy/paste actions that also allocate ids.
-        ArrayList<BlockBean> eventBlocks = jC.a(scId).a(M.getJavaName(), id + "_" + eventName);
+        ArrayList<BlockBean> eventBlocks = DataManagerProvider.a(scId).a(M.getJavaName(), id + "_" + eventName);
         if (eventBlocks == null) {
             return;
         }
@@ -289,7 +289,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
 
     private void redo() {
         if (!isDragged) {
-            HistoryBlockBean historyBlockBean = bC.d(scId).i(s());
+            HistoryBlockBean historyBlockBean = BlockHistoryManager.d(scId).i(s());
             if (historyBlockBean != null) {
                 int actionType = historyBlockBean.getActionType();
                 if (actionType == HistoryBlockBean.ACTION_TYPE_ADD) {
@@ -336,7 +336,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
     }
 
     public void E() {
-        eC a2 = jC.a(scId);
+        eC a2 = DataManagerProvider.a(scId);
         String javaName = M.getJavaName();
         a2.a(javaName, id + "_" + eventName, o.getBlocks());
     }
@@ -347,7 +347,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         LogicPopupAddListBinding dialogBinding = LogicPopupAddListBinding.inflate(getLayoutInflater());
         RadioGroup radioGroup = dialogBinding.rgType;
         TextInputEditText editText = dialogBinding.edInput;
-        ZB zb = new ZB(this, dialogBinding.tiInput, uq.b, uq.a(), jC.a(scId).a(M));
+        VariableNameValidator zb = new VariableNameValidator(this, dialogBinding.tiInput, ReservedNames.b, ReservedNames.a(), DataManagerProvider.a(scId).a(M));
         dialog.setView(dialogBinding.getRoot());
         dialog.setPositiveButton(R.string.common_word_add, (v, which) -> {
             if (zb.b()) {
@@ -376,7 +376,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         LogicPopupAddVariableBinding dialogBinding = LogicPopupAddVariableBinding.inflate(getLayoutInflater());
         RadioGroup radioGroup = dialogBinding.rgType;
         TextInputEditText editText = dialogBinding.edInput;
-        ZB nameValidator = new ZB(this, dialogBinding.tiInput, uq.b, uq.a(), jC.a(scId).a(M));
+        VariableNameValidator nameValidator = new VariableNameValidator(this, dialogBinding.tiInput, ReservedNames.b, ReservedNames.a(), DataManagerProvider.a(scId).a(M));
         dialog.setView(dialogBinding.getRoot());
         dialog.setPositiveButton(R.string.common_word_add, (v, which) -> {
             int variableType = 1;
@@ -407,7 +407,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
     }
 
     public void I() {
-        ArrayList<MoreBlockCollectionBean> moreBlocks = Pp.h().f();
+        ArrayList<MoreBlockCollectionBean> moreBlocks = MoreBlockCollectionManager.h().f();
         new MoreblockImporterDialog(this, moreBlocks, this).show();
     }
 
@@ -416,7 +416,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         dialog.setTitle(R.string.logic_editor_title_remove_list);
         PropertyPopupSelectorSingleBinding dialogBinding = PropertyPopupSelectorSingleBinding.inflate(getLayoutInflater());
         ViewGroup viewGroup = dialogBinding.rgContent;
-        for (Pair<Integer, String> list : jC.a(scId).j(M.getJavaName())) {
+        for (Pair<Integer, String> list : DataManagerProvider.a(scId).j(M.getJavaName())) {
             viewGroup.addView(e(list.second));
         }
         dialog.setView(dialogBinding.getRoot());
@@ -427,7 +427,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
                 RadioButton radioButton = (RadioButton) viewGroup.getChildAt(i);
                 if (radioButton.isChecked()) {
                     if (!o.b(Helper.getText(radioButton))) {
-                        if (!jC.a(scId).b(M.getJavaName(), Helper.getText(radioButton), id + "_" + eventName)) {
+                        if (!DataManagerProvider.a(scId).b(M.getJavaName(), Helper.getText(radioButton), id + "_" + eventName)) {
                             l(Helper.getText(radioButton));
                             // list was not used anywhere and has been removed successfully
                             v.dismiss();
@@ -452,7 +452,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         dialog.setTitle(R.string.logic_editor_title_remove_variable);
         PropertyPopupSelectorSingleBinding dialogBinding = PropertyPopupSelectorSingleBinding.inflate(getLayoutInflater());
         ViewGroup viewGroup = dialogBinding.rgContent;
-        for (Pair<Integer, String> next : jC.a(scId).k(M.getJavaName())) {
+        for (Pair<Integer, String> next : DataManagerProvider.a(scId).k(M.getJavaName())) {
             RadioButton e = e(next.second);
             e.setTag(next.first);
             viewGroup.addView(e);
@@ -465,7 +465,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
                 RadioButton radioButton = (RadioButton) viewGroup.getChildAt(i);
                 if (radioButton.isChecked()) {
                     if (!o.c(Helper.getText(radioButton))) {
-                        if (!jC.a(scId).c(M.getJavaName(), Helper.getText(radioButton), id + "_" + eventName)) {
+                        if (!DataManagerProvider.a(scId).c(M.getJavaName(), Helper.getText(radioButton), id + "_" + eventName)) {
                             m(Helper.getText(radioButton));
                             // variable was not used anywhere and has been removed successfully
                             v.dismiss();
@@ -495,7 +495,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
 
     private void undo() {
         if (!isDragged) {
-            HistoryBlockBean history = bC.d(scId).j(s());
+            HistoryBlockBean history = BlockHistoryManager.d(scId).j(s());
             if (history != null) {
                 int actionType = history.getActionType();
                 if (actionType == HistoryBlockBean.ACTION_TYPE_ADD) {
@@ -594,7 +594,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
             return imageView;
         }
 
-        File imageFile = new File(jC.d(scId).f(name));
+        File imageFile = new File(DataManagerProvider.d(scId).f(name));
         if (imageFile.exists()) {
             String path = imageFile.getAbsolutePath();
             Uri uri = FileProvider.getUriForFile(this, getPackageName() + ".provider", imageFile);
@@ -705,7 +705,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
     }
 
     public void a(int i, String str) {
-        jC.a(scId).b(M.getJavaName(), i, str);
+        DataManagerProvider.a(scId).b(M.getJavaName(), i, str);
         a(1, 0xffcc5b22);
     }
 
@@ -752,7 +752,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         ss.E.m();
         ss.E.p().k();
         ss.E.pa.b();
-        bC.d(scId).a(s(), clone, ss.E.getBean().clone());
+        BlockHistoryManager.d(scId).a(s(), clone, ss.E.getBean().clone());
         C();
     }
 
@@ -772,7 +772,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
 
         binding.recyclerView.setLayoutManager(new LinearLayoutManager(this));
 
-        ArrayList<String> images = jC.d(scId).m();
+        ArrayList<String> images = DataManagerProvider.d(scId).m();
         images.addAll(new VectorDrawableLoader().getVectorDrawables(DesignActivity.sc_id));
         if (selectingImage) {
             images.add(0, "default_image");
@@ -877,7 +877,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
                             if (eventName.equals("onBindCustomView")) {
                                 String drawerPrefix = "_drawer_";
                                 String lookupId = id.startsWith(drawerPrefix) ? id.substring(drawerPrefix.length()) : id;
-                                var eC = jC.a(scId);
+                                var eC = DataManagerProvider.a(scId);
                                 // Drawer-view events carry a "_drawer_" prefix on the id (namespaced
                                 // logic keys); strip it for view lookups. Resolve in the layout the
                                 // event belongs to first, so a same-named main-layout widget can't
@@ -899,7 +899,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
 
                             if (!parameter.isEmpty()) {
                                 if (ss.b.equals("m")) {
-                                    eC eC = jC.a(scId);
+                                    eC eC = DataManagerProvider.a(scId);
 
                                     switch (ss.c) {
                                         case "varInt":
@@ -1067,7 +1067,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
 
                                         case "resource_bg":
                                         case "resource":
-                                            for (String str : jC.d(scId).m()) {
+                                            for (String str : DataManagerProvider.d(scId).m()) {
                                                 // Like this in vanilla Sketchware. Don't ask me why.
                                                 //noinspection StatementWithEmptyBody
                                                 if (parameter.equals(str)) {
@@ -1076,7 +1076,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
                                             break;
 
                                         case "activity":
-                                            for (String str : jC.b(scId).d()) {
+                                            for (String str : DataManagerProvider.b(scId).d()) {
                                                 // Like this in vanilla Sketchware. Don't ask me why.
                                                 //noinspection StatementWithEmptyBody
                                                 if (parameter.equals(str.substring(str.indexOf(".java")))) {
@@ -1085,7 +1085,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
                                             break;
 
                                         case "sound":
-                                            for (String str : jC.d(scId).p()) {
+                                            for (String str : DataManagerProvider.d(scId).p()) {
                                                 // Like this in vanilla Sketchware. Don't ask me why.
                                                 //noinspection StatementWithEmptyBody
                                                 if (parameter.equals(str)) {
@@ -1249,7 +1249,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
             arrayList2.add(blockBean);
         }
         try {
-            Mp.h().a(str, arrayList2, true);
+            BlockCollectionManager.h().a(str, arrayList2, true);
             O.a(str, arrayList2).setOnTouchListener(this);
         } catch (Exception e) {
             crashlytics.recordException(e);
@@ -1269,7 +1269,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
             return true;
         }
         if (blockBean.opCode.equals("definedFunc")) {
-            Iterator<Pair<String, String>> it = jC.a(scId).i(M.getJavaName()).iterator();
+            Iterator<Pair<String, String>> it = DataManagerProvider.a(scId).i(M.getJavaName()).iterator();
             boolean z = false;
             while (it.hasNext()) {
                 if (blockBean.spec.equals(ReturnMoreblockManager.getMbName(it.next().second))) {
@@ -1296,7 +1296,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
     }
 
     public void b(int i, String str) {
-        jC.a(scId).c(M.getJavaName(), i, str);
+        DataManagerProvider.a(scId).c(M.getJavaName(), i, str);
         a(0, 0xffee7d16);
     }
 
@@ -1357,7 +1357,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         editText.setLines(1);
         editText.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         editText.setImeOptions(EditorInfo.IME_ACTION_DONE);
-        NB nb = new NB(this, dialogBinding.tiInput, Mp.h().g());
+        PredefinedNameValidator nb = new PredefinedNameValidator(this, dialogBinding.tiInput, BlockCollectionManager.h().g());
         dialog.setView(dialogBinding.getRoot());
         dialog.setPositiveButton(R.string.common_word_save, (v, which) -> {
             if (nb.b()) {
@@ -1389,7 +1389,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
     }
 
     public void c(String str, String str2) {
-        jC.a(scId).a(M.getJavaName(), str, str2);
+        DataManagerProvider.a(scId).a(M.getJavaName(), str, str2);
         a(8, 0xff8a55d7);
     }
 
@@ -1420,7 +1420,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         if (fontName.equalsIgnoreCase("default_font")) {
             typeface = Typeface.DEFAULT;
         } else {
-            String fontPath = jC.d(scId).d(fontName);
+            String fontPath = DataManagerProvider.d(scId).d(fontName);
             File fontFile = fontPath != null ? new File(fontPath) : null;
             if (fontFile != null && fontFile.exists() && fontFile.length() > 0) {
                 try {
@@ -1460,7 +1460,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         PropertyPopupSelectorColorBinding dialogBinding = PropertyPopupSelectorColorBinding.inflate(getLayoutInflater());
         RadioGroup radioGroup = dialogBinding.rg;
         LinearLayout linearLayout = dialogBinding.content;
-        ArrayList<String> fontNames = jC.d(scId).k();
+        ArrayList<String> fontNames = DataManagerProvider.d(scId).k();
         fontNames.add(0, "default_font");
         for (String fontName : fontNames) {
             RadioButton font = getFontRadioButton(fontName);
@@ -1587,7 +1587,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         String xmlName = M.getXmlName();
 
         if (eventName.equals("onBindCustomView")) {
-            var eC = jC.a(scId);
+            var eC = DataManagerProvider.a(scId);
             // Drawer-view events carry a "_drawer_" prefix on the id (namespaced logic keys).
             // Resolve in the layout the event belongs to first; legacy raw-id events fall back.
             boolean isDrawerEvent = id.startsWith("_drawer_");
@@ -1604,12 +1604,12 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         }
 
         dialog.setTitle(R.string.logic_editor_title_select_view);
-        ArrayList<ViewBean> views = jC.a(scId).d(xmlName);
+        ArrayList<ViewBean> views = DataManagerProvider.a(scId).d(xmlName);
         for (ViewBean viewBean : views) {
             String convert = viewBean.convert;
             String typeName = convert.isEmpty() ? ViewBean.getViewTypeName(viewBean.type) : IdGenerator.getLastPath(convert);
             if (!convert.equals("include")) {
-                Set<String> toNotAdd = new Ox(new jq(), M).readAttributesToReplace(viewBean);
+                Set<String> toNotAdd = new LayoutXmlGenerator(new jq(), M).readAttributesToReplace(viewBean);
                 if (!toNotAdd.contains("android:id")) {
                     String classInfo = ss.getClassInfo().getClassName();
                     if ((classInfo.equals("CheckBox") && viewBean.getClassInfo().a("CompoundButton")) || viewBean.getClassInfo().a(classInfo)) {
@@ -1658,7 +1658,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
 
     @Override
     public void finish() {
-        bC.d(scId).b(s());
+        BlockHistoryManager.d(scId).b(s());
         super.finish();
     }
 
@@ -1759,13 +1759,13 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
             }
         });
 
-        for (String soundName : jC.d(scId).p()) {
+        for (String soundName : DataManagerProvider.d(scId).p()) {
             RadioButton sound = e(soundName);
             radioGroup.addView(sound);
             if (soundName.equals(ss.getArgValue())) {
                 sound.setChecked(true);
             }
-            sound.setOnClickListener(v -> soundPool.load(jC.d(scId).i(Helper.getText(sound)), 1));
+            sound.setOnClickListener(v -> soundPool.load(DataManagerProvider.d(scId).i(Helper.getText(sound)), 1));
         }
         dialog.setView(dialogBinding.getRoot());
         dialog.setPositiveButton(R.string.common_word_select, (v, which) -> {
@@ -1803,7 +1803,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         dialog.setTitle(R.string.logic_editor_title_select_typeface);
         PropertyPopupSelectorSingleBinding dialogBinding = PropertyPopupSelectorSingleBinding.inflate(getLayoutInflater());
         RadioGroup radioGroup = dialogBinding.rgContent;
-        for (Pair<Integer, String> pair : sq.a("property_text_style")) {
+        for (Pair<Integer, String> pair : BlockPropertyConstants.a("property_text_style")) {
             RadioButton e = e(pair.second);
             radioGroup.addView(e);
             if (pair.second.equals(ss.getArgValue())) {
@@ -1837,7 +1837,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
     }
 
     public void l(String str) {
-        jC.a(scId).o(M.getJavaName(), str);
+        DataManagerProvider.a(scId).o(M.getJavaName(), str);
         a(1, 0xffcc5b22);
     }
 
@@ -1851,7 +1851,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
     }
 
     public void m(String str) {
-        jC.a(scId).p(M.getJavaName(), str);
+        DataManagerProvider.a(scId).p(M.getJavaName(), str);
         a(0, 0xffee7d16);
     }
 
@@ -1869,7 +1869,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         dialog.setTitle(R.string.view_widget_favorites_delete_title);
         dialog.setMessage(R.string.logic_block_favorites_delete_message);
         dialog.setPositiveButton(R.string.common_word_delete, (v, which) -> {
-            Mp.h().a(str, true);
+            BlockCollectionManager.h().a(str, true);
             O.a(str);
             v.dismiss();
         });
@@ -2013,8 +2013,8 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
         getMenuInflater().inflate(R.menu.logic_menu, menu);
-        menu.findItem(R.id.menu_logic_redo).setEnabled(M != null && bC.d(scId).g(s()));
-        menu.findItem(R.id.menu_logic_undo).setEnabled(M != null && bC.d(scId).h(s()));
+        menu.findItem(R.id.menu_logic_redo).setEnabled(M != null && BlockHistoryManager.d(scId).g(s()));
+        menu.findItem(R.id.menu_logic_undo).setEnabled(M != null && BlockHistoryManager.d(scId).h(s()));
         return true;
     }
 
@@ -2042,7 +2042,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
 
         String title;
         if (eventName.equals("moreBlock")) {
-            title = getString(R.string.root_spec_common_define) + " " + ReturnMoreblockManager.getLogicEditorTitle(jC.a(scId).b(M.getJavaName(), id));
+            title = getString(R.string.root_spec_common_define) + " " + ReturnMoreblockManager.getLogicEditorTitle(DataManagerProvider.a(scId).b(M.getJavaName(), id));
         } else if (id.equals("_fab")) {
             title = xB.getEventTitle(this, "fab", eventName);
         } else {
@@ -2094,10 +2094,10 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
         bundle.putParcelable("project_file", M);
         super.onSaveInstanceState(bundle);
         ArrayList<BlockBean> blocks = o.getBlocks();
-        eC a2 = jC.a(scId);
+        eC a2 = DataManagerProvider.a(scId);
         String javaName = M.getJavaName();
         a2.a(javaName, id + "_" + eventName, blocks);
-        jC.a(scId).k();
+        DataManagerProvider.a(scId).k();
     }
 
     @Override
@@ -2253,7 +2253,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
                     }
                     int[] oLocationOnScreen = new int[2];
                     o.getLocationOnScreen(oLocationOnScreen);
-                    bC.d(scId).b(s(), arrayList, ((int) s) - oLocationOnScreen[0], ((int) t) - oLocationOnScreen[1], blockBean2, blockBean3);
+                    BlockHistoryManager.d(scId).b(s(), arrayList, ((int) s) - oLocationOnScreen[0], ((int) t) - oLocationOnScreen[1], blockBean2, blockBean3);
                     C();
                 }
             } else if (logicTopMenu.isFavoriteActive) {
@@ -2281,8 +2281,8 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
                 c(rs7);
             } else if (logicTopMenu.isDetailActive) {
                 c(false);
-                if (v instanceof Us) {
-                    o(((Us) v).T);
+                if (v instanceof CollectionBlockView) {
+                    o(((CollectionBlockView) v).T);
                 }
             } else if (logicTopMenu.isCopyActive) {
                 a(false);
@@ -2344,7 +2344,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
                 ArrayList<BlockBean> a3 = a(arrayList2, width, a2, true);
                 int[] oLocationOnScreen = new int[2];
                 o.getLocationOnScreen(oLocationOnScreen);
-                bC.d(scId).a(s(), a3, width - oLocationOnScreen[0], a2 - oLocationOnScreen[1], null, null);
+                BlockHistoryManager.d(scId).a(s(), a3, width - oLocationOnScreen[0], a2 - oLocationOnScreen[1], null, null);
                 C();
             } else if (v instanceof Rs rs13) {
                 dummy.a(this.v);
@@ -2358,7 +2358,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
                     }
                     int[] locationOnScreen = new int[2];
                     o.getLocationOnScreen(locationOnScreen);
-                    bC.d(scId).a(s(), a4.getBean().clone(), this.v[0] - locationOnScreen[0], this.v[1] - locationOnScreen[1], clone3, blockBean3);
+                    BlockHistoryManager.d(scId).a(s(), a4.getBean().clone(), this.v[0] - locationOnScreen[0], this.v[1] - locationOnScreen[1], clone3, blockBean3);
                     if (clone3 != null) {
                         clone3.print();
                     }
@@ -2368,7 +2368,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
                 } else if (rs13.getBlockType() == 2) {
                     int addTargetId2 = o.getAddTargetId();
                     BlockBean clone5 = addTargetId2 >= 0 ? o.a(addTargetId2).getBean().clone() : null;
-                    ArrayList<BlockBean> data = ((Us) v).getData();
+                    ArrayList<BlockBean> data = ((CollectionBlockView) v).getData();
                     ArrayList<BlockBean> a5 = a(data, this.v[0], this.v[1], true);
                     if (!a5.isEmpty()) {
                         Rs a6 = o.a(a5.get(0).id);
@@ -2379,7 +2379,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
                         }
                         int[] locationOnScreen = new int[2];
                         o.getLocationOnScreen(locationOnScreen);
-                        bC.d(scId).a(s(), a5, this.v[0] - locationOnScreen[0], this.v[1] - locationOnScreen[1], clone5, blockBean3);
+                        BlockHistoryManager.d(scId).a(s(), a5, this.v[0] - locationOnScreen[0], this.v[1] - locationOnScreen[1], clone5, blockBean3);
                     }
                     o.c();
                 } else {
@@ -2422,7 +2422,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
                         o.getLocationOnScreen(locationOnScreen);
                         int x = locationOnScreen[0];
                         int y = locationOnScreen[1];
-                        bC.d(scId).a(s(), arrayList3, arrayList4, ((int) s) - x, ((int) t) - y, this.v[0] - x, this.v[1] - y, blockBean, clone7, clone6, blockBean3);
+                        BlockHistoryManager.d(scId).a(s(), arrayList3, arrayList4, ((int) s) - x, ((int) t) - y, this.v[0] - x, this.v[1] - y, blockBean, clone7, clone6, blockBean3);
                     }
                     o.c();
                 }
@@ -2479,7 +2479,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
                 f(false);
                 h(true);
                 dummy.a((Rs) currentTouchedView);
-                o.a((Rs) currentTouchedView, ((Us) currentTouchedView).getData());
+                o.a((Rs) currentTouchedView, ((CollectionBlockView) currentTouchedView).getData());
             } else {
                 dummy.a((Rs) currentTouchedView);
                 o.a((Rs) currentTouchedView);
@@ -2500,16 +2500,16 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
     }
 
     public final String s() {
-        return bC.a(M.getJavaName(), id, eventName);
+        return BlockHistoryManager.a(M.getJavaName(), id, eventName);
     }
 
     public void showSourceCode() {
-        yq yq = new yq(this, scId);
-        yq.a(jC.c(scId), jC.b(scId), jC.a(scId));
+        ProjectFilePaths filePaths = new ProjectFilePaths(this, scId);
+        filePaths.a(DataManagerProvider.c(scId), DataManagerProvider.b(scId), DataManagerProvider.a(scId));
 
         boolean isFragment = M.fileName.contains("_fragment");
 
-        String code = new Fx(M.getActivityName(), yq.N, o.getBlocks(), isViewBindingEnabled).a();
+        String code = new BlockCodeGenerator(M.getActivityName(), filePaths.N, o.getBlocks(), isViewBindingEnabled).a();
         code = code.replaceAll("\\$className", M.getActivityName())
                 .replaceAll("\\$context", isFragment ? "getContext()" : M.getActivityName() + ".this");
 
@@ -2543,7 +2543,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
     public void z() {
         O.a();
         Executors.newSingleThreadExecutor().execute(() -> {
-            ArrayList<BlockCollectionBean> collections = Mp.h().f();
+            ArrayList<BlockCollectionBean> collections = BlockCollectionManager.h().f();
             runOnUiThread(() -> {
                 if (!isFinishing() && !isDestroyed()) {
                     for (BlockCollectionBean next : collections) {

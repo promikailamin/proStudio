@@ -12,9 +12,9 @@ import android.widget.TextView;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-import a.a.a.Kw;
+import a.a.a.PropertyValueChangeListener;
 import a.a.a.UiUtils;
-import a.a.a.sq;
+import a.a.a.BlockPropertyConstants;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
 import pro.sketchware.databinding.PropertyPopupSelectorGravityBinding;
@@ -32,7 +32,7 @@ public class PropertyGravityItem extends RelativeLayout implements View.OnClickL
     private int icon;
     private View propertyItem;
     private View propertyMenuItem;
-    private Kw valueChangeListener;
+    private PropertyValueChangeListener valueChangeListener;
 
     public PropertyGravityItem(Context context, boolean z) {
         super(context);
@@ -64,7 +64,7 @@ public class PropertyGravityItem extends RelativeLayout implements View.OnClickL
 
     public void setValue(int value) {
         gravityValue = value;
-        tvValue.setText(sq.a(value));
+        tvValue.setText(BlockPropertyConstants.a(value));
     }
 
     @Override
@@ -79,7 +79,7 @@ public class PropertyGravityItem extends RelativeLayout implements View.OnClickL
         }
     }
 
-    public void setOnPropertyValueChangeListener(Kw onPropertyValueChangeListener) {
+    public void setOnPropertyValueChangeListener(PropertyValueChangeListener onPropertyValueChangeListener) {
         valueChangeListener = onPropertyValueChangeListener;
     }
 

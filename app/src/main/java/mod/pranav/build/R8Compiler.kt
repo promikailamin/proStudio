@@ -1,6 +1,6 @@
 package mod.pranav.build
 
-import a.a.a.yq
+import a.a.a.ProjectFilePaths
 import android.os.Process
 import com.android.tools.r8.CompilationMode
 import com.android.tools.r8.OutputMode
@@ -20,11 +20,11 @@ class R8Compiler(
     val libs: Array<String>,
     private val inputs: Array<String>,
     private val minApi: Int,
-    val yq: yq
+    val ProjectFilePaths: ProjectFilePaths
 ) {
 
     fun compile() {
-        val outputDir = File(yq.binDirectoryPath, "dex")
+        val outputDir = File(ProjectFilePaths.binDirectoryPath, "dex")
         outputDir.deleteRecursively()
         outputDir.mkdirs()
         val output = outputDir.toPath()
@@ -32,7 +32,7 @@ class R8Compiler(
             .addProgramFiles(inputs.map { Paths.get(it) })
             .addProguardConfiguration(rules, Origin.unknown())
             .addProguardConfigurationFiles(configs.map { Paths.get(it) })
-            .setProguardMapOutputPath(Paths.get(yq.proguardMappingPath))
+            .setProguardMapOutputPath(Paths.get(ProjectFilePaths.proguardMappingPath))
             .setMinApiLevel(minApi)
             .addLibraryFiles(libs.map { Paths.get(it) })
             .setOutput(output, OutputMode.DexIndexed)
@@ -43,7 +43,7 @@ class R8Compiler(
          * CompileException default, R8 uses every CPU core, which heats up phones and multiplies peak memory use.
          * Use a few low priority threads instead, it's slower but much cooler and more stable.
          */
-        val threads = ProguardHandler(yq.sc_id).getR8Threads()
+        val threads = ProguardHandler(ProjectFilePaths.sc_id).getR8Threads()
         fun telemetry(stage: String) {
             try {
                 val runtime = Runtime.getRuntime()

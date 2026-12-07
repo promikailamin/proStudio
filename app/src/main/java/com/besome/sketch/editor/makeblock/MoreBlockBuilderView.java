@@ -18,10 +18,10 @@ import java.util.Arrays;
 import java.util.regex.Pattern;
 
 import a.a.a.Rs;
-import a.a.a.ZB;
+import a.a.a.VariableNameValidator;
 import a.a.a.ToastUtil;
 import a.a.a.UiUtils;
-import a.a.a.uq;
+import a.a.a.ReservedNames;
 import a.a.a.ViewUtil;
 import mod.hey.studios.moreblock.MoreblockValidator;
 import mod.hey.studios.moreblock.ReturnMoreblockManager;
@@ -39,8 +39,8 @@ public class MoreBlockBuilderView extends LinearLayout {
     private boolean customVariableInvalid;
     private Activity activity;
     private VariableItemView addVariable;
-    private ZB variableNameValidator;
-    private ZB labelTextValidator;
+    private VariableNameValidator variableNameValidator;
+    private VariableNameValidator labelTextValidator;
     private MoreblockValidator blockNameValidator;
     private Rs block;
 
@@ -57,9 +57,9 @@ public class MoreBlockBuilderView extends LinearLayout {
         initRefresh();
         addVariable = new VariableItemView(activity);
         binding.varTypeSpinner.addView(addVariable);
-        blockNameValidator = new MoreblockValidator(activity, binding.tiName, uq.b, uq.a(), new ArrayList<>());
-        labelTextValidator = new ZB(activity, binding.tiLabel, uq.b, uq.a(), new ArrayList<>());
-        variableNameValidator = new ZB(activity, binding.tiVariableName, uq.b, uq.a(), new ArrayList<>());
+        blockNameValidator = new MoreblockValidator(activity, binding.tiName, ReservedNames.b, ReservedNames.a(), new ArrayList<>());
+        labelTextValidator = new VariableNameValidator(activity, binding.tiLabel, ReservedNames.b, ReservedNames.a(), new ArrayList<>());
+        variableNameValidator = new VariableNameValidator(activity, binding.tiVariableName, ReservedNames.b, ReservedNames.a(), new ArrayList<>());
         binding.edName.setPrivateImeOptions("defaultInputmode=english;");
         binding.edLabel.setPrivateImeOptions("defaultInputmode=english;");
         binding.edVariableName.setPrivateImeOptions("defaultInputmode=english;");
@@ -85,7 +85,7 @@ public class MoreBlockBuilderView extends LinearLayout {
                     variablesSpecAndNamePair.add(new Pair<>(fullSpec, Helper.getText(binding.edVariableName)));
                     updateBlockPreview(binding.blockArea, binding.removeArea, block, Helper.getText(binding.edName), variablesSpecAndNamePair);
 
-                    ArrayList<String> reservedVariableNames = new ArrayList<>(Arrays.asList(uq.a()));
+                    ArrayList<String> reservedVariableNames = new ArrayList<>(Arrays.asList(ReservedNames.a()));
 
                     for (Pair<String, String> variable : variablesSpecAndNamePair) {
                         if (!variable.first.equals("t")) {
@@ -121,7 +121,7 @@ public class MoreBlockBuilderView extends LinearLayout {
                 binding.parameter.setText("");
                 binding.name.setText("");
 
-                ArrayList<String> prohibitedVariableNames = new ArrayList<>(Arrays.asList(uq.a()));
+                ArrayList<String> prohibitedVariableNames = new ArrayList<>(Arrays.asList(ReservedNames.a()));
                 for (Pair<String, String> variable : variablesSpecAndNamePair) {
                     if (!(variable.first).equals("t")) {
                         prohibitedVariableNames.add(variable.second);
@@ -217,7 +217,7 @@ public class MoreBlockBuilderView extends LinearLayout {
                     }
 
                     variables.remove(indexOfChild);
-                    ArrayList<String> reservedVariableNames = new ArrayList<>(Arrays.asList(uq.a()));
+                    ArrayList<String> reservedVariableNames = new ArrayList<>(Arrays.asList(ReservedNames.a()));
 
                     for (Pair<String, String> parameter : variables) {
                         if (!parameter.first.equals("t")) {
@@ -267,7 +267,7 @@ public class MoreBlockBuilderView extends LinearLayout {
     }
 
     public void setFuncNameValidator(ArrayList<String> var1) {
-        blockNameValidator = new MoreblockValidator(activity, binding.tiName, uq.b, uq.a(), var1);
+        blockNameValidator = new MoreblockValidator(activity, binding.tiName, ReservedNames.b, ReservedNames.a(), var1);
     }
 
 }

@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.Random;
 
 import a.a.a.UiUtils;
-import a.a.a.tq;
+import a.a.a.QuizListManager;
 import pro.sketchware.R;
 import pro.sketchware.databinding.QuizBoardBinding;
 
@@ -82,7 +82,7 @@ public class QuizBoard extends LinearLayout implements View.OnClickListener {
 
     public void b() {
         if (q == null || q.isEmpty()) {
-            q = tq.a();
+            q = QuizListManager.a();
         }
 
         int var1 = new Random().nextInt(q.size());

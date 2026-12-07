@@ -33,7 +33,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import a.a.a.BaseAsyncTask;
-import a.a.a.jC;
+import a.a.a.DataManagerProvider;
 import a.a.a.UiUtils;
 import dev.aldi.sayuti.editor.manage.ManageLocalLibraryActivity;
 import mod.hey.studios.activity.managers.nativelib.ManageNativelibsActivity;
@@ -268,16 +268,16 @@ public class ManageLibraryActivity extends BaseAppCompatActivity implements View
     }
 
     private void saveLibraryConfiguration() {
-        jC.c(sc_id).b(compatLibraryBean);
-        jC.c(sc_id).c(firebaseLibraryBean);
-        jC.c(sc_id).a(admobLibraryBean);
-        jC.c(sc_id).d(googleMapLibraryBean);
-        jC.c(sc_id).k();
-        jC.b(sc_id).a(jC.c(sc_id));
-        jC.a(sc_id).a(jC.b(sc_id));
-        jC.a(sc_id).a(firebaseLibraryBean);
-        jC.a(sc_id).a(admobLibraryBean, jC.b(sc_id));
-        jC.a(sc_id).b(googleMapLibraryBean, jC.b(sc_id));
+        DataManagerProvider.c(sc_id).b(compatLibraryBean);
+        DataManagerProvider.c(sc_id).c(firebaseLibraryBean);
+        DataManagerProvider.c(sc_id).a(admobLibraryBean);
+        DataManagerProvider.c(sc_id).d(googleMapLibraryBean);
+        DataManagerProvider.c(sc_id).k();
+        DataManagerProvider.b(sc_id).a(DataManagerProvider.c(sc_id));
+        DataManagerProvider.a(sc_id).a(DataManagerProvider.b(sc_id));
+        DataManagerProvider.a(sc_id).a(firebaseLibraryBean);
+        DataManagerProvider.a(sc_id).a(admobLibraryBean, DataManagerProvider.b(sc_id));
+        DataManagerProvider.a(sc_id).b(googleMapLibraryBean, DataManagerProvider.b(sc_id));
     }
 
     @Override
@@ -375,25 +375,25 @@ public class ManageLibraryActivity extends BaseAppCompatActivity implements View
         super.onPostCreate(savedInstanceState);
 
         if (savedInstanceState == null) {
-            compatLibraryBean = jC.c(sc_id).c();
+            compatLibraryBean = DataManagerProvider.c(sc_id).c();
             if (compatLibraryBean == null) {
                 compatLibraryBean = new ProjectLibraryBean(ProjectLibraryBean.PROJECT_LIB_TYPE_COMPAT);
             }
             originalCompatUseYn = compatLibraryBean.useYn;
 
-            firebaseLibraryBean = jC.c(sc_id).d();
+            firebaseLibraryBean = DataManagerProvider.c(sc_id).d();
             if (firebaseLibraryBean == null) {
                 firebaseLibraryBean = new ProjectLibraryBean(ProjectLibraryBean.PROJECT_LIB_TYPE_FIREBASE);
             }
             originalFirebaseUseYn = firebaseLibraryBean.useYn;
 
-            admobLibraryBean = jC.c(sc_id).b();
+            admobLibraryBean = DataManagerProvider.c(sc_id).b();
             if (admobLibraryBean == null) {
                 admobLibraryBean = new ProjectLibraryBean(ProjectLibraryBean.PROJECT_LIB_TYPE_ADMOB);
             }
             originalAdmobUseYn = admobLibraryBean.useYn;
 
-            googleMapLibraryBean = jC.c(sc_id).e();
+            googleMapLibraryBean = DataManagerProvider.c(sc_id).e();
             if (googleMapLibraryBean == null) {
                 googleMapLibraryBean = new ProjectLibraryBean(ProjectLibraryBean.PROJECT_LIB_TYPE_GOOGLE_MAP);
             }

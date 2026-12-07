@@ -17,16 +17,16 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
 
-import a.a.a.Uu;
+import a.a.a.AdMobStepView;
 import a.a.a.ToastUtil;
-import a.a.a.gB;
+import a.a.a.ViewAnimationUtils;
 import a.a.a.ViewUtil;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
 import pro.sketchware.databinding.ManageLibraryAdmobSetUnitBinding;
 import pro.sketchware.databinding.PropertyPopupSelectorSingleBinding;
 
-public class AssignAdUnitStepView extends LinearLayout implements Uu, OnClickListener {
+public class AssignAdUnitStepView extends LinearLayout implements AdMobStepView, OnClickListener {
     public ManageLibraryAdmobSetUnitBinding binding;
     private final ArrayList<String> adUnits = new ArrayList<>();
     private String bannerAdUnitId = "";
@@ -89,7 +89,7 @@ public class AssignAdUnitStepView extends LinearLayout implements Uu, OnClickLis
     @SuppressLint("SetTextI18n")
     private void initialize(Context context) {
         binding = ManageLibraryAdmobSetUnitBinding.inflate(LayoutInflater.from(context), this, true);
-        gB.b(this, 600, 200, null);
+        ViewAnimationUtils.b(this, 600, 200, null);
         bannerAdName = binding.tvBannerName;
         bannerAdUnitIdView = binding.tvBannerId;
         interstitialAdName = binding.tvInterName;

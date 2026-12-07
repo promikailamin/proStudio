@@ -12,7 +12,7 @@ import android.widget.TextView;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-import a.a.a.Kw;
+import a.a.a.PropertyValueChangeListener;
 import a.a.a.UiUtils;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
@@ -48,7 +48,7 @@ public class PropertyIndentItem extends RelativeLayout implements View.OnClickLi
     private int icon;
     private TextView tvName;
     private TextView tvValue;
-    private Kw valueChangeListener;
+    private PropertyValueChangeListener valueChangeListener;
 
     public PropertyIndentItem(Context context, boolean z) {
         super(context);
@@ -98,7 +98,7 @@ public class PropertyIndentItem extends RelativeLayout implements View.OnClickLi
         }
     }
 
-    public void setOnPropertyValueChangeListener(Kw onPropertyValueChangeListener) {
+    public void setOnPropertyValueChangeListener(PropertyValueChangeListener onPropertyValueChangeListener) {
         valueChangeListener = onPropertyValueChangeListener;
     }
 

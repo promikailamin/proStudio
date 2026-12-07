@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
 
-import a.a.a.jC;
+import a.a.a.DataManagerProvider;
 import a.a.a.UiUtils;
 import dev.aldi.sayuti.editor.injection.AppCompatInjection;
 import mod.hey.studios.util.Helper;
@@ -231,8 +231,8 @@ public class ManageAppCompatActivity extends BaseAppCompatActivity {
     }
 
     private void initializeProjectBean() {
-        projectFile = jC.b(sc_id).b(filename);
-        projectLibrary = jC.c(sc_id).c();
+        projectFile = DataManagerProvider.b(sc_id).b(filename);
+        projectLibrary = DataManagerProvider.c(sc_id).c();
     }
 
     private void resetData() {

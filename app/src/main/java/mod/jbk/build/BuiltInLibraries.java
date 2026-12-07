@@ -11,8 +11,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 
-import a.a.a.Jp;
-import a.a.a.KB;
+import a.a.a.BuiltInLibraryInfo;
+import a.a.a.ZipUtils;
 import a.a.a.ProjectBuilder;
 import a.a.a.FileHelper;
 import pro.sketchware.SketchApplication;
@@ -517,7 +517,7 @@ public class BuiltInLibraries {
      * @throws IllegalArgumentException Thrown if the specified library doesn't have any assets.
      */
     public static File getLibraryAssets(String libraryName) {
-        Jp library = new Jp(libraryName);
+        BuiltInLibraryInfo library = new BuiltInLibraryInfo(libraryName);
 
         if (library.hasAssets()) {
             return new File(EXTRACTED_BUILT_IN_LIBRARIES_PATH, libraryName + File.separator + "assets");
@@ -534,7 +534,7 @@ public class BuiltInLibraries {
     }
 
     public static File getLibraryResources(String libraryName) {
-        Jp library = new Jp(libraryName);
+        BuiltInLibraryInfo library = new BuiltInLibraryInfo(libraryName);
 
         if (library.hasResources()) {
             return new File(EXTRACTED_BUILT_IN_LIBRARIES_PATH, libraryName + File.separator + "res");
@@ -587,7 +587,7 @@ public class BuiltInLibraries {
             /* Create the directories */
             fileUtil.f(dexsDirectoryPath);
             /* Extract dexs.zip to dexs/ */
-            new KB().a(dexsArchivePath, dexsDirectoryPath);
+            new ZipUtils().a(dexsArchivePath, dexsDirectoryPath);
         }
         if (ProjectBuilder.hasFileChanged(baseAssetsPath + libsArchiveName, libsArchivePath)) {
             for (BuildProgressReceiver receiver : progressReceivers) {
@@ -598,7 +598,7 @@ public class BuiltInLibraries {
             /* Create the directories */
             fileUtil.f(libsDirectoryPath);
             /* Extract libs.zip to libs/ */
-            new KB().a(libsArchivePath, libsDirectoryPath);
+            new ZipUtils().a(libsArchivePath, libsDirectoryPath);
         }
         maybeExtractCoreLambdaStubsJar();
         if (ProjectBuilder.hasFileChanged(baseAssetsPath + testkeyArchiveName, testkeyArchivePath)) {
@@ -610,7 +610,7 @@ public class BuiltInLibraries {
             /* Create the directories */
             fileUtil.f(testkeyDirectoryPath);
             /* Extract testkey.zip to testkey/ */
-            new KB().a(testkeyArchivePath, testkeyDirectoryPath);
+            new ZipUtils().a(testkeyArchivePath, testkeyDirectoryPath);
         }
     }
 
@@ -624,7 +624,7 @@ public class BuiltInLibraries {
             /* Delete android.jar */
             new FileHelper().c(EXTRACTED_COMPILE_ASSETS_PATH.getAbsolutePath() + File.separator + "android.jar");
             /* Extract android.jar.zip to android.jar */
-            new KB().a(androidJarPath, EXTRACTED_COMPILE_ASSETS_PATH.getAbsolutePath());
+            new ZipUtils().a(androidJarPath, EXTRACTED_COMPILE_ASSETS_PATH.getAbsolutePath());
         }
     }
 

@@ -30,7 +30,7 @@ import android.widget.ScrollView;
 import java.util.List;
 import java.util.regex.Matcher;
 
-import a.a.a.Lx;
+import a.a.a.ComponentCodeGenerator;
 import a.a.a.ViewUtil;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
@@ -205,7 +205,7 @@ public class CodeEditorLayout extends LinearLayout implements TextWatcher {
                     String prettifiedString = string.toString();
 
                     try {
-                        prettifiedString = Lx.j(Lx.j(prettifiedString, false), false);
+                        prettifiedString = ComponentCodeGenerator.j(ComponentCodeGenerator.j(prettifiedString, false), false);
                     } catch (Exception e) {
                         SketchwareUtil.toastError(Helper.getResString(R.string.code_editor_layout_error_incorrectly_nested_parentheses));
                         break;

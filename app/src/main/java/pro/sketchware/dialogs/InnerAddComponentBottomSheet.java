@@ -22,12 +22,12 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import a.a.a.DeviceUtils;
-import a.a.a.SB;
-import a.a.a.ZB;
+import a.a.a.LengthValidator;
+import a.a.a.VariableNameValidator;
 import a.a.a.ToastUtil;
-import a.a.a.jC;
+import a.a.a.DataManagerProvider;
 import a.a.a.UiUtils;
-import a.a.a.uq;
+import a.a.a.ReservedNames;
 import mod.hey.studios.util.Helper;
 import mod.hilal.saif.components.ComponentsHandler;
 import pro.sketchware.R;
@@ -42,10 +42,10 @@ public class InnerAddComponentBottomSheet extends BottomSheetDialogFragment {
     private ComponentBean componentBean;
     private ProjectFileBean projectFileBean;
 
-    private ZB componentNameValidator;
-    private SB componentFileNameValidator;
-    private SB componentFirebasePathValidator;
-    private SB componentMimeTypeValidator;
+    private VariableNameValidator componentNameValidator;
+    private LengthValidator componentFileNameValidator;
+    private LengthValidator componentFirebasePathValidator;
+    private LengthValidator componentMimeTypeValidator;
 
     public static InnerAddComponentBottomSheet newInstance(String scId, ProjectFileBean projectFileBean, ComponentBean componentBean, OnSaveClickListener onSaveClickListener) {
         InnerAddComponentBottomSheet sheet = new InnerAddComponentBottomSheet();
@@ -118,10 +118,10 @@ public class InnerAddComponentBottomSheet extends BottomSheetDialogFragment {
 
         binding.tiInputFilePicker.setEndIconOnClickListener(v -> showFilePickerMimeTypeSelectionDialog());
 
-        componentNameValidator = new ZB(getContext(), binding.tiInput, uq.b, uq.a(), jC.a(scId).a(projectFileBean));
-        componentFileNameValidator = new SB(getContext(), binding.tiInputFilename, 1, 20);
-        componentFirebasePathValidator = new SB(getContext(), binding.tiInputFirebasePath, 0, 100);
-        componentMimeTypeValidator = new SB(getContext(), binding.tiInputFilePicker, 1, 50);
+        componentNameValidator = new VariableNameValidator(getContext(), binding.tiInput, ReservedNames.b, ReservedNames.a(), DataManagerProvider.a(scId).a(projectFileBean));
+        componentFileNameValidator = new LengthValidator(getContext(), binding.tiInputFilename, 1, 20);
+        componentFirebasePathValidator = new LengthValidator(getContext(), binding.tiInputFirebasePath, 0, 100);
+        componentMimeTypeValidator = new LengthValidator(getContext(), binding.tiInputFilePicker, 1, 50);
 
         binding.btnReadDocs.setOnClickListener(v -> {
             if (!UiUtils.a()) {
@@ -204,7 +204,7 @@ public class InnerAddComponentBottomSheet extends BottomSheetDialogFragment {
                 if (!componentFileNameValidator.b()) {
                     return false;
                 }
-                jC.a(scId).a(projectFileBean.getJavaName(), componentType, componentId, Helper.getText(binding.edInputFilename));
+                DataManagerProvider.a(scId).a(projectFileBean.getJavaName(), componentType, componentId, Helper.getText(binding.edInputFilename));
                 break;
 
             case ComponentBean.COMPONENT_TYPE_FIREBASE:
@@ -212,53 +212,53 @@ public class InnerAddComponentBottomSheet extends BottomSheetDialogFragment {
                 if (!componentFirebasePathValidator.b()) {
                     return false;
                 }
-                if (jC.c(scId).d().useYn.equals(ProjectLibraryBean.LIB_USE_N)) {
+                if (DataManagerProvider.c(scId).d().useYn.equals(ProjectLibraryBean.LIB_USE_N)) {
                     ToastUtil.b(getContext(), Helper.getResString(R.string.design_library_guide_setup_first), ToastUtil.TOAST_WARNING).show();
                     return false;
                 }
-                jC.a(scId).a(projectFileBean.getJavaName(), componentType, componentId, Helper.getText(binding.edInputFirebasePath));
+                DataManagerProvider.a(scId).a(projectFileBean.getJavaName(), componentType, componentId, Helper.getText(binding.edInputFirebasePath));
                 break;
 
             case ComponentBean.COMPONENT_TYPE_FIREBASE_AUTH:
-                if (jC.c(scId).d().useYn.equals(ProjectLibraryBean.LIB_USE_N)) {
+                if (DataManagerProvider.c(scId).d().useYn.equals(ProjectLibraryBean.LIB_USE_N)) {
                     ToastUtil.b(getContext(), Helper.getResString(R.string.design_library_guide_setup_first), ToastUtil.TOAST_WARNING).show();
                     return false;
-                } else if (jC.c(scId).d().reserved2.trim().isEmpty()) {
+                } else if (DataManagerProvider.c(scId).d().reserved2.trim().isEmpty()) {
                     ToastUtil.b(getContext(), Helper.getResString(R.string.design_library_firebase_guide_setup_first), ToastUtil.TOAST_WARNING).show();
                     return false;
                 } else {
-                    jC.a(scId).a(projectFileBean.getJavaName(), componentType, componentId, Helper.getText(binding.edInputFirebasePath));
+                    DataManagerProvider.a(scId).a(projectFileBean.getJavaName(), componentType, componentId, Helper.getText(binding.edInputFirebasePath));
                 }
                 break;
 
             case ComponentBean.COMPONENT_TYPE_FRAGMENT_ADAPTER:
-                if (jC.c(scId).c().useYn.equals(ProjectLibraryBean.LIB_USE_N)) {
+                if (DataManagerProvider.c(scId).c().useYn.equals(ProjectLibraryBean.LIB_USE_N)) {
                     ToastUtil.b(getContext(), Helper.getResString(R.string.design_library_guide_setup_first), ToastUtil.TOAST_WARNING).show();
                     return false;
                 }
-                jC.a(scId).a(projectFileBean.getJavaName(), componentType, componentId);
+                DataManagerProvider.a(scId).a(projectFileBean.getJavaName(), componentType, componentId);
                 break;
 
             case ComponentBean.COMPONENT_TYPE_INTERSTITIAL_AD:
             case ComponentBean.COMPONENT_TYPE_REWARDED_VIDEO_AD:
-                if (jC.c(scId).b().useYn.equals(ProjectLibraryBean.LIB_USE_N)) {
+                if (DataManagerProvider.c(scId).b().useYn.equals(ProjectLibraryBean.LIB_USE_N)) {
                     ToastUtil.b(getContext(), Helper.getResString(R.string.design_library_guide_setup_first), ToastUtil.TOAST_WARNING).show();
                     return false;
                 }
-                jC.a(scId).a(projectFileBean.getJavaName(), componentType, componentId);
+                DataManagerProvider.a(scId).a(projectFileBean.getJavaName(), componentType, componentId);
                 break;
 
             case ComponentBean.COMPONENT_TYPE_FILE_PICKER:
                 if (Helper.getText(binding.edInputFilePicker).isEmpty() || !componentMimeTypeValidator.b()) {
                     return false;
                 }
-                jC.a(scId).a(projectFileBean.getJavaName(), componentType, componentId, Helper.getText(binding.edInputFilePicker));
+                DataManagerProvider.a(scId).a(projectFileBean.getJavaName(), componentType, componentId, Helper.getText(binding.edInputFilePicker));
                 break;
 
             default:
-                jC.a(scId).a(projectFileBean.getJavaName(), componentType, componentId);
+                DataManagerProvider.a(scId).a(projectFileBean.getJavaName(), componentType, componentId);
         }
-        jC.a(scId).k();
+        DataManagerProvider.a(scId).k();
         return true;
     }
 

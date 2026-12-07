@@ -20,8 +20,8 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import a.a.a.DeviceUtils;
-import a.a.a.Mp;
-import a.a.a.NB;
+import a.a.a.BlockCollectionManager;
+import a.a.a.PredefinedNameValidator;
 import a.a.a.Rs;
 import a.a.a.Ss;
 import a.a.a.Ts;
@@ -36,7 +36,7 @@ public class ShowBlockCollectionActivity extends BaseAppCompatActivity implement
 
     private String blockName;
     private BlockPane pane;
-    private NB blockNameValidator;
+    private PredefinedNameValidator blockNameValidator;
 
     private ManageCollectionShowBlockBinding binding;
 
@@ -115,7 +115,7 @@ public class ShowBlockCollectionActivity extends BaseAppCompatActivity implement
     @Override
     public void onClick(View v) {
         if (v.getId() == R.id.save_button && blockNameValidator.b()) {
-            Mp.h().a(blockName, Helper.getText(binding.edInput), true);
+            BlockCollectionManager.h().a(blockName, Helper.getText(binding.edInput), true);
             ToastUtil.a(getApplicationContext(), Helper.getResString(R.string.design_manager_message_edit_complete), ToastUtil.TOAST_NORMAL).show();
             finish();
         }
@@ -146,7 +146,7 @@ public class ShowBlockCollectionActivity extends BaseAppCompatActivity implement
 
         binding.saveButton.setText(Helper.getResString(R.string.common_word_save));
         binding.saveButton.setOnClickListener(this);
-        blockNameValidator = new NB(this, binding.tiInput, Mp.h().g());
+        blockNameValidator = new PredefinedNameValidator(this, binding.tiInput, BlockCollectionManager.h().g());
     }
 
     @Override
@@ -159,7 +159,7 @@ public class ShowBlockCollectionActivity extends BaseAppCompatActivity implement
     public void onPostCreate(Bundle savedInstanceState) {
         super.onPostCreate(savedInstanceState);
 
-        BlockCollectionBean block = Mp.h().a(blockName);
+        BlockCollectionBean block = BlockCollectionManager.h().a(blockName);
         if (block != null) {
             addBlocks(block.blocks);
             resizeBottomViews();

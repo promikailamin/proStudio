@@ -15,9 +15,9 @@ import android.widget.TextView;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-import a.a.a.Kw;
+import a.a.a.PropertyValueChangeListener;
 import a.a.a.UiUtils;
-import a.a.a.sq;
+import a.a.a.BlockPropertyConstants;
 import a.a.a.ViewUtil;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
@@ -37,7 +37,7 @@ public class PropertyStringPairSelectorItem extends RelativeLayout implements Vi
     private View propertyItem;
     private View propertyMenuItem;
     private ViewGroup radioGroupContent;
-    private Kw valueChangeListener;
+    private PropertyValueChangeListener valueChangeListener;
 
     public PropertyStringPairSelectorItem(Context context, boolean z) {
         super(context);
@@ -81,7 +81,7 @@ public class PropertyStringPairSelectorItem extends RelativeLayout implements Vi
         }
     }
 
-    public void setOnPropertyValueChangeListener(Kw onPropertyValueChangeListener) {
+    public void setOnPropertyValueChangeListener(PropertyValueChangeListener onPropertyValueChangeListener) {
         valueChangeListener = onPropertyValueChangeListener;
     }
 
@@ -119,7 +119,7 @@ public class PropertyStringPairSelectorItem extends RelativeLayout implements Vi
         PropertyPopupSelectorSingleBinding popupBinding = PropertyPopupSelectorSingleBinding.inflate(LayoutInflater.from(getContext()));
         radioGroupContent = popupBinding.rgContent;
         int counter = 0;
-        for (Pair<String, String> pair : sq.b(key)) {
+        for (Pair<String, String> pair : BlockPropertyConstants.b(key)) {
             radioGroupContent.addView(getOption(pair));
         }
         int childCount = radioGroupContent.getChildCount();

@@ -16,7 +16,7 @@ import com.besome.sketch.lib.base.BaseAppCompatActivity;
 import java.lang.ref.WeakReference;
 
 import a.a.a.BaseAsyncTask;
-import a.a.a.Qp;
+import a.a.a.SoundCollectionManager;
 import a.a.a.UiUtils;
 import pro.sketchware.R;
 import pro.sketchware.databinding.ManageSoundBinding;
@@ -124,7 +124,7 @@ public class ManageSoundActivity extends BaseAppCompatActivity implements ViewPa
             activity.h();
             activity.setResult(RESULT_OK);
             activity.finish();
-            Qp.g().d();
+            SoundCollectionManager.g().d();
         }
 
         @Override

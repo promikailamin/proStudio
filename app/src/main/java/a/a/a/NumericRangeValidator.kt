@@ -11,7 +11,7 @@ class NumericRangeValidator(
     textInputLayout: TextInputLayout,
     private val f: Int,
     private val g: Int
-) : MB(context, textInputLayout) {
+) : BaseInputValidator(context, textInputLayout) {
     init {
         c = textInputLayout.editText
         c.filters = arrayOf<InputFilter>(this)

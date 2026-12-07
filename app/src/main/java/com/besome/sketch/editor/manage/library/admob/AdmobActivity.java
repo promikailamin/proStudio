@@ -15,7 +15,7 @@ import com.besome.sketch.lib.base.BaseAppCompatActivity;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import a.a.a.DeviceUtils;
-import a.a.a.Uu;
+import a.a.a.AdMobStepView;
 import a.a.a.ToastUtil;
 import a.a.a.iC;
 import a.a.a.UiUtils;
@@ -28,7 +28,7 @@ public class AdmobActivity extends BaseAppCompatActivity implements View.OnClick
     private String[] stepTitles;
     private String[] stepDescriptions;
     private int stepPosition = 0;
-    private Uu step;
+    private AdMobStepView step;
     private ProjectLibraryBean adMobSettings;
     private String sc_id;
     private ManageLibraryAdmobBinding binding;

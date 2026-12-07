@@ -14,7 +14,7 @@ import com.bumptech.glide.request.target.BitmapImageViewTarget;
 import java.io.File;
 import java.util.Locale;
 
-import a.a.a.iB;
+import a.a.a.BitmapUtils;
 import pro.sketchware.R;
 import pro.sketchware.databinding.ManageImagePreviewBinding;
 import pro.sketchware.utility.SvgUtils;
@@ -106,7 +106,7 @@ public class ImagePreviewController {
         binding.layoutImgModify.setVisibility(View.VISIBLE);
 
         try {
-            exifOrientation = iB.a(filePath);
+            exifOrientation = BitmapUtils.a(filePath);
         } catch (Exception e) {
             exifOrientation = 0;
         }
@@ -175,7 +175,7 @@ public class ImagePreviewController {
             loadSvgIntoSelected(imageFilePath);
             return;
         }
-        Bitmap base = iB.a(imageFilePath, 1024, 1024);
+        Bitmap base = BitmapUtils.a(imageFilePath, 1024, 1024);
         if (base == null) {
             // Undecodable raster file (corrupt or unknown format): never let a
             // null bitmap crash the transform step below.
@@ -183,7 +183,7 @@ public class ImagePreviewController {
             showErrorPlaceholder();
             return;
         }
-        Bitmap transformed = iB.a(iB.a(base, exifOrientation), rotationDegrees, scaleX, scaleY);
+        Bitmap transformed = BitmapUtils.a(BitmapUtils.a(base, exifOrientation), rotationDegrees, scaleX, scaleY);
         binding.imgSelected.setImageBitmap(transformed != null ? transformed : base);
     }
 
