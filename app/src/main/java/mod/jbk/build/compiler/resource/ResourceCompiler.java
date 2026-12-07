@@ -9,9 +9,9 @@ import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
 
-import a.a.a.Jp;
+import a.a.a.BuiltInLibraryInfo;
 import a.a.a.ProjectBuilder;
-import a.a.a.zy;
+import a.a.a.ProjectCompileException;
 import mod.agus.jcoderz.editor.manage.library.locallibrary.ManageLocalLibrary;
 import mod.hey.studios.build.BuildSettings;
 import mod.hey.studios.project.ProjectSettings;
@@ -49,7 +49,7 @@ public class ResourceCompiler {
         this.builder = builder;
     }
 
-    public void compile() throws IOException, zy, MissingFileException {
+    public void compile() throws IOException, ProjectCompileException, MissingFileException {
         Compiler resourceCompiler;
         resourceCompiler = new Aapt2Compiler(builder, aaptFile, willBuildAppBundle);
 
@@ -70,7 +70,7 @@ public class ResourceCompiler {
         /**
          * Compile a project's resources fully.
          */
-        void compile() throws zy, MissingFileException;
+        void compile() throws ProjectCompileException, MissingFileException;
 
         /**
          * Set a progress listener to compiling.
@@ -112,8 +112,8 @@ public class ResourceCompiler {
         }
 
         @Override
-        public void compile() throws zy, MissingFileException {
-            String outputPath = buildHelper.yq.binDirectoryPath + File.separator + "res";
+        public void compile() throws ProjectCompileException, MissingFileException {
+            String outputPath = buildHelper.filePaths.binDirectoryPath + File.separator + "res";
             emptyOrCreateDirectory(outputPath);
 
             long savedTimeMillis = System.currentTimeMillis();
@@ -142,8 +142,8 @@ public class ResourceCompiler {
          *
          * @throws zy Thrown to be caught by DesignActivity to show an error Snackbar.
          */
-        public void link() throws zy, MissingFileException {
-            String resourcesPath = buildHelper.yq.binDirectoryPath + File.separator + "res";
+        public void link() throws ProjectCompileException, MissingFileException {
+            String resourcesPath = buildHelper.filePaths.binDirectoryPath + File.separator + "res";
             if (progressListener != null)
                 progressListener.onProgressUpdate("Linking resources with AAPT2...", 10);
 
@@ -164,10 +164,10 @@ public class ResourceCompiler {
             args.add(buildHelper.settings.getValue(ProjectSettings.SETTING_TARGET_SDK_VERSION, String.valueOf(VAR_DEFAULT_TARGET_SDK_VERSION)));
 
             args.add("--version-code");
-            String versionCode = buildHelper.yq.versionCode;
+            String versionCode = buildHelper.filePaths.versionCode;
             args.add((versionCode == null || versionCode.isEmpty()) ? "1" : versionCode);
             args.add("--version-name");
-            String versionName = buildHelper.yq.versionName;
+            String versionName = buildHelper.filePaths.versionName;
             args.add((versionName == null || versionName.isEmpty()) ? "1.0" : versionName);
 
             args.add("-I");
@@ -180,19 +180,19 @@ public class ResourceCompiler {
             }
 
             /* Add assets imported by vanilla method */
-            linkingAssertDirectoryExists(buildHelper.yq.assetsPath);
+            linkingAssertDirectoryExists(buildHelper.filePaths.assetsPath);
             args.add("-A");
-            args.add(buildHelper.yq.assetsPath);
+            args.add(buildHelper.filePaths.assetsPath);
 
             /* Add imported assets */
-            String importedAssetsPath = buildHelper.fpu.getPathAssets(buildHelper.yq.sc_id);
+            String importedAssetsPath = buildHelper.fpu.getPathAssets(buildHelper.filePaths.sc_id);
             if (FileUtil.isExistFile(importedAssetsPath)) {
                 args.add("-A");
                 args.add(importedAssetsPath);
             }
 
             /* Add built-in libraries' assets */
-            for (Jp library : buildHelper.builtInLibraryManager.getLibraries()) {
+            for (BuiltInLibraryInfo library : buildHelper.builtInLibraryManager.getLibraries()) {
                 if (library.hasAssets()) {
                     String assetsPath = BuiltInLibraries.getLibraryAssetsPath(library.getName());
 
@@ -203,14 +203,14 @@ public class ResourceCompiler {
             }
 
             /* Add local libraries' assets */
-            for (String localLibraryAssetsDirectory : new ManageLocalLibrary(buildHelper.yq.sc_id).getAssets()) {
+            for (String localLibraryAssetsDirectory : new ManageLocalLibrary(buildHelper.filePaths.sc_id).getAssets()) {
                 linkingAssertDirectoryExists(localLibraryAssetsDirectory);
                 args.add("-A");
                 args.add(localLibraryAssetsDirectory);
             }
 
             /* Include compiled built-in library resources */
-            for (Jp library : buildHelper.builtInLibraryManager.getLibraries()) {
+            for (BuiltInLibraryInfo library : buildHelper.builtInLibraryManager.getLibraries()) {
                 if (library.hasResources()) {
                     args.add("-R");
                     args.add(new File(compiledBuiltInLibraryResourcesDirectory, library.getName() + ".zip").getAbsolutePath());
@@ -245,18 +245,18 @@ public class ResourceCompiler {
             }
 
             /* Add R.java */
-            linkingAssertDirectoryExists(buildHelper.yq.rJavaDirectoryPath);
+            linkingAssertDirectoryExists(buildHelper.filePaths.rJavaDirectoryPath);
             args.add("--java");
-            args.add(buildHelper.yq.rJavaDirectoryPath);
+            args.add(buildHelper.filePaths.rJavaDirectoryPath);
 
-            /* Output AAPT2's generated ProGuard rules to a.a.a.yq.aapt_rules */
+            /* Output AAPT2's generated ProGuard rules to a.a.a.filePaths.aapt_rules */
             args.add("--proguard");
-            args.add(buildHelper.yq.proguardAaptRules);
+            args.add(buildHelper.filePaths.proguardAaptRules);
 
             /* Add AndroidManifest.xml */
-            linkingAssertFileExists(buildHelper.yq.androidManifestPath);
+            linkingAssertFileExists(buildHelper.filePaths.androidManifestPath);
             args.add("--manifest");
-            args.add(buildHelper.yq.androidManifestPath);
+            args.add(buildHelper.filePaths.androidManifestPath);
 
             /* Use the generated R.java for used libraries */
             String extraPackages = buildHelper.getLibraryPackageNames();
@@ -265,27 +265,27 @@ public class ResourceCompiler {
                 args.add(extraPackages);
             }
 
-            /* Output the APK only with resources to a.a.a.yq.C */
+            /* Output the APK only with resources to a.a.a.filePaths.C */
             args.add("-o");
-            args.add(buildHelper.yq.resourcesApkPath);
+            args.add(buildHelper.filePaths.resourcesApkPath);
 
             LogUtil.d(TAG + ":l", args.toString());
             BinaryExecutor executor = new BinaryExecutor();
             executor.setCommands(args);
             if (!executor.execute().isEmpty()) {
                 LogUtil.e(TAG + ":l", executor.getLog());
-                throw new zy(executor.getLog());
+                throw new ProjectCompileException(executor.getLog());
             }
         }
 
-        private void compileProjectResources(String outputPath) throws zy, MissingFileException {
-            compilingAssertDirectoryExists(buildHelper.yq.resDirectoryPath);
+        private void compileProjectResources(String outputPath) throws ProjectCompileException, MissingFileException {
+            compilingAssertDirectoryExists(buildHelper.filePaths.resDirectoryPath);
 
             ArrayList<String> commands = new ArrayList<>();
             commands.add(aapt2.getAbsolutePath());
             commands.add("compile");
             commands.add("--dir");
-            commands.add(buildHelper.yq.resDirectoryPath);
+            commands.add(buildHelper.filePaths.resDirectoryPath);
             commands.add("-o");
             commands.add(outputPath + File.separator + "project.zip");
             LogUtil.d(TAG + ":cPR", "Now executing: " + commands);
@@ -293,7 +293,7 @@ public class ResourceCompiler {
             executor.setCommands(commands);
             if (!executor.execute().isEmpty()) {
                 LogUtil.e(TAG, executor.getLog());
-                throw new zy(executor.getLog());
+                throw new ProjectCompileException(executor.getLog());
             }
         }
 
@@ -304,7 +304,7 @@ public class ResourceCompiler {
             FileUtil.makeDir(path);
         }
 
-        private void compileLocalLibraryResources(String outputPath) throws zy, MissingFileException {
+        private void compileLocalLibraryResources(String outputPath) throws ProjectCompileException, MissingFileException {
             int localLibrariesCount = buildHelper.mll.getResLocalLibrary().size();
             LogUtil.d(TAG + ":cLLR", "About to compile " + localLibrariesCount
                     + " local " + (localLibrariesCount == 1 ? "library" : "libraries"));
@@ -326,15 +326,15 @@ public class ResourceCompiler {
                     executor.setCommands(commands);
                     if (!executor.execute().isEmpty()) {
                         LogUtil.e(TAG, executor.getLog());
-                        throw new zy(executor.getLog());
+                        throw new ProjectCompileException(executor.getLog());
                     }
                 }
             }
         }
 
-        private void compileBuiltInLibraryResources() throws zy, MissingFileException {
+        private void compileBuiltInLibraryResources() throws ProjectCompileException, MissingFileException {
             compiledBuiltInLibraryResourcesDirectory.mkdirs();
-            for (Jp builtInLibrary : buildHelper.builtInLibraryManager.getLibraries()) {
+            for (BuiltInLibraryInfo builtInLibrary : buildHelper.builtInLibraryManager.getLibraries()) {
                 if (builtInLibrary.hasResources()) {
                     File cachedCompiledResources = new File(compiledBuiltInLibraryResourcesDirectory, builtInLibrary.getName() + ".zip");
                     String libraryResources = BuiltInLibraries.getLibraryResourcesPath(builtInLibrary.getName());
@@ -355,7 +355,7 @@ public class ResourceCompiler {
                         executor.setCommands(commands);
                         if (!executor.execute().isEmpty()) {
                             LogUtil.e(TAG + ":cBILR", executor.getLog());
-                            throw new zy(executor.getLog());
+                            throw new ProjectCompileException(executor.getLog());
                         }
                     } else {
                         LogUtil.d(TAG + ":cBILR", "Skipped resource recompilation for built-in library " + builtInLibrary.getName());
@@ -380,14 +380,14 @@ public class ResourceCompiler {
             return true;
         }
 
-        private void compileImportedResources(String outputPath) throws zy {
-            if (FileUtil.isExistFile(buildHelper.fpu.getPathResource(buildHelper.yq.sc_id))
-                    && new File(buildHelper.fpu.getPathResource(buildHelper.yq.sc_id)).length() != 0) {
+        private void compileImportedResources(String outputPath) throws ProjectCompileException {
+            if (FileUtil.isExistFile(buildHelper.fpu.getPathResource(buildHelper.filePaths.sc_id))
+                    && new File(buildHelper.fpu.getPathResource(buildHelper.filePaths.sc_id)).length() != 0) {
                 ArrayList<String> commands = new ArrayList<>();
                 commands.add(aapt2.getAbsolutePath());
                 commands.add("compile");
                 commands.add("--dir");
-                commands.add(buildHelper.fpu.getPathResource(buildHelper.yq.sc_id));
+                commands.add(buildHelper.fpu.getPathResource(buildHelper.filePaths.sc_id));
                 commands.add("-o");
                 commands.add(outputPath + File.separator + "project-imported.zip");
                 LogUtil.d(TAG + ":cIR", "Now executing: " + commands);
@@ -395,7 +395,7 @@ public class ResourceCompiler {
                 executor.setCommands(commands);
                 if (!executor.execute().isEmpty()) {
                     LogUtil.e(TAG, executor.getLog());
-                    throw new zy(executor.getLog());
+                    throw new ProjectCompileException(executor.getLog());
                 }
             }
         }

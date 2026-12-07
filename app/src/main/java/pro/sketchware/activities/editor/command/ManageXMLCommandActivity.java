@@ -30,12 +30,12 @@ import java.util.Collections;
 import java.util.HashMap;
 import java.util.concurrent.Executors;
 
-import a.a.a.Jx;
+import a.a.a.ActivityCodeGenerator;
 import a.a.a.hC;
-import a.a.a.jC;
+import a.a.a.DataManagerProvider;
 import a.a.a.UiUtils;
 import a.a.a.wq;
-import a.a.a.yq;
+import a.a.a.ProjectFilePaths;
 import io.github.rosemoe.sora.widget.CodeEditor;
 import io.github.rosemoe.sora.widget.component.Magnifier;
 import mod.hey.studios.project.ProjectSettings;
@@ -69,16 +69,16 @@ public class ManageXMLCommandActivity extends BaseAppCompatActivity {
         if (FileUtil.isExistFile(path)) {
             return;
         }
-        var yq = new yq(context, sc_id);
-        var projectLibraryManager = jC.c(sc_id);
-        var projectFileManager = jC.b(sc_id);
-        var projectDataManager = jC.a(sc_id);
-        yq.a(projectLibraryManager, projectFileManager, projectDataManager);
+        var ProjectFilePaths = new ProjectFilePaths(context, sc_id);
+        var projectLibraryManager = DataManagerProvider.c(sc_id);
+        var projectFileManager = DataManagerProvider.b(sc_id);
+        var projectDataManager = DataManagerProvider.a(sc_id);
+        ProjectFilePaths.a(projectLibraryManager, projectFileManager, projectDataManager);
         CommandBlock.x();
         ArrayList<ProjectFileBean> files = new ArrayList<>(projectFileManager.b());
         files.addAll(new ArrayList<>(projectFileManager.c()));
         for (ProjectFileBean file : files) {
-            CommandBlock.CBForXml(new Jx(yq.N, file, projectDataManager).generateCode(false, sc_id));
+            CommandBlock.CBForXml(new ActivityCodeGenerator(ProjectFilePaths.N, file, projectDataManager).generateCode(false, sc_id));
         }
         String commandPath = FileUtil.getExternalStorageDir().concat("/.sketchware/temp/commands");
         if (FileUtil.isExistFile(commandPath)) {
@@ -112,7 +112,7 @@ public class ManageXMLCommandActivity extends BaseAppCompatActivity {
             sc_id = savedInstanceState.getString("sc_id");
         }
         commandPath = wq.b(sc_id) + "/command";
-        hC projectFile = jC.b(sc_id);
+        hC projectFile = DataManagerProvider.b(sc_id);
         xmlFiles = new ArrayList<>(projectFile.e());
         xmlFiles.addAll(
                 Arrays.asList("strings.xml", "colors.xml", "styles.xml", "AndroidManifest.xml"));
@@ -319,12 +319,12 @@ public class ManageXMLCommandActivity extends BaseAppCompatActivity {
                 .execute(
                         () -> {
                             String source =
-                                    new yq(getApplicationContext(), sc_id)
+                                    new ProjectFilePaths(getApplicationContext(), sc_id)
                                             .getFileSrc(
                                                     filename,
-                                                    jC.b(sc_id),
-                                                    jC.a(sc_id),
-                                                    jC.c(sc_id));
+                                                    DataManagerProvider.b(sc_id),
+                                                    DataManagerProvider.a(sc_id),
+                                                    DataManagerProvider.c(sc_id));
 
                             var dialogBuilder =
                                     new MaterialAlertDialogBuilder(this)

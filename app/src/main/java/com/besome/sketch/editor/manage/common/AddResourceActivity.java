@@ -36,20 +36,20 @@ import java.util.Optional;
 import java.util.regex.Pattern;
 
 import a.a.a.CompileException;
-import a.a.a.HB;
+import a.a.a.UriUtils;
 import a.a.a.BaseAsyncTask;
-import a.a.a.Np;
-import a.a.a.Op;
-import a.a.a.PB;
-import a.a.a.Qp;
+import a.a.a.FontCollectionManager;
+import a.a.a.ImageCollectionManager;
+import a.a.a.MultiResourceNameValidator;
+import a.a.a.SoundCollectionManager;
 import a.a.a.ResNameValidator;
 import a.a.a.ToastUtil;
-import a.a.a.iB;
+import a.a.a.BitmapUtils;
 import a.a.a.UiUtils;
 import a.a.a.FileHelper;
-import a.a.a.uq;
+import a.a.a.ReservedNames;
 import a.a.a.wq;
-import a.a.a.yy;
+import a.a.a.CollectionException;
 import mod.hey.studios.util.Helper;
 import mod.jbk.util.LogUtil;
 import pro.sketchware.R;
@@ -79,7 +79,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
     private FontPreviewController fontPreviewController;
 
     // Validators per type
-    private PB imageValidator;
+    private MultiResourceNameValidator imageValidator;
     private ResNameValidator soundValidator;
     private FontNameValidator fontValidator;
 
@@ -183,7 +183,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
                 );
             }
 
-            imageValidator = new PB(this, binding.tiInput, uq.b, getReservedImageNames(), editingImageBean.resName);
+            imageValidator = new MultiResourceNameValidator(this, binding.tiInput, ReservedNames.b, getReservedImageNames(), editingImageBean.resName);
             imageValidator.a(1);
 
             binding.edInput.setText(editingImageBean.resName);
@@ -254,8 +254,8 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
         editing = editingImageBean != null;
 
         imageValidator = isCollectionMode && editing
-                ? new PB(this, binding.tiInput, uq.b, getReservedImageNames(), editingImageBean.resName)
-                : new PB(this, binding.tiInput, uq.b, getReservedImageNames());
+                ? new MultiResourceNameValidator(this, binding.tiInput, ReservedNames.b, getReservedImageNames(), editingImageBean.resName)
+                : new MultiResourceNameValidator(this, binding.tiInput, ReservedNames.b, getReservedImageNames());
         imageValidator.a(1);
 
         if (dirPath != null && !dirPath.isEmpty()) {
@@ -354,8 +354,8 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
 
         editing = editingSoundBean != null;
         soundValidator = isCollectionMode && editing
-                ? new ResNameValidator(this, binding.tiInput, uq.b, existingSoundNames, editingSoundBean.resName)
-                : new ResNameValidator(this, binding.tiInput, uq.b, existingSoundNames);
+                ? new ResNameValidator(this, binding.tiInput, ReservedNames.b, existingSoundNames, editingSoundBean.resName)
+                : new ResNameValidator(this, binding.tiInput, ReservedNames.b, existingSoundNames);
 
         if (editing) {
             e(getString(R.string.design_manager_sound_title_edit_sound));
@@ -397,8 +397,8 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
 
         editing = editingFontBean != null;
         fontValidator = editing
-                ? new FontNameValidator(this, binding.tiInput, uq.b, fontNames, editingFontBean.resName)
-                : new FontNameValidator(this, binding.tiInput, uq.b, fontNames);
+                ? new FontNameValidator(this, binding.tiInput, ReservedNames.b, fontNames, editingFontBean.resName)
+                : new FontNameValidator(this, binding.tiInput, ReservedNames.b, fontNames);
 
         if (editing) {
             e(Helper.getResString(R.string.design_manager_font_title_edit_font));
@@ -520,7 +520,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
 
     private void setSingleImageFromUri(Uri uri) {
         String path = null;
-        if (uri != null && (path = HB.a(this, uri)) != null) {
+        if (uri != null && (path = UriUtils.a(this, uri)) != null) {
             imagePreviewController.loadEditableImage(path);
             if (binding.edInput.getText() == null || binding.edInput.getText().length() == 0) {
                 int extIndex = path.endsWith(".9.png") ? path.lastIndexOf(".9.png") : path.lastIndexOf(".");
@@ -547,7 +547,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
     private ArrayList<String> buildMultiDraftNames() {
         ArrayList<String> names = new ArrayList<>(pickedImageUris.size());
         for (Uri uri : pickedImageUris) {
-            String path = HB.a(this, uri);
+            String path = UriUtils.a(this, uri);
             String raw = path != null ? FileUtil.getFileNameNoExtension(path) : null;
             if (raw == null || raw.isEmpty()) {
                 raw = "image";
@@ -604,7 +604,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
         binding.btnNextImage.setAlpha(canNext ? 1f : 0.3f);
 
         if (multiPreviewController != null) {
-            String path = HB.a(this, pickedImageUris.get(multiSelectedIndex));
+            String path = UriUtils.a(this, pickedImageUris.get(multiSelectedIndex));
             if (path != null) {
                 multiPreviewController.resetTransformations();
                 multiPreviewController.loadEditableImage(path);
@@ -710,7 +710,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
     }
 
     private boolean isReservedKeyword(String name) {
-        for (String keyword : uq.b) {
+        for (String keyword : ReservedNames.b) {
             if (name.equals(keyword)) {
                 return true;
             }
@@ -908,7 +908,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
 
         if (isCollectionMode && editing) {
             try {
-                Qp.g().a(editingSoundBean, Helper.getText(binding.edInput), true);
+                SoundCollectionManager.g().a(editingSoundBean, Helper.getText(binding.edInput), true);
                 showCollectionSaveSuccess();
                 finish();
             } catch (Exception e) {
@@ -936,7 +936,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
 
             try {
                 if (isCollectionMode || binding.chkCollection.isChecked()) {
-                    Qp.g().a(sc_id, resourceBean);
+                    SoundCollectionManager.g().a(sc_id, resourceBean);
                 }
             } catch (Exception e) {
                 if (handleCollectionException(e)) {
@@ -966,7 +966,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
 
         if (isCollectionMode && editing) {
             try {
-                Np.g().a(editingFontBean, Helper.getText(binding.edInput), true);
+                FontCollectionManager.g().a(editingFontBean, Helper.getText(binding.edInput), true);
                 showCollectionSaveSuccess();
                 finish();
             } catch (Exception e) {
@@ -992,7 +992,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
 
         try {
             if (isCollectionMode || binding.chkCollection.isChecked()) {
-                Np.g().a(sc_id, resourceBean);
+                FontCollectionManager.g().a(sc_id, resourceBean);
             }
         } catch (Exception e) {
             Log.e("AddResourceActivity", "Failed to add font to collection", e);
@@ -1021,7 +1021,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
 
     @SuppressWarnings("ConstantConditions")
     private boolean handleCollectionException(Exception e) {
-        if (e instanceof yy) {
+        if (e instanceof CollectionException) {
             switch (e.getMessage()) {
                 case "duplicate_name" ->
                         ToastUtil.b(this, getString(R.string.collection_duplicated_name), Toast.LENGTH_LONG).show();
@@ -1062,7 +1062,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
             }
         }
         if (!svgItems.isEmpty()) {
-            Op op = Op.g();
+            ImageCollectionManager op = ImageCollectionManager.g();
             if (op.e == null) {
                 op.a();
             }
@@ -1089,13 +1089,13 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
             op.e();
         }
         if (!rasterItems.isEmpty()) {
-            Op.g().a(sc_id, rasterItems, true);
+            ImageCollectionManager.g().a(sc_id, rasterItems, true);
         }
     }
 
     private static int safeExifOrientation(String filePath) {
         try {
-            return iB.a(filePath);
+            return BitmapUtils.a(filePath);
         } catch (Exception e) {
             // Vector files (SVG) and other formats without EXIF must not
             // abort the save task.
@@ -1199,7 +1199,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
 
                 if (activity.isCollectionMode) {
                     if (activity.editing) {
-                        Op.g().a(
+                        ImageCollectionManager.g().a(
                                 activity.editingImageBean,
                                 imageName,
                                 false);
@@ -1219,7 +1219,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
                         for (int i = 0; i < activity.pickedImageUris.size(); i++) {
                             Uri uri = activity.pickedImageUris.get(i);
                             String itemImageName = itemImageName(i);
-                            String filePath = HB.a(activity.getApplicationContext(), uri);
+                            String filePath = UriUtils.a(activity.getApplicationContext(), uri);
                             if (filePath == null) {
                                 throw new CompileException("Unable to read selected image");
                             }
@@ -1272,7 +1272,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
                     for (int i = 0; i < activity.pickedImageUris.size(); i++) {
                         Uri uri = activity.pickedImageUris.get(i);
                         String itemImageName = itemImageName(i);
-                        String filePath = HB.a(activity.getApplicationContext(), uri);
+                        String filePath = UriUtils.a(activity.getApplicationContext(), uri);
                         if (filePath == null) {
                             return;
                         }
@@ -1292,7 +1292,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
                     activity.savedImagesResult.addAll(toAdd);
                 }
             } catch (Exception e) {
-                if (e instanceof yy yyEx) {
+                if (e instanceof CollectionException yyEx) {
                     String errorMessage = yyEx.getMessage();
                     int code = switch (errorMessage) {
                         case "fail_to_copy" -> R.string.collection_failed_to_copy;

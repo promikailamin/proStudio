@@ -32,7 +32,7 @@ import java.util.regex.Pattern;
 
 import a.a.a.ToastUtil;
 import a.a.a.UiUtils;
-import a.a.a.uq;
+import a.a.a.ReservedNames;
 import pro.sketchware.R;
 import pro.sketchware.databinding.ManageCollectionImportBinding;
 import pro.sketchware.databinding.ManageImportListItemBinding;
@@ -128,7 +128,7 @@ public class CollectionImportActivity extends BaseAppCompatActivity {
         }
 
         // Reserved keywords are shared across the project and never allowed as names.
-        reservedKeywords = uq.b;
+        reservedKeywords = ReservedNames.b;
 
         buildReservedNameIndex();
         setupPreviewController();

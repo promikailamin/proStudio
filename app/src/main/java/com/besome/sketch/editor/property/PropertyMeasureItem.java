@@ -10,9 +10,9 @@ import android.widget.TextView;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-import a.a.a.Kw;
+import a.a.a.PropertyValueChangeListener;
 import a.a.a.UiUtils;
-import a.a.a.sq;
+import a.a.a.BlockPropertyConstants;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
 import pro.sketchware.databinding.PropertyPopupMeasurementBinding;
@@ -30,7 +30,7 @@ public class PropertyMeasureItem extends RelativeLayout implements View.OnClickL
     private ImageView imgLeftIcon;
     private View propertyItem;
     private View propertyMenuItem;
-    private Kw valueChangeListener;
+    private PropertyValueChangeListener valueChangeListener;
     private boolean isWrapContent = true;
     private boolean isCustomValue = true;
     private int imgLeftIconDrawableResId;
@@ -74,11 +74,11 @@ public class PropertyMeasureItem extends RelativeLayout implements View.OnClickL
     public void setValue(int value) {
         measureValue = value;
         if (!isWrapContent && value == LayoutParams.WRAP_CONTENT) {
-            tvValue.setText(sq.a(key, LayoutParams.MATCH_PARENT));
+            tvValue.setText(BlockPropertyConstants.a(key, LayoutParams.MATCH_PARENT));
         } else if (isCustomValue || value < 0) {
-            tvValue.setText(sq.a(key, value));
+            tvValue.setText(BlockPropertyConstants.a(key, value));
         } else {
-            tvValue.setText(sq.a(key, LayoutParams.WRAP_CONTENT));
+            tvValue.setText(BlockPropertyConstants.a(key, LayoutParams.WRAP_CONTENT));
         }
     }
 
@@ -95,7 +95,7 @@ public class PropertyMeasureItem extends RelativeLayout implements View.OnClickL
         isCustomValue = (itemEnabled & 4) == 4;
     }
 
-    public void setOnPropertyValueChangeListener(Kw onPropertyValueChangeListener) {
+    public void setOnPropertyValueChangeListener(PropertyValueChangeListener onPropertyValueChangeListener) {
         valueChangeListener = onPropertyValueChangeListener;
     }
 

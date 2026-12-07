@@ -80,23 +80,23 @@ import java.util.concurrent.Executors;
 
 import a.a.a.SharedPrefsStore;
 import a.a.a.DeviceUtils;
-import a.a.a.Ox;
+import a.a.a.LayoutXmlGenerator;
 import a.a.a.ProjectBuilder;
 import a.a.a.ViewEditorFragment;
 import a.a.a.ToastUtil;
-import a.a.a.bC;
-import a.a.a.br;
-import a.a.a.cC;
+import a.a.a.BlockHistoryManager;
+import a.a.a.ComponentListFragment;
+import a.a.a.ViewHistoryManager;
 import a.a.a.eC;
-import a.a.a.jC;
+import a.a.a.DataManagerProvider;
 import a.a.a.kC;
-import a.a.a.lC;
+import a.a.a.ProjectListManager;
 import a.a.a.UiUtils;
-import a.a.a.rs;
+import a.a.a.EventListFragment;
 import a.a.a.wq;
 import a.a.a.MapUtils;
-import a.a.a.yq;
-import a.a.a.zy;
+import a.a.a.ProjectFilePaths;
+import a.a.a.ProjectCompileException;
 import dev.chrisbanes.insetter.Insetter;
 import mod.agus.jcoderz.editor.manage.permission.ManagePermissionActivity;
 import mod.agus.jcoderz.editor.manage.resource.ManageResourceActivity;
@@ -147,7 +147,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
     private CustomViewPager viewPager;
     private CoordinatorLayout coordinatorLayout;
     private DrawerLayout drawer;
-    private yq q;
+    private ProjectFilePaths q;
     private SharedPrefsStore r;
     private SharedPrefsStore t;
     private Menu bottomMenu;
@@ -182,8 +182,8 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             }
         }
     });
-    private rs eventTabAdapter;
-    private br componentTabAdapter;
+    private EventListFragment eventTabAdapter;
+    private ComponentListFragment componentTabAdapter;
     private final ActivityResultLauncher<Intent> openImageManager = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
         if (result.getResultCode() == RESULT_OK) {
             refresh();
@@ -225,21 +225,21 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
      * Saves the app's version information to the currently opened Sketchware project file.
      */
     private void saveVersionCodeInformationToProject() {
-        HashMap<String, Object> projectMetadata = lC.b(sc_id);
+        HashMap<String, Object> projectMetadata = ProjectListManager.b(sc_id);
         if (projectMetadata != null) {
             projectMetadata.put("sketchware_ver", DeviceUtils.d(getApplicationContext()));
-            lC.b(sc_id, projectMetadata);
+            ProjectListManager.b(sc_id, projectMetadata);
         }
     }
 
     private void loadProject(boolean haveSavedState) {
         projectFile = getDefaultProjectFile();
-        jC.a(sc_id, haveSavedState);
-        jC.b(sc_id, haveSavedState);
-        kC var2 = jC.d(sc_id, haveSavedState);
-        jC.c(sc_id, haveSavedState);
-        cC.c(sc_id);
-        bC.d(sc_id);
+        DataManagerProvider.a(sc_id, haveSavedState);
+        DataManagerProvider.b(sc_id, haveSavedState);
+        kC var2 = DataManagerProvider.d(sc_id, haveSavedState);
+        DataManagerProvider.c(sc_id, haveSavedState);
+        ViewHistoryManager.c(sc_id);
+        BlockHistoryManager.d(sc_id);
         if (!haveSavedState) {
             var2.f();
             var2.g();
@@ -248,7 +248,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
     }
 
     private ProjectFileBean getDefaultProjectFile() {
-        return jC.b(sc_id).b(ProjectFileBean.DEFAULT_XML_NAME);
+        return DataManagerProvider.b(sc_id).b(ProjectFileBean.DEFAULT_XML_NAME);
     }
 
     private void refreshFileSelector() {
@@ -264,13 +264,13 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         }
 
         if (viewPager.getCurrentItem() == 0) {
-            if (!ProjectFileBean.DEFAULT_XML_NAME.equals(xmlFileName) && jC.b(sc_id).b(xmlFileName) == null) {
+            if (!ProjectFileBean.DEFAULT_XML_NAME.equals(xmlFileName) && DataManagerProvider.b(sc_id).b(xmlFileName) == null) {
                 projectFile = getDefaultProjectFile();
                 xmlFileName = ProjectFileBean.DEFAULT_XML_NAME;
             }
             fileName.setText(xmlFileName);
         } else {
-            if (!ProjectFileBean.DEFAULT_JAVA_NAME.equals(currentJavaFileName) && jC.b(sc_id).a(currentJavaFileName) == null) {
+            if (!ProjectFileBean.DEFAULT_JAVA_NAME.equals(currentJavaFileName) && DataManagerProvider.b(sc_id).a(currentJavaFileName) == null) {
                 projectFile = getDefaultProjectFile();
                 currentJavaFileName = ProjectFileBean.DEFAULT_JAVA_NAME;
             }
@@ -349,15 +349,15 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
 
     @Override
     public void finish() {
-        jC.a();
-        cC.a();
-        bC.a();
+        DataManagerProvider.a();
+        ViewHistoryManager.a();
+        BlockHistoryManager.a();
         setResult(RESULT_CANCELED, getIntent());
         super.finish();
     }
 
     private void checkForUnsavedProjectData() {
-        if (jC.c(sc_id).g() || jC.b(sc_id).g() || jC.d(sc_id).q() || jC.a(sc_id).d() || jC.a(sc_id).c()) {
+        if (DataManagerProvider.c(sc_id).g() || DataManagerProvider.b(sc_id).g() || DataManagerProvider.d(sc_id).q() || DataManagerProvider.a(sc_id).d() || DataManagerProvider.a(sc_id).c()) {
             askIfToRestoreOldUnsavedProjectData();
         }
     }
@@ -762,9 +762,9 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         super.onPostCreate(savedInstanceState);
         k();
 
-        HashMap<String, Object> projectInfo = lC.b(sc_id);
+        HashMap<String, Object> projectInfo = ProjectListManager.b(sc_id);
         getSupportActionBar().setTitle(MapUtils.c(projectInfo, "my_ws_name"));
-        q = new yq(getApplicationContext(), wq.d(sc_id), projectInfo);
+        q = new ProjectFilePaths(getApplicationContext(), wq.d(sc_id), projectInfo);
 
         try {
             ProjectLoader projectLoader = new ProjectLoader(this, savedInstanceState);
@@ -877,36 +877,36 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         dialog.setMessage(R.string.design_restore_data_message_confirm);
         dialog.setPositiveButton(R.string.common_word_restore, (v, which) -> {
             if (!UiUtils.a()) {
-                boolean g = jC.c(sc_id).g();
-                boolean g2 = jC.b(sc_id).g();
-                boolean q = jC.d(sc_id).q();
-                boolean d = jC.a(sc_id).d();
-                boolean c = jC.a(sc_id).c();
+                boolean g = DataManagerProvider.c(sc_id).g();
+                boolean g2 = DataManagerProvider.b(sc_id).g();
+                boolean q = DataManagerProvider.d(sc_id).q();
+                boolean d = DataManagerProvider.a(sc_id).d();
+                boolean c = DataManagerProvider.a(sc_id).c();
                 if (g) {
-                    jC.c(sc_id).h();
+                    DataManagerProvider.c(sc_id).h();
                 }
                 if (g2) {
-                    jC.b(sc_id).h();
+                    DataManagerProvider.b(sc_id).h();
                 }
                 if (q) {
-                    jC.d(sc_id).r();
+                    DataManagerProvider.d(sc_id).r();
                 }
                 if (d) {
-                    jC.a(sc_id).h();
+                    DataManagerProvider.a(sc_id).h();
                 }
                 if (c) {
-                    jC.a(sc_id).f();
+                    DataManagerProvider.a(sc_id).f();
                 }
                 if (g) {
-                    jC.b(sc_id).a(jC.c(sc_id));
-                    jC.a(sc_id).a(jC.c(sc_id).d());
+                    DataManagerProvider.b(sc_id).a(DataManagerProvider.c(sc_id));
+                    DataManagerProvider.a(sc_id).a(DataManagerProvider.c(sc_id).d());
                 }
                 if (g2 || g) {
-                    jC.a(sc_id).a(jC.b(sc_id));
+                    DataManagerProvider.a(sc_id).a(DataManagerProvider.b(sc_id));
                 }
                 if (q) {
-                    jC.a(sc_id).c(jC.d(sc_id));
-                    jC.a(sc_id).a(jC.d(sc_id));
+                    DataManagerProvider.a(sc_id).c(DataManagerProvider.d(sc_id));
+                    DataManagerProvider.a(sc_id).a(DataManagerProvider.d(sc_id));
                 }
                 refresh();
                 B = false;
@@ -926,7 +926,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         k();
         new Thread(() -> {
             var filename = Helper.getText(fileName);
-            var code = new yq(getApplicationContext(), sc_id).getFileSrc(filename, jC.b(sc_id), jC.a(sc_id), jC.c(sc_id));
+            var code = new ProjectFilePaths(getApplicationContext(), sc_id).getFileSrc(filename, DataManagerProvider.b(sc_id), DataManagerProvider.a(sc_id), DataManagerProvider.c(sc_id));
             runOnUiThread(() -> {
                 if (isFinishing()) return;
                 h();
@@ -977,8 +977,8 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         new Thread(() -> {
             String filename = Helper.getText(fileName);
             // var yq = new yq(getApplicationContext(), sc_id);
-            var xmlGenerator = new Ox(q.N, projectFile);
-            var projectDataManager = jC.a(sc_id);
+            var xmlGenerator = new LayoutXmlGenerator(q.N, projectFile);
+            var projectDataManager = DataManagerProvider.a(sc_id);
             var viewBeans = projectDataManager.d(filename);
             var viewFab = projectDataManager.h(filename);
             xmlGenerator.setExcludeAppCompat(true);
@@ -1222,9 +1222,9 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                 q.c(activity.getApplicationContext());
                 q.a();
                 q.a(activity.getApplicationContext(), wq.e("600"));
-                if (MapUtils.a(lC.b(sc_id), "custom_icon")) {
+                if (MapUtils.a(ProjectListManager.b(sc_id), "custom_icon")) {
                     q.aa(wq.e() + File.separator + sc_id + File.separator + "mipmaps");
-                    if (MapUtils.a(lC.b(sc_id), "isIconAdaptive", false)) {
+                    if (MapUtils.a(ProjectListManager.b(sc_id), "isIconAdaptive", false)) {
                         q.createLauncherIconXml("""
                                 <?xml version="1.0" encoding="utf-8"?>
                                 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android" >
@@ -1238,18 +1238,18 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                 }
 
                 onProgress(Helper.getResString(R.string.design_progress_generating_source), 2);
-                kC kC = jC.d(sc_id);
+                kC kC = DataManagerProvider.d(sc_id);
                 kC.b(q.resDirectoryPath + File.separator + "drawable-xhdpi");
-                kC = jC.d(sc_id);
+                kC = DataManagerProvider.d(sc_id);
                 kC.c(q.resDirectoryPath + File.separator + "raw");
-                kC = jC.d(sc_id);
+                kC = DataManagerProvider.d(sc_id);
                 kC.a(q.assetsPath + File.separator + "fonts");
 
                 ProjectBuilder builder = new ProjectBuilder(this, activity.getApplicationContext(), q);
 
-                var fileManager = jC.b(sc_id);
-                var dataManager = jC.a(sc_id);
-                var libraryManager = jC.c(sc_id);
+                var fileManager = DataManagerProvider.b(sc_id);
+                var dataManager = DataManagerProvider.a(sc_id);
+                var libraryManager = DataManagerProvider.c(sc_id);
                 q.a(libraryManager, fileManager, dataManager);
                 builder.buildBuiltInLibraryInformation();
                 q.b(fileManager, dataManager, libraryManager, builder.getBuiltInLibraryManager());
@@ -1360,10 +1360,10 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                     dialog.setPositiveButton(R.string.common_word_dismiss, null);
                     if (!activity.isFinishing() && !activity.isDestroyed()) dialog.show();
                 });
-            } catch (zy zy) {
+            } catch (ProjectCompileException ProjectCompileException) {
                 activity.runOnUiThread(() -> AnalyticsHelper.logExportProject(activity, "debug_apk", activity.sc_id, false));
                 isBuildFinished = true;
-                activity.saveCompileLog(zy.getMessage());
+                activity.saveCompileLog(ProjectCompileException.getMessage());
                 activity.runOnUiThread(activity::showCompileErrorSnackbar);
             } catch (Throwable tr) {
                 activity.runOnUiThread(() -> AnalyticsHelper.logExportProject(activity, "debug_apk", activity.sc_id, false));
@@ -1546,9 +1546,9 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             DesignActivity activity = getActivity();
             if (activity != null) {
                 var sc_id = DesignActivity.sc_id;
-                jC.d(sc_id).v();
-                jC.d(sc_id).w();
-                jC.d(sc_id).u();
+                DataManagerProvider.d(sc_id).v();
+                DataManagerProvider.d(sc_id).w();
+                DataManagerProvider.d(sc_id).u();
                 activity.runOnUiThread(() -> {
                     activity.h();
                     activity.finish();
@@ -1573,14 +1573,14 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             DesignActivity activity = getActivity();
             if (activity != null) {
                 var sc_id = DesignActivity.sc_id;
-                jC.d(sc_id).a();
-                jC.b(sc_id).m();
-                jC.a(sc_id).j();
-                jC.d(sc_id).x();
+                DataManagerProvider.d(sc_id).a();
+                DataManagerProvider.b(sc_id).m();
+                DataManagerProvider.a(sc_id).j();
+                DataManagerProvider.d(sc_id).x();
                 activity.saveVersionCodeInformationToProject();
-                jC.d(sc_id).f();
-                jC.d(sc_id).g();
-                jC.d(sc_id).e();
+                DataManagerProvider.d(sc_id).f();
+                DataManagerProvider.d(sc_id).g();
+                DataManagerProvider.d(sc_id).e();
                 activity.runOnUiThread(() -> {
                     ToastUtil.a(activity.getApplicationContext(), Helper.getResString(R.string.common_message_complete_save), ToastUtil.TOAST_NORMAL).show();
                     activity.h();
@@ -1605,12 +1605,12 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             DesignActivity activity = getActivity();
             if (activity != null) {
                 var sc_id = DesignActivity.sc_id;
-                jC.d(sc_id).a();
-                jC.b(sc_id).m();
-                jC.a(sc_id).j();
-                jC.d(sc_id).x();
-                jC.c(sc_id).l();
-                jC.d(sc_id).h();
+                DataManagerProvider.d(sc_id).a();
+                DataManagerProvider.b(sc_id).m();
+                DataManagerProvider.a(sc_id).j();
+                DataManagerProvider.d(sc_id).x();
+                DataManagerProvider.c(sc_id).l();
+                DataManagerProvider.d(sc_id).h();
                 activity.saveVersionCodeInformationToProject();
                 activity.runOnUiThread(() -> {
                     ToastUtil.a(activity.getApplicationContext(), Helper.getResString(R.string.common_message_complete_save), ToastUtil.TOAST_NORMAL).show();
@@ -1635,7 +1635,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
         private void doInBackground() {
             DesignActivity activity = getActivity();
             if (activity != null) {
-                eC ecInstance = jC.a(sc_id);
+                eC ecInstance = DataManagerProvider.a(sc_id);
                 synchronized (ecInstance) {
                     ecInstance.k();
                 }
@@ -1671,9 +1671,9 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             if (position == 0) {
                 viewTabAdapter = (ViewEditorFragment) fragment;
             } else if (position == 1) {
-                eventTabAdapter = (rs) fragment;
+                eventTabAdapter = (EventListFragment) fragment;
             } else {
-                componentTabAdapter = (br) fragment;
+                componentTabAdapter = (ComponentListFragment) fragment;
             }
 
             return fragment;
@@ -1685,7 +1685,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             if (position == 0) {
                 return new ViewEditorFragment();
             } else {
-                return position == 1 ? new rs() : new br();
+                return position == 1 ? new EventListFragment() : new ComponentListFragment();
             }
         }
     }

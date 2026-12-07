@@ -31,7 +31,7 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 
 import a.a.a.iC;
-import a.a.a.lC;
+import a.a.a.ProjectListManager;
 import a.a.a.UiUtils;
 import a.a.a.ViewUtil;
 import a.a.a.wq;
@@ -95,7 +95,7 @@ public class LibrarySettingsImporter {
     }
 
     private void loadProjects() {
-        projects = lC.a().stream()
+        projects = ProjectListManager.a().stream()
                 .filter(project -> {
                     var projectSc_id = MapUtils.c(project, "sc_id");
                     if (!sc_id.equals(projectSc_id)) {

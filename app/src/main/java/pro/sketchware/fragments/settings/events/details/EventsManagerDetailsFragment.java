@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 
-import a.a.a.oq;
+import a.a.a.EventRegistry;
 import a.a.a.BaseFragment;
 import mod.hey.studios.util.Helper;
 import mod.hilal.saif.events.EventsHandler;
@@ -164,7 +164,7 @@ public class EventsManagerDetailsFragment extends BaseFragment {
             events.addAll(listMap);
             FileUtil.writeFile(EventsManagerConstants.EVENTS_FILE.getAbsolutePath(), getGson().toJson(events));
             EventsHandler.refreshCachedCustomEvents();
-            oq.refreshActivityEvents();
+            EventRegistry.refreshActivityEvents();
             refreshList();
         }
     }

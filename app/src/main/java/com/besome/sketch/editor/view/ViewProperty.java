@@ -30,16 +30,16 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
 
-import a.a.a.Iw;
-import a.a.a.Jw;
-import a.a.a.Kw;
-import a.a.a.Lw;
-import a.a.a.NB;
-import a.a.a.Op;
-import a.a.a.Qs;
-import a.a.a.Rp;
+import a.a.a.PropertyClickListener;
+import a.a.a.PropertyTargetChangeListener;
+import a.a.a.PropertyValueChangeListener;
+import a.a.a.PropertyValueChangedListener;
+import a.a.a.PredefinedNameValidator;
+import a.a.a.ImageCollectionManager;
+import a.a.a.EventClickCallback;
+import a.a.a.WidgetCollectionManager;
 import a.a.a.ToastUtil;
-import a.a.a.jC;
+import a.a.a.DataManagerProvider;
 import a.a.a.UiUtils;
 import a.a.a.ViewUtil;
 import mod.hey.studios.project.ProjectSettings;
@@ -50,7 +50,7 @@ import pro.sketchware.databinding.PropertyGroupItemBinding;
 import pro.sketchware.databinding.PropertyPopupSaveToFavoriteBinding;
 import pro.sketchware.databinding.ViewPropertyBinding;
 
-public class ViewProperty extends LinearLayout implements Kw {
+public class ViewProperty extends LinearLayout implements PropertyValueChangeListener {
 
     public ViewPropertyBinding binding;
     private Context context;
@@ -59,14 +59,14 @@ public class ViewProperty extends LinearLayout implements Kw {
     private ProjectFileBean projectFile;
     private Spinner spnWidget;
     private ViewIdsAdapter idsAdapter;
-    private Jw propertyTargetChangeListener = null;
+    private PropertyTargetChangeListener propertyTargetChangeListener = null;
     private LinearLayout layoutPropertySeeAll;
     private ViewPropertyItems viewPropertyItems;
     private SeeAllPropertiesFloatingItem seeAll;
     private View propertyLayout;
     private ViewEvents viewEvent;
-    private Iw propertyListener = null;
-    private Lw propertyValueChangedListener;
+    private PropertyClickListener propertyListener = null;
+    private PropertyValueChangedListener propertyValueChangedListener;
     private onPropertyDeleted onPropertyDeletedListener;
     private LinearLayout layoutPropertyGroup;
     private int selectedGroupId;
@@ -108,19 +108,19 @@ public class ViewProperty extends LinearLayout implements Kw {
         onPropertyDeletedListener = onPropertyDeleted;
     }
 
-    public void setOnEventClickListener(Qs onEventClickListener) {
+    public void setOnEventClickListener(EventClickCallback onEventClickListener) {
         viewEvent.setOnEventClickListener(onEventClickListener);
     }
 
-    public void setOnPropertyListener(Iw onPropertyListener) {
+    public void setOnPropertyListener(PropertyClickListener onPropertyListener) {
         propertyListener = onPropertyListener;
     }
 
-    public void setOnPropertyTargetChangeListener(Jw onPropertyTargetChangeListener) {
+    public void setOnPropertyTargetChangeListener(PropertyTargetChangeListener onPropertyTargetChangeListener) {
         propertyTargetChangeListener = onPropertyTargetChangeListener;
     }
 
-    public void setOnPropertyValueChangedListener(Lw onPropertyValueChangedListener) {
+    public void setOnPropertyValueChangedListener(PropertyValueChangedListener onPropertyValueChangedListener) {
         propertyValueChangedListener = onPropertyValueChangedListener;
         viewPropertyItems.setOnPropertyValueChangedListener(viewBean -> {
             if (propertyValueChangedListener != null) {
@@ -202,32 +202,32 @@ public class ViewProperty extends LinearLayout implements Kw {
         editText.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
         editText.setImeOptions(EditorInfo.IME_ACTION_DONE);
 
-        NB validator = new NB(getContext(), dialogBinding.tiInput, Rp.h().g());
+        PredefinedNameValidator validator = new PredefinedNameValidator(getContext(), dialogBinding.tiInput, WidgetCollectionManager.h().g());
         dialog.setView(dialogBinding.getRoot());
         dialog.setPositiveButton(R.string.common_word_save, (v, which) -> {
             if (!UiUtils.a() && validator.b()) {
                 String widgetName = Helper.getText(editText);
-                ArrayList<ViewBean> viewBeans = jC.a(sc_id).b(projectFile.getXmlName(), projectActivityViews.get(idsAdapter.getSelectedItemPosition()));
+                ArrayList<ViewBean> viewBeans = DataManagerProvider.a(sc_id).b(projectFile.getXmlName(), projectActivityViews.get(idsAdapter.getSelectedItemPosition()));
                 for (ViewBean viewBean : viewBeans) {
                     String backgroundResource = viewBean.layout.backgroundResource;
                     String resName = viewBean.image.resName;
-                    if (backgroundResource != null && !backgroundResource.equals("NONE") && jC.d(sc_id).l(backgroundResource) && !Op.g().b(backgroundResource)) {
+                    if (backgroundResource != null && !backgroundResource.equals("NONE") && DataManagerProvider.d(sc_id).l(backgroundResource) && !ImageCollectionManager.g().b(backgroundResource)) {
                         try {
-                            Op.g().a(sc_id, jC.d(sc_id).g(backgroundResource));
+                            ImageCollectionManager.g().a(sc_id, DataManagerProvider.d(sc_id).g(backgroundResource));
                         } catch (Exception e) {
                             e.printStackTrace();
                             ToastUtil.b(getContext(), e.getMessage(), ToastUtil.TOAST_NORMAL).show();
                         }
                     }
-                    if (resName != null && !resName.equals("default_image") && !resName.equals("NONE") && jC.d(sc_id).l(resName) && !Op.g().b(resName)) {
+                    if (resName != null && !resName.equals("default_image") && !resName.equals("NONE") && DataManagerProvider.d(sc_id).l(resName) && !ImageCollectionManager.g().b(resName)) {
                         try {
-                            Op.g().a(sc_id, jC.d(sc_id).g(resName));
+                            ImageCollectionManager.g().a(sc_id, DataManagerProvider.d(sc_id).g(resName));
                         } catch (Exception e) {
                             ToastUtil.b(getContext(), e.getMessage(), ToastUtil.TOAST_NORMAL).show();
                         }
                     }
                 }
-                Rp.h().a(widgetName, viewBeans, true);
+                WidgetCollectionManager.h().a(widgetName, viewBeans, true);
                 if (propertyListener != null) {
                     propertyListener.a();
                 }

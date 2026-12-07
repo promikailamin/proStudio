@@ -14,7 +14,7 @@ import com.besome.sketch.lib.ui.CustomScrollView;
 
 import java.util.ArrayList;
 
-import a.a.a.Us;
+import a.a.a.CollectionBlockView;
 import mod.hey.studios.util.Helper;
 import mod.hilal.saif.activities.tools.AppSettings;
 import pro.sketchware.R;
@@ -62,10 +62,10 @@ public class LogicEditorDrawer extends LinearLayout {
     }
 
     public View a(String str, ArrayList<BlockBean> arrayList) {
-        Us collectionBlock = null;
+        CollectionBlockView collectionBlock = null;
         if (!arrayList.isEmpty()) {
             BlockBean blockBean = arrayList.get(0);
-            collectionBlock = new Us(getContext(), blockBean.type, blockBean.typeName, blockBean.opCode, str, arrayList);
+            collectionBlock = new CollectionBlockView(getContext(), blockBean.type, blockBean.typeName, blockBean.opCode, str, arrayList);
             favorite.addView(collectionBlock);
             View view = new View(getContext());
             view.setLayoutParams(new LinearLayout.LayoutParams(
@@ -80,7 +80,7 @@ public class LogicEditorDrawer extends LinearLayout {
     public void a(String str) {
         for (int i = 0; i < favorite.getChildCount(); i++) {
             View childAt = favorite.getChildAt(i);
-            if ((childAt instanceof Us) && ((Us) childAt).T.equals(str)) {
+            if ((childAt instanceof CollectionBlockView) && ((CollectionBlockView) childAt).T.equals(str)) {
                 favorite.removeViewAt(i + 1);
                 favorite.removeViewAt(i);
             }

@@ -51,14 +51,14 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-import a.a.a.Jx;
-import a.a.a.Kw;
+import a.a.a.ActivityCodeGenerator;
+import a.a.a.PropertyValueChangeListener;
 import a.a.a.NumericRangeValidator;
-import a.a.a.SB;
-import a.a.a.jC;
-import a.a.a.lC;
+import a.a.a.LengthValidator;
+import a.a.a.DataManagerProvider;
+import a.a.a.ProjectListManager;
 import a.a.a.UiUtils;
-import a.a.a.uq;
+import a.a.a.ReservedNames;
 import a.a.a.MapUtils;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
@@ -91,7 +91,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
     private View propertyMenuItem;
     private String sc_id;
     private ProjectFileBean projectFileBean;
-    private Kw valueChangeListener;
+    private PropertyValueChangeListener valueChangeListener;
     private List<String> keysList = new ArrayList<>();
     private ViewBean bean;
 
@@ -436,7 +436,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
         };
     }
 
-    public void setOnPropertyValueChangeListener(Kw onPropertyValueChangeListener) {
+    public void setOnPropertyValueChangeListener(PropertyValueChangeListener onPropertyValueChangeListener) {
         valueChangeListener = onPropertyValueChangeListener;
     }
 
@@ -478,7 +478,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
         binding.tiInput.setHint(String.format(Helper.getResString(R.string.property_enter_value), "widget ID"));
 
         binding.edInput.setSingleLine();
-        PropertyNameValidator validator = new PropertyNameValidator(context, binding.tiInput, uq.b, uq.a(), jC.a(sc_id).a(projectFileBean), value);
+        PropertyNameValidator validator = new PropertyNameValidator(context, binding.tiInput, ReservedNames.b, ReservedNames.a(), DataManagerProvider.a(sc_id).a(projectFileBean), value);
         validator.a(value);
         dialog.setView(binding.getRoot());
         dialog.setPositiveButton(R.string.common_word_save, (v, which) -> {
@@ -506,17 +506,17 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
 
         binding.tiInput.setHint(String.format(Helper.getResString(R.string.property_enter_value), Helper.getText(tvName)));
 
-        SB lengthValidator;
+        LengthValidator lengthValidator;
 
         if (isInject) {
-            lengthValidator = new SB(context, binding.tiInput, 0, maxValue);
+            lengthValidator = new LengthValidator(context, binding.tiInput, 0, maxValue);
             binding.tiAutoCompleteInput.setVisibility(View.GONE);
             SyntaxScheme.setXMLHighlighter(binding.edInput);
         } else {
             loadStringsListMap();
             setupTextWatcher(binding.tiAutoCompleteInput, binding.edTiAutoCompleteInput);
 
-            lengthValidator = new SB(context, binding.tiAutoCompleteInput, 0, maxValue);
+            lengthValidator = new LengthValidator(context, binding.tiAutoCompleteInput, 0, maxValue);
             binding.tiAutoCompleteInput.setVisibility(View.VISIBLE);
             binding.tiInput.setVisibility(View.GONE);
 
@@ -570,7 +570,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
         });
     }
 
-    private void handleSave(SB lengthValidator, EditText input,
+    private void handleSave(LengthValidator lengthValidator, EditText input,
                             MaterialAutoCompleteTextView autoCompleteTextView, TextInputLayout textAutoCompleteInput,
                             boolean isInject, DialogInterface dialog) {
         if (lengthValidator.b() && textAutoCompleteInput.getError() == null) {
@@ -618,7 +618,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
                 filePath != null) {
             HashMap<String, Object> map = new HashMap<>();
             map.put("key", "app_name");
-            map.put("text", MapUtils.c(lC.b(sc_id), "my_app_name"));
+            map.put("text", MapUtils.c(ProjectListManager.b(sc_id), "my_app_name"));
             stringsListMap.add(0, map);
         }
     }
@@ -687,7 +687,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
         input.setAdapter(adapter);
         binding.tiInput.setVisibility(View.GONE);
         binding.tiAutoCompleteInput.setVisibility(View.VISIBLE);
-        SB lengthValidator = new SB(context, binding.tiInput, 0, 99);
+        LengthValidator lengthValidator = new LengthValidator(context, binding.tiInput, 0, 99);
         lengthValidator.a(value);
         dialog.setView(binding.getRoot());
         dialog.setPositiveButton(R.string.common_word_save, (v, which) -> {
@@ -939,7 +939,7 @@ public class PropertyInputItem extends RelativeLayout implements View.OnClickLis
     }
 
     private String getSimpleName(ViewBean bean) {
-        return Jx.WIDGET_NAME_PATTERN.matcher(bean.convert).replaceAll("");
+        return ActivityCodeGenerator.WIDGET_NAME_PATTERN.matcher(bean.convert).replaceAll("");
     }
 
     private void showInjectDialog() {

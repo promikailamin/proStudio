@@ -11,15 +11,15 @@ import android.widget.LinearLayout;
 import com.besome.sketch.beans.ProjectLibraryBean;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-import a.a.a.Uu;
+import a.a.a.AdMobStepView;
 import a.a.a.ToastUtil;
-import a.a.a.gB;
+import a.a.a.ViewAnimationUtils;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
 import pro.sketchware.databinding.ManageLibraryAdmobAppIdBinding;
 import pro.sketchware.databinding.ManageLibrarySettingAdmobAppIdAddBinding;
 
-public class AddAppIdStepView extends LinearLayout implements Uu, View.OnClickListener {
+public class AddAppIdStepView extends LinearLayout implements AdMobStepView, View.OnClickListener {
     private ManageLibraryAdmobAppIdBinding binding;
     private String appId;
 
@@ -59,7 +59,7 @@ public class AddAppIdStepView extends LinearLayout implements Uu, View.OnClickLi
     private void initialize(Context context) {
         binding = ManageLibraryAdmobAppIdBinding.inflate(LayoutInflater.from(context), this, true);
         binding.getRoot();
-        gB.b(this, 600, 200, null);
+        ViewAnimationUtils.b(this, 600, 200, null);
         binding.textTitle.setText(Helper.getResString(R.string.design_library_admob_title_app_id));
         binding.textEdit.setOnClickListener(this);
     }

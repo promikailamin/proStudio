@@ -22,17 +22,17 @@ import com.google.android.material.textfield.TextInputLayout;
 
 import java.util.ArrayList;
 
-import a.a.a.SB;
-import a.a.a.Uu;
+import a.a.a.LengthValidator;
+import a.a.a.AdMobStepView;
 import a.a.a.ToastUtil;
-import a.a.a.gB;
+import a.a.a.ViewAnimationUtils;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
 import pro.sketchware.databinding.ManageLibraryAdmobListingBinding;
 import pro.sketchware.databinding.ManageLibrarySettingAdmobAdunitAddBinding;
 import pro.sketchware.databinding.ManageLibrarySettingAdmobAdunitItemBinding;
 
-public class AddAdUnitStepView extends LinearLayout implements Uu, OnClickListener {
+public class AddAdUnitStepView extends LinearLayout implements AdMobStepView, OnClickListener {
     public ManageLibraryAdmobListingBinding binding;
     private AdUnitsAdapter adUnitsAdapter;
     private ArrayList<AdUnitBean> adUnitBeanArrayList = new ArrayList<>();
@@ -56,12 +56,12 @@ public class AddAdUnitStepView extends LinearLayout implements Uu, OnClickListen
         TextInputLayout tiName = dialogBinding.tiName;
         tiName.setHint(Helper.getResString(R.string.design_library_admob_dialog_add_adunit_hint_adunit_name));
         EditText edName = dialogBinding.edName;
-        SB nameValidator = new SB(getContext(), tiName, 1, 50);
+        LengthValidator nameValidator = new LengthValidator(getContext(), tiName, 1, 50);
 
         TextInputLayout tiAdUnitId = dialogBinding.tiAdunitId;
         tiAdUnitId.setHint(Helper.getResString(R.string.design_library_admob_title_ad_unit_id));
         EditText edAdUnitId = dialogBinding.edAdunitId;
-        SB adUnitValidator = new SB(getContext(), tiAdUnitId, 1, 100);
+        LengthValidator adUnitValidator = new LengthValidator(getContext(), tiAdUnitId, 1, 100);
 
         edName.setPrivateImeOptions("defaultInputmode=english;");
         dialog.setView(dialogBinding.getRoot());
@@ -99,7 +99,7 @@ public class AddAdUnitStepView extends LinearLayout implements Uu, OnClickListen
 
     private void initialize(Context context) {
         binding = ManageLibraryAdmobListingBinding.inflate(LayoutInflater.from(context), this, true);
-        gB.b(this, 600, 200, null);
+        ViewAnimationUtils.b(this, 600, 200, null);
         binding.layoutManualAddAdUnit.setOnClickListener(this);
         tvWarning = binding.tvWarning;
 

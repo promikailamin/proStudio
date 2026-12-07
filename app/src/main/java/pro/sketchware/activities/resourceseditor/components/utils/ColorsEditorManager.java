@@ -27,7 +27,7 @@ import java.util.Set;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 
-import a.a.a.lC;
+import a.a.a.ProjectListManager;
 import a.a.a.wq;
 import a.a.a.MapUtils;
 import pro.sketchware.R;
@@ -201,7 +201,7 @@ public class ColorsEditorManager {
             }
 
             if (isDefaultVariant && defaultColors != null && sc_id != null) {
-                HashMap<String, Object> metadata = lC.b(sc_id);
+                HashMap<String, Object> metadata = ProjectListManager.b(sc_id);
                 Set<String> missingKeys = new HashSet<>(defaultColors.keySet());
                 foundPrimaryColors.forEach(missingKeys::remove);
 

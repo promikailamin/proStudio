@@ -100,7 +100,7 @@ public class ProjectBuilder {
     private final File aapt2Binary;
     private final Context context;
     public BuildSettings build_settings;
-    public yq yq;
+    public ProjectFilePaths filePaths;
     public FilePathUtil fpu;
     public ManageLocalLibrary mll;
     public BuiltInLibraryManager builtInLibraryManager;
@@ -118,7 +118,7 @@ public class ProjectBuilder {
     /** Set when the shrinker could not run, so D8 and local-library DEX files take over. */
     public boolean shrinkerSkipped;
 
-    public ProjectBuilder(Context context, yq yqVar) {
+    public ProjectBuilder(Context context, ProjectFilePaths yqVar) {
         /* Detect some bad behaviour of the app */
         StrictMode.setVmPolicy(new StrictMode.VmPolicy.Builder()
                 .detectAll()
@@ -151,7 +151,7 @@ public class ProjectBuilder {
         aapt2Binary = new File(context.getCacheDir(), "aapt2");
         build_settings = new BuildSettings(yqVar.sc_id);
         this.context = context;
-        yq = yqVar;
+        filePaths = yqVar;
         fpu = new FilePathUtil();
         mll = new ManageLocalLibrary(yqVar.sc_id);
         builtInLibraryManager = new BuiltInLibraryManager(yqVar.sc_id);
@@ -160,7 +160,7 @@ public class ProjectBuilder {
         settings = new ProjectSettings(yqVar.sc_id);
     }
 
-    public ProjectBuilder(BuildProgressReceiver buildAsyncTask, Context context, yq yqVar) {
+    public ProjectBuilder(BuildProgressReceiver buildAsyncTask, Context context, ProjectFilePaths yqVar) {
         this(context, yqVar);
         progressReceiver = buildAsyncTask;
     }
@@ -217,14 +217,14 @@ public class ProjectBuilder {
                 .equals(ProjectSettings.SETTING_GENERIC_VALUE_FALSE)) {
             return;
         }
-        File outputDirectory = new File(yq.javaFilesPath + File.separator + yq.packageName.replace(".", File.separator) + File.separator + "databinding");
+        File outputDirectory = new File(filePaths.javaFilesPath + File.separator + filePaths.packageName.replace(".", File.separator) + File.separator + "databinding");
         outputDirectory.mkdirs();
 
-        List<File> layouts = FileUtil.listFiles(yq.layoutFilesPath, "xml").stream()
+        List<File> layouts = FileUtil.listFiles(filePaths.layoutFilesPath, "xml").stream()
                 .map(File::new)
                 .collect(Collectors.toList());
 
-        ViewBindingBuilder builder = new ViewBindingBuilder(layouts, outputDirectory, yq.packageName);
+        ViewBindingBuilder builder = new ViewBindingBuilder(layouts, outputDirectory, filePaths.packageName);
 
         builder.generateBindings();
     }
@@ -256,10 +256,10 @@ public class ProjectBuilder {
     public void createDexFilesFromClasses() throws Exception {
         if (shrinkerSkipped) {
             /* R8 may have left partial dex files and a half-written mapping behind. */
-            FileUtil.deleteFile(yq.binDirectoryPath + File.separator + "dex");
-            FileUtil.deleteFile(yq.proguardMappingPath);
+            FileUtil.deleteFile(filePaths.binDirectoryPath + File.separator + "dex");
+            FileUtil.deleteFile(filePaths.proguardMappingPath);
         }
-        FileUtil.makeDir(yq.binDirectoryPath + File.separator + "dex");
+        FileUtil.makeDir(filePaths.binDirectoryPath + File.separator + "dex");
         if (!shrinkerSkipped && proguard.isShrinkingEnabled() && proguard.isR8Enabled()) return;
 
         long savedTimeMillis = System.currentTimeMillis();
@@ -279,7 +279,7 @@ public class ProjectBuilder {
          * Add yq#u (.sketchware/mysc/xxx/bin/classes) if it exists
          * since there might be compiled Kotlin files for ecj to use classpath as.
          */
-        KotlinCompilerBridge.maybeAddKotlinFilesToClasspath(classpath, yq);
+        KotlinCompilerBridge.maybeAddKotlinFilesToClasspath(classpath, filePaths);
 
         /* Add android.jar */
         classpath.append(androidJarPath);
@@ -306,7 +306,7 @@ public class ProjectBuilder {
         }
 
         /* Add used built-in libraries to the classpath */
-        for (Jp library : builtInLibraryManager.getLibraries()) {
+        for (BuiltInLibraryInfo library : builtInLibraryManager.getLibraries()) {
             classpath.append(":").append(BuiltInLibraries.getLibraryClassesJarPathString(library.getName()));
         }
 
@@ -319,7 +319,7 @@ public class ProjectBuilder {
         }
 
         /* Add JARs from project's classpath */
-        String path = FileUtil.getExternalStorageDir() + "/.sketchware/data/" + yq.sc_id + "/files/classpath/";
+        String path = FileUtil.getExternalStorageDir() + "/.sketchware/data/" + filePaths.sc_id + "/files/classpath/";
         ArrayList<String> jars = FileUtil.listFiles(path, "jar");
         classpath.append(":").append(TextUtils.join(":", jars));
 
@@ -355,7 +355,7 @@ public class ProjectBuilder {
                 }
             }
 
-            if (!classpathPart.equals(yq.compiledClassesPath)) {
+            if (!classpathPart.equals(filePaths.compiledClassesPath)) {
                 classpath.append(classpathPart).append(':');
             }
         }
@@ -376,7 +376,7 @@ public class ProjectBuilder {
      * @throws IOException Thrown if a DEX file couldn't be copied
      */
     private void placeDexesWithoutMerging(List<File> dexes) throws IOException {
-        File binDirectory = new File(yq.binDirectoryPath);
+        File binDirectory = new File(filePaths.binDirectoryPath);
 
         /* Remove stale DEX files from previous builds */
         File[] existing = binDirectory.listFiles();
@@ -460,7 +460,7 @@ public class ProjectBuilder {
      */
     public String getLibraryPackageNames() {
         StringBuilder extraPackages = new StringBuilder();
-        for (Jp library : builtInLibraryManager.getLibraries()) {
+        for (BuiltInLibraryInfo library : builtInLibraryManager.getLibraries()) {
             if (library.hasResources()) {
                 extraPackages.append(library.getPackageName()).append(":");
             }
@@ -471,12 +471,12 @@ public class ProjectBuilder {
     /**
      * Run Eclipse Compiler to compile Java files.
      */
-    public void compileJavaCode() throws zy, IOException {
+    public void compileJavaCode() throws ProjectCompileException, IOException {
         long savedTimeMillis = System.currentTimeMillis();
 
-        if (new StringfogHandler(yq.sc_id).isStringfogEnabled()) {
+        if (new StringfogHandler(filePaths.sc_id).isStringfogEnabled()) {
             try {
-                StringFogRuntime.writeToJavaSourceDir(new File(yq.javaFilesPath));
+                StringFogRuntime.writeToJavaSourceDir(new File(filePaths.javaFilesPath));
             } catch (IOException e) {
                 throw new IOException("Failed to generate the StringFog runtime", e);
             }
@@ -524,27 +524,27 @@ public class ProjectBuilder {
                 args.add("-deprecation");
             }
             args.add("-d");
-            args.add(yq.compiledClassesPath);
+            args.add(filePaths.compiledClassesPath);
             args.add("-cp");
             args.add(getClasspath());
             args.add("-proc:none");
-            args.add(yq.javaFilesPath);
-            args.add(yq.rJavaDirectoryPath);
-            String pathJava = fpu.getPathJava(yq.sc_id);
+            args.add(filePaths.javaFilesPath);
+            args.add(filePaths.rJavaDirectoryPath);
+            String pathJava = fpu.getPathJava(filePaths.sc_id);
             if (FileUtil.isExistFile(pathJava)) {
                 args.add(pathJava);
             }
-            String pathBroadcast = fpu.getPathBroadcast(yq.sc_id);
+            String pathBroadcast = fpu.getPathBroadcast(filePaths.sc_id);
             if (FileUtil.isExistFile(pathBroadcast)) {
                 args.add(pathBroadcast);
             }
-            String pathService = fpu.getPathService(yq.sc_id);
+            String pathService = fpu.getPathService(filePaths.sc_id);
             if (FileUtil.isExistFile(pathService)) {
                 args.add(pathService);
             }
 
             /* Avoid "package ;" line in that file causing issues while compiling */
-            File rJavaFileWithoutPackage = new File(yq.rJavaDirectoryPath, "R.java");
+            File rJavaFileWithoutPackage = new File(filePaths.rJavaDirectoryPath, "R.java");
             if (rJavaFileWithoutPackage.exists() && !rJavaFileWithoutPackage.delete()) {
                 LogUtil.w(TAG, "Failed to delete file " + rJavaFileWithoutPackage.getAbsolutePath());
             }
@@ -560,17 +560,17 @@ public class ProjectBuilder {
                 LogUtil.d(TAG, "Compiling Java files took " + (System.currentTimeMillis() - savedTimeMillis) + " ms");
             } else {
                 LogUtil.e(TAG, "Failed to compile Java files");
-                throw new zy(errOutputStream.getOut());
+                throw new ProjectCompileException(errOutputStream.getOut());
             }
         }
     }
 
     public void buildApk() throws CompileException {
-        String firstDexPath = dexesToAddButNotMerge.isEmpty() ? yq.classesDexPath : dexesToAddButNotMerge.remove(0).getAbsolutePath();
+        String firstDexPath = dexesToAddButNotMerge.isEmpty() ? filePaths.classesDexPath : dexesToAddButNotMerge.remove(0).getAbsolutePath();
         try {
-            ApkBuilder apkBuilder = new ApkBuilder(new File(yq.unsignedUnalignedApkPath), new File(yq.resourcesApkPath), new File(firstDexPath), null, null, System.out);
+            ApkBuilder apkBuilder = new ApkBuilder(new File(filePaths.unsignedUnalignedApkPath), new File(filePaths.resourcesApkPath), new File(firstDexPath), null, null, System.out);
 
-            for (Jp library : builtInLibraryManager.getLibraries()) {
+            for (BuiltInLibraryInfo library : builtInLibraryManager.getLibraries()) {
                 apkBuilder.addResourcesFromJar(BuiltInLibraries.getLibraryClassesJarPath(library.getName()));
             }
 
@@ -581,7 +581,7 @@ public class ProjectBuilder {
             }
 
             /* Add project's native libraries */
-            File nativeLibrariesDirectory = new File(fpu.getPathNativelibs(yq.sc_id));
+            File nativeLibrariesDirectory = new File(fpu.getPathNativelibs(filePaths.sc_id));
             if (nativeLibrariesDirectory.exists()) {
                 apkBuilder.addNativeLibraries(nativeLibrariesDirectory);
             }
@@ -592,7 +592,7 @@ public class ProjectBuilder {
             }
 
             if (dexesToAddButNotMerge.isEmpty()) {
-                List<String> dexFiles = FileUtil.listFiles(yq.binDirectoryPath, "dex");
+                List<String> dexFiles = FileUtil.listFiles(filePaths.binDirectoryPath, "dex");
                 for (String dexFile : dexFiles) {
                     if (!Uri.fromFile(new File(dexFile)).getLastPathSegment().equals("classes.dex")) {
                         apkBuilder.addFile(new File(dexFile), Uri.parse(dexFile).getLastPathSegment());
@@ -627,7 +627,7 @@ public class ProjectBuilder {
      * {@link #dexesToAddButNotMerge}.
      * <p>
      * Will merge DEX files if either the project's minSdkVersion is lower than 21, or if {@link jq#isDebugBuild}
-     * of {@link yq#N} in {@link #yq} is false.
+     * of {@link ProjectFilePaths#N} in {@link #filePaths} is false.
      *
      * @throws Exception Thrown if merging failed
      */
@@ -647,7 +647,7 @@ public class ProjectBuilder {
         }
 
         /* Add used built-in libraries' DEX files */
-        for (Jp builtInLibrary : builtInLibraryManager.getLibraries()) {
+        for (BuiltInLibraryInfo builtInLibrary : builtInLibraryManager.getLibraries()) {
             File dexFile = BuiltInLibraries.getLibraryDexFile(builtInLibrary.getName());
             if (dexFile.exists()) {
                 dexes.add(dexFile);
@@ -696,15 +696,15 @@ public class ProjectBuilder {
             }
         }
 
-        for (String file : FileUtil.listFiles(yq.binDirectoryPath + File.separator + "dex", "dex")) {
+        for (String file : FileUtil.listFiles(filePaths.binDirectoryPath + File.separator + "dex", "dex")) {
             dexes.add(new File(file));
         }
 
         LogUtil.d(TAG, "Will merge these " + dexes.size() + " DEX files to classes.dex: " + dexes);
 
-        if (settings.getMinSdkVersion() < 21 || !yq.N.isDebugBuild) {
+        if (settings.getMinSdkVersion() < 21 || !filePaths.N.isDebugBuild) {
             try {
-                dexLibraries(new File(yq.binDirectoryPath), dexes);
+                dexLibraries(new File(filePaths.binDirectoryPath), dexes);
             } catch (Exception | OutOfMemoryError | StackOverflowError e) {
                 if (settings.getMinSdkVersion() < 21) {
                     throw e;
@@ -750,42 +750,42 @@ public class ProjectBuilder {
      * and extracts them, if needed. Also initializes used built-in libraries.
      */
     public void buildBuiltInLibraryInformation() {
-        if (yq.N.g) {
+        if (filePaths.N.g) {
             builtInLibraryManager.addLibrary(BuiltInLibraries.ANDROIDX_APPCOMPAT);
             builtInLibraryManager.addLibrary(BuiltInLibraries.ANDROIDX_COORDINATORLAYOUT);
             builtInLibraryManager.addLibrary(BuiltInLibraries.MATERIAL);
         }
-        if (yq.N.isFirebaseEnabled) {
+        if (filePaths.N.isFirebaseEnabled) {
             builtInLibraryManager.addLibrary(BuiltInLibraries.FIREBASE_COMMON);
         }
-        if (yq.N.isFirebaseAuthUsed) {
+        if (filePaths.N.isFirebaseAuthUsed) {
             builtInLibraryManager.addLibrary(BuiltInLibraries.FIREBASE_AUTH);
         }
-        if (yq.N.isFirebaseDatabaseUsed) {
+        if (filePaths.N.isFirebaseDatabaseUsed) {
             builtInLibraryManager.addLibrary(BuiltInLibraries.FIREBASE_DATABASE);
         }
-        if (yq.N.isFirebaseStorageUsed) {
+        if (filePaths.N.isFirebaseStorageUsed) {
             builtInLibraryManager.addLibrary(BuiltInLibraries.FIREBASE_STORAGE);
         }
-        if (yq.N.isMapUsed) {
+        if (filePaths.N.isMapUsed) {
             builtInLibraryManager.addLibrary(BuiltInLibraries.PLAY_SERVICES_MAPS);
         }
-        if (yq.N.isAdMobEnabled) {
+        if (filePaths.N.isAdMobEnabled) {
             builtInLibraryManager.addLibrary(BuiltInLibraries.PLAY_SERVICES_ADS);
         }
-        if (yq.N.isGsonUsed) {
+        if (filePaths.N.isGsonUsed) {
             builtInLibraryManager.addLibrary(BuiltInLibraries.GSON);
         }
-        if (yq.N.isGlideUsed) {
+        if (filePaths.N.isGlideUsed) {
             builtInLibraryManager.addLibrary(BuiltInLibraries.GLIDE);
         }
-        if (yq.N.isHttp3Used) {
+        if (filePaths.N.isHttp3Used) {
             builtInLibraryManager.addLibrary(BuiltInLibraries.OKHTTP_ANDROID);
         }
 
         KotlinCompilerBridge.maybeAddKotlinBuiltInLibraryDependenciesIfPossible(this, builtInLibraryManager);
 
-        ExtLibSelected.addUsedDependencies(yq.N.x, builtInLibraryManager);
+        ExtLibSelected.addUsedDependencies(filePaths.N.x, builtInLibraryManager);
     }
 
     public BuiltInLibraryManager getBuiltInLibraryManager() {
@@ -798,7 +798,7 @@ public class ProjectBuilder {
      * This method uses apksigner, but kellinwood's zipsigner as fallback.
      */
     public void signDebugApk() throws GeneralSecurityException, IOException, ClassNotFoundException, IllegalAccessException, InstantiationException {
-        TestkeySignBridge.signWithTestkey(yq.unsignedUnalignedApkPath, yq.finalToInstallApkPath);
+        TestkeySignBridge.signWithTestkey(filePaths.unsignedUnalignedApkPath, filePaths.finalToInstallApkPath);
     }
 
 
@@ -808,7 +808,7 @@ public class ProjectBuilder {
      * @param args List of arguments to add built-in libraries' ProGuard roles to.
      */
     private void proguardAddLibConfigs(List<String> args) {
-        for (Jp library : builtInLibraryManager.getLibraries()) {
+        for (BuiltInLibraryInfo library : builtInLibraryManager.getLibraries()) {
             File config = BuiltInLibraries.getLibraryProguardConfiguration(library.getName());
             if (config.exists()) {
                 args.add("-include");
@@ -823,14 +823,14 @@ public class ProjectBuilder {
      * @param args List of arguments to add R.java rules to.
      */
     private void proguardAddRjavaRules(List<String> args) {
-        FileUtil.writeFile(yq.proguardAutoGeneratedExclusions, getRJavaRules());
+        FileUtil.writeFile(filePaths.proguardAutoGeneratedExclusions, getRJavaRules());
         args.add("-include");
-        args.add(yq.proguardAutoGeneratedExclusions);
+        args.add(filePaths.proguardAutoGeneratedExclusions);
     }
 
     private String getRJavaRules() {
         StringBuilder sb = new StringBuilder("# R.java rules");
-        for (Jp jp : builtInLibraryManager.getLibraries()) {
+        for (BuiltInLibraryInfo jp : builtInLibraryManager.getLibraries()) {
             if (jp.hasResources() && !jp.getPackageName().isEmpty()) {
                 sb.append("\n");
                 sb.append("-keep class ");
@@ -931,7 +931,7 @@ public class ProjectBuilder {
         LinkedHashSet<String> excludedPackages = new LinkedHashSet<>();
         LinkedHashSet<String> excludedNames = new LinkedHashSet<>();
         String configPath = FileUtil.getExternalStorageDir() + "/.sketchware/data/"
-                + yq.sc_id + "/excluded_library";
+                + filePaths.sc_id + "/excluded_library";
         if (FileUtil.isExistFile(configPath)) {
             try {
                 JsonObject config = JsonParser.parseString(FileUtil.readFile(configPath)).getAsJsonObject();
@@ -1018,7 +1018,7 @@ public class ProjectBuilder {
 
     private boolean usesGoogleAds() {
         try {
-            File manifest = new File(yq.androidManifestPath);
+            File manifest = new File(filePaths.androidManifestPath);
             if (manifest.exists()) {
                 String text = new String(Files.readAllBytes(manifest.toPath()), StandardCharsets.UTF_8);
                 if (text.contains("com.google.android.gms.ads")) {
@@ -1049,7 +1049,7 @@ public class ProjectBuilder {
          * so the shrinker cannot see those references from XML or generated code. */
         rules.append("-keep class **$SavedState { *; }\n");
 
-        if (new StringfogHandler(yq.sc_id).isStringfogEnabled()) {
+        if (new StringfogHandler(filePaths.sc_id).isStringfogEnabled()) {
             /* StringFog's runtime is called from rewritten bytecode, the shrinker must not merge or rename it */
             rules.append("-keep class com.github.megatronking.stringfog.** { *; }\n");
         }
@@ -1082,7 +1082,7 @@ public class ProjectBuilder {
         appendServiceKeepRules(rules);
         appendFullModeKeepRules(rules);
 
-        File rulesFile = new File(yq.binDirectoryPath, "sketchware_extra_rules.pro");
+        File rulesFile = new File(filePaths.binDirectoryPath, "sketchware_extra_rules.pro");
         Files.writeString(rulesFile.toPath(), rules.toString());
         return rulesFile.getAbsolutePath();
     }
@@ -1114,11 +1114,11 @@ public class ProjectBuilder {
 
         ArrayList<String> config = new ArrayList<>();
         config.add(ProguardHandler.ANDROID_PROGUARD_RULES_PATH);
-        config.add(yq.proguardAaptRules);
+        config.add(filePaths.proguardAaptRules);
         config.add(proguard.getCustomProguardRules());
         config.add(writeInjectedRules());
         var rules = new ArrayList<>(Arrays.asList(getRJavaRules().split("\n")));
-        for (Jp library : builtInLibraryManager.getLibraries()) {
+        for (BuiltInLibraryInfo library : builtInLibraryManager.getLibraries()) {
             File f = BuiltInLibraries.getLibraryProguardConfiguration(library.getName());
             if (f.exists()) {
                 config.add(f.getAbsolutePath());
@@ -1126,7 +1126,7 @@ public class ProjectBuilder {
         }
         config.addAll(mll.getPgRules());
         ArrayList<String> jars = new ArrayList<>();
-        jars.add(yq.compiledClassesPath + ".jar");
+        jars.add(filePaths.compiledClassesPath + ".jar");
         ArrayList<String> fullModeLibs = new ArrayList<>();
 
         for (HashMap<String, Object> hashMap : mll.list) {
@@ -1144,8 +1144,8 @@ public class ProjectBuilder {
                 + ", optimize=" + proguard.isOptimizeEnabled()
                 + ", fullModeLibs=" + fullModeLibs);
         try {
-            JarBuilder.INSTANCE.generateJar(new File(yq.compiledClassesPath));
-            new R8Compiler(new ArrayList<>(rules), config.toArray(new String[0]), getProguardClasspath().split(":"), jars.toArray(new String[0]), settings.getMinSdkVersion(), yq).compile();
+            JarBuilder.INSTANCE.generateJar(new File(filePaths.compiledClassesPath));
+            new R8Compiler(new ArrayList<>(rules), config.toArray(new String[0]), getProguardClasspath().split(":"), jars.toArray(new String[0]), settings.getMinSdkVersion(), filePaths).compile();
         } catch (Exception | OutOfMemoryError | StackOverflowError e) {
             logShrinkerTelemetry("r8_failure");
             try {
@@ -1162,8 +1162,8 @@ public class ProjectBuilder {
         }
         logShrinkerTelemetry("r8_success");
         LogUtil.d(TAG, "R8 took " + (System.currentTimeMillis() - savedTimeMillis)
-                + " ms; produced " + FileUtil.listFiles(yq.binDirectoryPath + File.separator + "dex", "dex").size()
-                + " dex files, mapping: " + yq.proguardMappingPath);
+                + " ms; produced " + FileUtil.listFiles(filePaths.binDirectoryPath + File.separator + "dex", "dex").size()
+                + " dex files, mapping: " + filePaths.proguardMappingPath);
     }
 
     public void runProguard() throws IOException {
@@ -1177,7 +1177,7 @@ public class ProjectBuilder {
 
         /* Include ProGuard rules generated by AAPT2 */
         args.add("-include");
-        args.add(yq.proguardAaptRules);
+        args.add(filePaths.proguardAaptRules);
 
         /* Include custom ProGuard rules */
         args.add("-include");
@@ -1198,7 +1198,7 @@ public class ProjectBuilder {
 
         /* Include compiled Java classes (?) IT SAYS -in*jar*s, so why include .class es? */
         args.add("-injars");
-        args.add(yq.compiledClassesPath);
+        args.add(filePaths.compiledClassesPath);
 
         ArrayList<String> fullModeLibs = new ArrayList<>();
         for (HashMap<String, Object> hashMap : mll.list) {
@@ -1217,14 +1217,14 @@ public class ProjectBuilder {
         args.add("-libraryjars");
         args.add(getProguardClasspath());
         args.add("-outjars");
-        args.add(yq.proguardClassesPath);
+        args.add(filePaths.proguardClassesPath);
         if (proguard.isDebugFilesEnabled()) {
             args.add("-printseeds");
-            args.add(yq.proguardSeedsPath);
+            args.add(filePaths.proguardSeedsPath);
             args.add("-printusage");
-            args.add(yq.proguardUsagePath);
+            args.add(filePaths.proguardUsagePath);
             args.add("-printmapping");
-            args.add(yq.proguardMappingPath);
+            args.add(filePaths.proguardMappingPath);
         }
         LogUtil.d(TAG, "About to run ProGuard with these arguments: " + args);
 
@@ -1254,8 +1254,8 @@ public class ProjectBuilder {
 
     public void runStringfog() {
         try {
-            File mappingFile = new File(yq.binDirectoryPath, "stringFogMapping.txt");
-            File compiledClassesDir = new File(yq.compiledClassesPath);
+            File mappingFile = new File(filePaths.binDirectoryPath, "stringFogMapping.txt");
+            File compiledClassesDir = new File(filePaths.compiledClassesPath);
             StringFogInjector.processDirectory(compiledClassesDir, mappingFile);
             /*
              * Do not extract stringfog.zip here: it contains a legacy runtime whose

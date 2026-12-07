@@ -28,11 +28,11 @@ import java.util.LinkedList;
 import java.util.List;
 import java.util.function.Function;
 
-import a.a.a.ZB;
+import a.a.a.VariableNameValidator;
 import a.a.a.ToastUtil;
 import a.a.a.eC;
-import a.a.a.jC;
-import a.a.a.uq;
+import a.a.a.DataManagerProvider;
+import a.a.a.ReservedNames;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
 import pro.sketchware.databinding.AddCustomListBinding;
@@ -53,7 +53,7 @@ public class LogicClickListener implements View.OnClickListener {
 
     public LogicClickListener(LogicEditorActivity logicEditor) {
         this.logicEditor = logicEditor;
-        projectDataManager = jC.a(logicEditor.scId);
+        projectDataManager = DataManagerProvider.a(logicEditor.scId);
         projectFile = logicEditor.M;
         eventName = logicEditor.id + "_" + logicEditor.eventName;
         javaName = logicEditor.M.getJavaName();
@@ -105,7 +105,7 @@ public class LogicClickListener implements View.OnClickListener {
         VariableTypeValidator varTypeValidator = new VariableTypeValidator(getContext(), binding.typeLayout);
         binding.type.addTextChangedListener(varTypeValidator);
 
-        ZB validator = new ZB(getContext(), binding.nameLayout, uq.b, uq.a(), projectDataManager.a(projectFile));
+        VariableNameValidator validator = new VariableNameValidator(getContext(), binding.nameLayout, ReservedNames.b, ReservedNames.a(), projectDataManager.a(projectFile));
 
         dialog.setView(binding.getRoot());
         dialog.setPositiveButton(R.string.common_word_add, null);
@@ -227,7 +227,7 @@ public class LogicClickListener implements View.OnClickListener {
 
         AddCustomListBinding listBinding = AddCustomListBinding.inflate(logicEditor.getLayoutInflater());
 
-        ZB validator = new ZB(getContext(), listBinding.nameLayout, uq.b, uq.a(), projectDataManager.a(projectFile));
+        VariableNameValidator validator = new VariableNameValidator(getContext(), listBinding.nameLayout, ReservedNames.b, ReservedNames.a(), projectDataManager.a(projectFile));
 
         dialog.setView(listBinding.getRoot());
         dialog.setPositiveButton(R.string.common_word_add, null);

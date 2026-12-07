@@ -39,8 +39,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 import a.a.a.DeviceUtils;
 import a.a.a.BaseAsyncTask;
-import a.a.a.VB;
-import a.a.a.lC;
+import a.a.a.IdentifierValidator;
+import a.a.a.ProjectListManager;
 import a.a.a.UiUtils;
 import a.a.a.DateTimeUtils;
 import a.a.a.FileHelper;
@@ -68,7 +68,7 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
     private final int[] projectThemeColors = new int[themeColorKeys.length];
     public MyprojectSettingBinding binding;
     private PackageNameValidator projectPackageNameValidator;
-    private VB projectNameValidator;
+    private IdentifierValidator projectNameValidator;
     private AppNameValidator projectAppNameValidator;
     private boolean projectHasCustomIcon = false;
     private boolean updatingExistingProject = false;
@@ -135,7 +135,7 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
 
         projectAppNameValidator = new AppNameValidator(getApplicationContext(), binding.tilAppName);
         projectPackageNameValidator = new PackageNameValidator(getApplicationContext(), binding.tilPackageName);
-        projectNameValidator = new VB(getApplicationContext(), binding.tilProjectName);
+        projectNameValidator = new IdentifierValidator(getApplicationContext(), binding.tilProjectName);
         binding.tilPackageName.setOnFocusChangeListener((v, hasFocus) -> {
             if (hasFocus) {
                 if (!shownPackageNameChangeWarning && !Helper.getText((EditText) v).trim().contains("com.my.newproject")) {
@@ -164,7 +164,7 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
         if (updatingExistingProject) {
             /* Set the dialog's title & save button label */
             binding.toolbar.setTitle(R.string.common_word_project_settings);
-            HashMap<String, Object> metadata = lC.b(sc_id);
+            HashMap<String, Object> metadata = ProjectListManager.b(sc_id);
             binding.etPackageName.setText(MapUtils.c(metadata, "my_sc_pkg_name"));
             binding.etProjectName.setText(MapUtils.c(metadata, "my_ws_name"));
             binding.etAppName.setText(MapUtils.c(metadata, "my_app_name"));
@@ -186,8 +186,8 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
             String newProjectName = getIntent().getStringExtra("my_ws_name");
             String newProjectPackageName = getIntent().getStringExtra("my_sc_pkg_name");
             if (sc_id == null || sc_id.isEmpty()) {
-                sc_id = lC.b();
-                newProjectName = lC.c();
+                sc_id = ProjectListManager.b();
+                newProjectName = ProjectListManager.c();
                 newProjectPackageName = "com.my." + newProjectName.toLowerCase(Locale.ROOT);
             }
             binding.etPackageName.setText(newProjectPackageName);
@@ -552,7 +552,7 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
                 for (int i = 0; i < activity.themeColorKeys.length; i++) {
                     data.put(activity.themeColorKeys[i], activity.projectThemeColors[i]);
                 }
-                lC.b(activity.sc_id, data);
+                ProjectListManager.b(activity.sc_id, data);
                 updateProjectResourcesContents(activity, data);
             } else {
                 data.put("my_sc_reg_dt", new DateTimeUtils().a("yyyyMMddHHmmss"));
@@ -564,7 +564,7 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
                 for (int i = 0; i < activity.themeColorKeys.length; i++) {
                     data.put(activity.themeColorKeys[i], activity.projectThemeColors[i]);
                 }
-                lC.a(activity.sc_id, data);
+                ProjectListManager.a(activity.sc_id, data);
                 updateProjectResourcesContents(activity, data);
                 wq.a(activity.getApplicationContext(), activity.sc_id);
                 new FileHelper().b(wq.b(activity.sc_id));

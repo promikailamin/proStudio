@@ -15,9 +15,9 @@ import com.besome.sketch.lib.base.BaseAppCompatActivity;
 import java.util.ArrayList;
 
 import a.a.a.DeviceUtils;
-import a.a.a.NB;
-import a.a.a.Op;
-import a.a.a.Rp;
+import a.a.a.PredefinedNameValidator;
+import a.a.a.ImageCollectionManager;
+import a.a.a.WidgetCollectionManager;
 import a.a.a.ToastUtil;
 import a.a.a.kC;
 import a.a.a.UiUtils;
@@ -28,7 +28,7 @@ import pro.sketchware.databinding.ManageCollectionShowWidgetBinding;
 
 public class ShowWidgetCollectionActivity extends BaseAppCompatActivity implements View.OnClickListener {
     private String widgetName;
-    private NB widgetNameValidator;
+    private PredefinedNameValidator widgetNameValidator;
     private ManageCollectionShowWidgetBinding binding;
 
     private ItemView loadViews(ArrayList<ViewBean> views) {
@@ -60,7 +60,7 @@ public class ShowWidgetCollectionActivity extends BaseAppCompatActivity implemen
         if (id == R.id.img_back) {
             onBackPressed();
         } else if (id == R.id.save_button && widgetNameValidator.b()) {
-            Rp.h().a(widgetName, Helper.getText(binding.edInput), true);
+            WidgetCollectionManager.h().a(widgetName, Helper.getText(binding.edInput), true);
             ToastUtil.a(getApplicationContext(), getString(R.string.design_manager_message_edit_complete), ToastUtil.TOAST_NORMAL).show();
             finish();
         }
@@ -93,19 +93,19 @@ public class ShowWidgetCollectionActivity extends BaseAppCompatActivity implemen
         binding.pane.initialize(sc_id, true);
         binding.pane.setVerticalScrollBarEnabled(true);
         kC kCVar = new kC("", wq.a() + "/image/data/", "", "");
-        kCVar.b(Op.g().f());
+        kCVar.b(ImageCollectionManager.g().f());
         binding.pane.setResourceManager(kCVar);
 
         binding.edInput.setText(widgetName);
 
         binding.saveButton.setOnClickListener(this);
-        widgetNameValidator = new NB(this, binding.tiInput, Rp.h().g());
+        widgetNameValidator = new PredefinedNameValidator(this, binding.tiInput, WidgetCollectionManager.h().g());
     }
 
     @Override
     public void onPostCreate(Bundle savedInstanceState) {
         super.onPostCreate(savedInstanceState);
-        loadViews(Rp.h().a(widgetName).widgets);
+        loadViews(WidgetCollectionManager.h().a(widgetName).widgets);
         setActionContainerHeight();
     }
 

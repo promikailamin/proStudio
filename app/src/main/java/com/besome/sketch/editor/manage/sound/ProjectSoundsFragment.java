@@ -34,7 +34,7 @@ import mod.hey.studios.util.Helper;
 import mod.jbk.util.AudioMetadata;
 import mod.jbk.util.SoundPlayingAdapter;
 
-import a.a.a.jC;
+import a.a.a.DataManagerProvider;
 import a.a.a.UiUtils;
 import a.a.a.FileHelper;
 import a.a.a.BaseFragment;
@@ -124,8 +124,8 @@ public class ProjectSoundsFragment extends BaseFragment {
         sounds = new ArrayList<>();
         if (savedInstanceState == null) {
             sc_id = requireActivity().getIntent().getStringExtra("sc_id");
-            dirPath = jC.d(sc_id).o();
-            ArrayList<ProjectResourceBean> arrayList = jC.d(sc_id).c;
+            dirPath = DataManagerProvider.d(sc_id).o();
+            ArrayList<ProjectResourceBean> arrayList = DataManagerProvider.d(sc_id).c;
             if (arrayList != null) {
                 for (ProjectResourceBean projectResourceBean : arrayList) {
                     sounds.add(projectResourceBean.clone());
@@ -251,10 +251,10 @@ public class ProjectSoundsFragment extends BaseFragment {
                 sounds.set(i, new ProjectResourceBean(ProjectResourceBean.PROJECT_RES_TYPE_FILE, projectResourceBean.resName, projectResourceBean.resName + substring));
             }
         }
-        jC.d(sc_id).c(sounds);
-        jC.d(sc_id).y();
-        jC.a(sc_id).c(jC.d(sc_id));
-        jC.a(sc_id).k();
+        DataManagerProvider.d(sc_id).c(sounds);
+        DataManagerProvider.d(sc_id).y();
+        DataManagerProvider.a(sc_id).c(DataManagerProvider.d(sc_id));
+        DataManagerProvider.a(sc_id).k();
     }
 
     private boolean isResourceUnavailable(String str) {

@@ -24,7 +24,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 
-import a.a.a.oq;
+import a.a.a.EventRegistry;
 import a.a.a.BaseFragment;
 import dev.pranav.filepicker.FilePickerCallback;
 import dev.pranav.filepicker.FilePickerDialogFragment;
@@ -245,7 +245,7 @@ public class EventsManagerFragment extends BaseFragment {
         FileUtil.writeFile(EventsManagerConstants.LISTENERS_FILE.getAbsolutePath(), new Gson().toJson(listMap));
         EventsHandler.refreshCachedCustomEvents();
         EventsHandler.refreshCachedCustomListeners();
-        oq.refreshActivityEvents();
+        EventRegistry.refreshActivityEvents();
         refreshList();
         SketchwareUtil.toast(Helper.getResString(R.string.events_manager_events_imported));
     }
@@ -312,7 +312,7 @@ public class EventsManagerFragment extends BaseFragment {
         }
         FileUtil.writeFile(EventsManagerConstants.EVENTS_FILE.getAbsolutePath(), new Gson().toJson(events));
         EventsHandler.refreshCachedCustomEvents();
-        oq.refreshActivityEvents();
+        EventRegistry.refreshActivityEvents();
     }
 
     public class ListenersAdapter extends RecyclerView.Adapter<ListenersAdapter.ViewHolder> {

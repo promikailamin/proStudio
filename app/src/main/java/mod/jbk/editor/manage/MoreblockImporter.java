@@ -20,16 +20,16 @@ import java.util.LinkedList;
 import java.util.List;
 
 import a.a.a.Gx;
-import a.a.a.Np;
-import a.a.a.Op;
-import a.a.a.Qp;
-import a.a.a.ZB;
+import a.a.a.FontCollectionManager;
+import a.a.a.ImageCollectionManager;
+import a.a.a.SoundCollectionManager;
+import a.a.a.VariableNameValidator;
 import a.a.a.ToastUtil;
 import a.a.a.eC;
-import a.a.a.jC;
+import a.a.a.DataManagerProvider;
 import a.a.a.UiUtils;
 import a.a.a.FileHelper;
-import a.a.a.uq;
+import a.a.a.ReservedNames;
 import a.a.a.ViewUtil;
 import a.a.a.wq;
 import mod.hey.studios.moreblock.ReturnMoreblockManager;
@@ -64,7 +64,7 @@ public class MoreblockImporter {
         String blockName = ReturnMoreblockManager.getMbName(ReturnMoreblockManager.getMbNameWithTypeFromSpec(moreblock.spec));
 
         boolean duplicateNameFound = false;
-        for (Pair<String, String> projectMoreBlock : jC.a(sc_id).i(activityJavaName)) {
+        for (Pair<String, String> projectMoreBlock : DataManagerProvider.a(sc_id).i(activityJavaName)) {
             if (ReturnMoreblockManager.getMbName(projectMoreBlock.first).equals(blockName)) {
                 duplicateNameFound = true;
                 break;
@@ -150,8 +150,8 @@ public class MoreblockImporter {
     private void createEvent(MoreBlockCollectionBean moreBlock) {
         String moreBlockName = ReturnMoreblockManager.getMbNameWithTypeFromSpec(moreBlock.spec);
 
-        jC.a(sc_id).a(activityJavaName, moreBlockName, moreBlock.spec);
-        jC.a(sc_id).a(activityJavaName, moreBlockName + "_moreBlock", moreBlock.blocks);
+        DataManagerProvider.a(sc_id).a(activityJavaName, moreBlockName, moreBlock.spec);
+        DataManagerProvider.a(sc_id).a(activityJavaName, moreBlockName + "_moreBlock", moreBlock.blocks);
         ToastUtil.a(activity, activity.getString(R.string.common_message_complete_save), 0).show();
         callback.onImportComplete();
     }
@@ -163,11 +163,11 @@ public class MoreblockImporter {
         aBVar.setMessage(R.string.logic_more_block_desc_add_variable_resource);
         aBVar.setPositiveButton(R.string.common_word_continue, (v, which) -> {
             for (Pair<Integer, String> pair : toBeAddedVariables) {
-                eC eC = jC.a(sc_id);
+                eC eC = DataManagerProvider.a(sc_id);
                 eC.c(activityJavaName, pair.first, pair.second);
             }
             for (Pair<Integer, String> pair : toBeAddedLists) {
-                eC eC = jC.a(sc_id);
+                eC eC = DataManagerProvider.a(sc_id);
                 eC.b(activityJavaName, pair.first, pair.second);
             }
             for (ProjectResourceBean bean : toBeAddedImages) {
@@ -200,11 +200,11 @@ public class MoreblockImporter {
         newName.setImeOptions(EditorInfo.IME_ACTION_DONE);
 
         List<String> moreBlockNamesWithoutReturnTypes = new LinkedList<>();
-        for (String moreBlockName : jC.a(sc_id).a(projectActivity)) {
+        for (String moreBlockName : DataManagerProvider.a(sc_id).a(projectActivity)) {
             moreBlockNamesWithoutReturnTypes.add(ReturnMoreblockManager.getMbName(moreBlockName));
         }
 
-        ZB validator = new ZB(activity, customView.findViewById(R.id.ti_input), uq.b, uq.a(), new ArrayList<>(moreBlockNamesWithoutReturnTypes));
+        VariableNameValidator validator = new VariableNameValidator(activity, customView.findViewById(R.id.ti_input), ReservedNames.b, ReservedNames.a(), new ArrayList<>(moreBlockNamesWithoutReturnTypes));
         dialog.setView(customView);
         dialog.setPositiveButton(R.string.common_word_save, (v, which) -> {
             if (validator.b()) {
@@ -228,11 +228,11 @@ public class MoreblockImporter {
     }
 
     private void copyImageFromCollectionsToProject(String imageName) {
-        if (Op.g().b(imageName)) {
-            ProjectResourceBean image = Op.g().a(imageName);
+        if (ImageCollectionManager.g().b(imageName)) {
+            ProjectResourceBean image = ImageCollectionManager.g().a(imageName);
             try {
                 fileUtil.a(wq.a() + File.separator + "image" + File.separator + "data" + File.separator + image.resFullName, wq.g() + File.separator + sc_id + File.separator + image.resFullName);
-                jC.d(sc_id).b.add(image);
+                DataManagerProvider.d(sc_id).b.add(image);
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -240,11 +240,11 @@ public class MoreblockImporter {
     }
 
     private void copySoundFromCollectionsToProject(String soundName) {
-        if (Qp.g().b(soundName)) {
-            ProjectResourceBean a2 = Qp.g().a(soundName);
+        if (SoundCollectionManager.g().b(soundName)) {
+            ProjectResourceBean a2 = SoundCollectionManager.g().a(soundName);
             try {
                 fileUtil.a(wq.a() + File.separator + "sound" + File.separator + "data" + File.separator + a2.resFullName, wq.t() + File.separator + sc_id + File.separator + a2.resFullName);
-                jC.d(sc_id).c.add(a2);
+                DataManagerProvider.d(sc_id).c.add(a2);
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -252,11 +252,11 @@ public class MoreblockImporter {
     }
 
     private void copyFontFromCollectionsToProject(String fontName) {
-        if (Np.g().b(fontName)) {
-            ProjectResourceBean font = Np.g().a(fontName);
+        if (FontCollectionManager.g().b(fontName)) {
+            ProjectResourceBean font = FontCollectionManager.g().a(fontName);
             try {
                 fileUtil.a(wq.a() + File.separator + "font" + File.separator + "data" + File.separator + font.resFullName, wq.d() + File.separator + sc_id + File.separator + font.resFullName);
-                jC.d(sc_id).d.add(font);
+                DataManagerProvider.d(sc_id).d.add(font);
             } catch (Exception e) {
                 e.printStackTrace();
             }
@@ -267,7 +267,7 @@ public class MoreblockImporter {
         if (toBeAddedVariables == null) {
             toBeAddedVariables = new ArrayList<>();
         }
-        for (Pair<Integer, String> variable : jC.a(sc_id).k(activityJavaName)) {
+        for (Pair<Integer, String> variable : DataManagerProvider.a(sc_id).k(activityJavaName)) {
             if (variable.first == variableType && variable.second.equals(variableName)) {
                 return;
             }
@@ -288,7 +288,7 @@ public class MoreblockImporter {
         if (toBeAddedLists == null) {
             toBeAddedLists = new ArrayList<>();
         }
-        for (Pair<Integer, String> list : jC.a(sc_id).j(activityJavaName)) {
+        for (Pair<Integer, String> list : DataManagerProvider.a(sc_id).j(activityJavaName)) {
             if (list.first == listType && list.second.equals(listName)) {
                 return;
             }
@@ -310,12 +310,12 @@ public class MoreblockImporter {
         if (toBeAddedSounds == null) {
             toBeAddedSounds = new ArrayList<>();
         }
-        for (String soundInProjectName : jC.d(sc_id).p()) {
+        for (String soundInProjectName : DataManagerProvider.d(sc_id).p()) {
             if (soundInProjectName.equals(soundName)) {
                 return;
             }
         }
-        ProjectResourceBean sound = Qp.g().a(soundName);
+        ProjectResourceBean sound = SoundCollectionManager.g().a(soundName);
         if (sound != null) {
             boolean alreadyToBeAdded = false;
             for (ProjectResourceBean toBeAddedSound : toBeAddedSounds) {
@@ -334,12 +334,12 @@ public class MoreblockImporter {
         if (toBeAddedFonts == null) {
             toBeAddedFonts = new ArrayList<>();
         }
-        for (String fontInProjectName : jC.d(sc_id).k()) {
+        for (String fontInProjectName : DataManagerProvider.d(sc_id).k()) {
             if (fontInProjectName.equals(fontName)) {
                 return;
             }
         }
-        ProjectResourceBean font = Np.g().a(fontName);
+        ProjectResourceBean font = FontCollectionManager.g().a(fontName);
         if (font != null) {
             boolean alreadyToBeAdded = false;
             for (ProjectResourceBean toBeAddedFont : toBeAddedFonts) {
@@ -358,12 +358,12 @@ public class MoreblockImporter {
         if (toBeAddedImages == null) {
             toBeAddedImages = new ArrayList<>();
         }
-        for (String imageInProjectName : jC.d(sc_id).m()) {
+        for (String imageInProjectName : DataManagerProvider.d(sc_id).m()) {
             if (imageInProjectName.equals(imageName)) {
                 return;
             }
         }
-        ProjectResourceBean image = Op.g().a(imageName);
+        ProjectResourceBean image = ImageCollectionManager.g().a(imageName);
         if (image != null) {
             boolean alreadyToBeAdded = false;
             for (ProjectResourceBean toBeAddedImage : toBeAddedImages) {

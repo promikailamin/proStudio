@@ -15,7 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import java.util.ArrayList;
 import java.util.List;
 
-import a.a.a.Vs;
+import a.a.a.BlockCategorySelectListener;
 import a.a.a.ViewUtil;
 import pro.sketchware.R;
 import pro.sketchware.databinding.PaletteSelectorItemBinding;
@@ -25,10 +25,10 @@ public class PaletteSelectorAdapter extends RecyclerView.Adapter<PaletteSelector
     private final PaletteSelector paletteSelector;
     private final List<paletteSelectorRecord> paletteList = new ArrayList<>();
     private final Context context;
-    private final Vs onBlockCategorySelectListener;
+    private final BlockCategorySelectListener onBlockCategorySelectListener;
     private int selectedPosition = -1;
 
-    public PaletteSelectorAdapter(PaletteSelector paletteSelector, Vs onBlockCategorySelectListener) {
+    public PaletteSelectorAdapter(PaletteSelector paletteSelector, BlockCategorySelectListener onBlockCategorySelectListener) {
         this.paletteSelector = paletteSelector;
         context = paletteSelector.getContext();
         this.onBlockCategorySelectListener = onBlockCategorySelectListener;

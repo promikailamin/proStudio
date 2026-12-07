@@ -16,7 +16,7 @@ import androidx.core.view.WindowInsetsCompat;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import a.a.a.oq;
+import a.a.a.EventRegistry;
 import a.a.a.BaseFragment;
 import mod.hey.studios.util.Helper;
 import mod.hilal.saif.activities.tools.IconSelectorDialog;
@@ -200,7 +200,7 @@ public class EventsManagerCreatorFragment extends BaseFragment {
         }
         FileUtil.writeFile(concat, getGson().toJson(arrayList));
         EventsHandler.refreshCachedCustomEvents();
-        oq.refreshActivityEvents();
+        EventRegistry.refreshActivityEvents();
         SketchwareUtil.toast(Helper.getResString(R.string.common_word_saved));
         getParentFragmentManager().popBackStack();
     }

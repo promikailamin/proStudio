@@ -34,14 +34,14 @@ import java.util.ArrayList;
 import java.util.Iterator;
 
 import a.a.a.CompileException;
-import a.a.a.Fw;
+import a.a.a.ActivityListFragment;
 import a.a.a.BaseAsyncTask;
 import a.a.a.ToastUtil;
 import a.a.a.eC;
-import a.a.a.jC;
+import a.a.a.DataManagerProvider;
 import a.a.a.UiUtils;
 import a.a.a.wq;
-import a.a.a.xw;
+import a.a.a.CustomViewListFragment;
 import pro.sketchware.R;
 import pro.sketchware.databinding.ManageViewBinding;
 
@@ -56,8 +56,8 @@ public class ManageViewActivity extends BaseAppCompatActivity implements OnClick
     private MaterialCardView actionButtonsContainer;
     private boolean selecting = false;
     private String isAppCompatEnabled = "N";
-    private Fw activitiesFragment;
-    private xw customViewsFragment;
+    private ActivityListFragment activitiesFragment;
+    private CustomViewListFragment customViewsFragment;
     private ViewPager viewPager;
     private String sc_id;
 
@@ -72,7 +72,7 @@ public class ManageViewActivity extends BaseAppCompatActivity implements OnClick
                     }
 
                     if (projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_DRAWER) || projectFileBean.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_FAB)) {
-                        jC.c(sc_id).c().useYn = "Y";
+                        DataManagerProvider.c(sc_id).c().useYn = "Y";
                     }
 
                     if (data.hasExtra("preset_views")) {
@@ -103,7 +103,7 @@ public class ManageViewActivity extends BaseAppCompatActivity implements OnClick
         var5[var1] = var6;
         var4.append(var6);
         String var9 = var4.toString();
-        ArrayList<ViewBean> var12 = jC.a(sc_id).d(var2);
+        ArrayList<ViewBean> var12 = DataManagerProvider.a(sc_id).d(var2);
         var2 = var9;
 
         while (true) {
@@ -147,12 +147,12 @@ public class ManageViewActivity extends BaseAppCompatActivity implements OnClick
     }
 
     public final void a(ProjectFileBean var1, ArrayList<ViewBean> var2) {
-        jC.a(sc_id);
+        DataManagerProvider.a(sc_id);
         for (ViewBean viewBean : eC.a(var2)) {
             viewBean.id = a(viewBean.type, var1.getXmlName());
-            jC.a(sc_id).a(var1.getXmlName(), viewBean);
+            DataManagerProvider.a(sc_id).a(var1.getXmlName(), viewBean);
             if (viewBean.type == ViewBean.VIEW_TYPE_WIDGET_BUTTON && var1.fileType == ProjectFileBean.PROJECT_FILE_TYPE_ACTIVITY) {
-                jC.a(sc_id).a(var1.getJavaName(), EventBean.EVENT_TYPE_VIEW, viewBean.type, viewBean.id, "onClick");
+                DataManagerProvider.a(sc_id).a(var1.getJavaName(), EventBean.EVENT_TYPE_VIEW, viewBean.type, viewBean.id, "onClick");
             }
         }
     }
@@ -212,11 +212,11 @@ public class ManageViewActivity extends BaseAppCompatActivity implements OnClick
     }
 
     public final void m() {
-        jC.b(sc_id).a(activitiesFragment.c());
-        jC.b(sc_id).b(customViewsFragment.c());
-        jC.b(sc_id).l();
-        jC.b(sc_id).j();
-        jC.a(sc_id).a(jC.b(sc_id));
+        DataManagerProvider.b(sc_id).a(activitiesFragment.c());
+        DataManagerProvider.b(sc_id).b(customViewsFragment.c());
+        DataManagerProvider.b(sc_id).l();
+        DataManagerProvider.b(sc_id).j();
+        DataManagerProvider.a(sc_id).a(DataManagerProvider.b(sc_id));
     }
 
     @Override
@@ -399,9 +399,9 @@ public class ManageViewActivity extends BaseAppCompatActivity implements OnClick
         public Object instantiateItem(@NonNull ViewGroup container, int position) {
             Fragment var3 = (Fragment) super.instantiateItem(container, position);
             if (position != 0) {
-                customViewsFragment = (xw) var3;
+                customViewsFragment = (CustomViewListFragment) var3;
             } else {
-                activitiesFragment = (Fw) var3;
+                activitiesFragment = (ActivityListFragment) var3;
             }
 
             return var3;
@@ -410,7 +410,7 @@ public class ManageViewActivity extends BaseAppCompatActivity implements OnClick
         @Override
         @NonNull
         public Fragment getItem(int position) {
-            return position != 0 ? new xw() : new Fw();
+            return position != 0 ? new CustomViewListFragment() : new ActivityListFragment();
         }
     }
 }

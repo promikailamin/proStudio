@@ -3,7 +3,7 @@ package mod.hey.studios.util;
 import android.graphics.Color;
 import android.os.Build;
 
-import a.a.a.lC;
+import a.a.a.ProjectListManager;
 import a.a.a.MapUtils;
 import pro.sketchware.SketchApplication;
 
@@ -15,7 +15,7 @@ public class ProjectFile {
     public static final String COLOR_CONTROL_NORMAL = "color_control_normal";
 
     public static int getColor(String sc_id, String color) {
-        return MapUtils.a(lC.b(sc_id), color, getDefaultColor(color));
+        return MapUtils.a(ProjectListManager.b(sc_id), color, getDefaultColor(color));
         /*
         Old in-progress by Mike?
         HashMap<String, Object> hashMap = lC.b(sc_id);

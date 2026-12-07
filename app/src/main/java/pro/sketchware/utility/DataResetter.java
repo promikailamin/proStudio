@@ -8,7 +8,7 @@ import java.util.HashMap;
 
 import a.a.a.SharedPrefsStore;
 import a.a.a.ToastUtil;
-import a.a.a.lC;
+import a.a.a.ProjectListManager;
 import a.a.a.FileHelper;
 import a.a.a.wq;
 import a.a.a.MapUtils;
@@ -38,7 +38,7 @@ public class DataResetter {
             oBVar.b(wq.q());
             oBVar.b(wq.s());
 
-            for (HashMap<String, Object> project : lC.a()) {
+            for (HashMap<String, Object> project : ProjectListManager.a()) {
                 String sc_id = MapUtils.c(project, "sc_id");
                 new SharedPrefsStore(context, "D01_" + sc_id).a();
                 new SharedPrefsStore(context, "D02_" + sc_id).a();
@@ -50,7 +50,7 @@ public class DataResetter {
         }
 
         ToastUtil.a(context, Helper.getResString(R.string.program_information_reset_system_complete_initialize), ToastUtil.TOAST_NORMAL).show();
-        lC.a(context, true);
+        ProjectListManager.a(context, true);
 
         Intent intent = new Intent(context, MainActivity.class);
         intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP);

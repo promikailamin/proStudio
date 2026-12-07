@@ -17,7 +17,7 @@ import java.util.Optional;
 
 import a.a.a.eC;
 import a.a.a.hC;
-import a.a.a.jC;
+import a.a.a.DataManagerProvider;
 import a.a.a.kq;
 import dev.aldi.sayuti.block.ExtraBlockFile;
 import mod.hey.studios.editor.manage.block.ExtraBlockInfo;
@@ -86,8 +86,8 @@ public class CustomBlocksManager {
 
         ArrayList<String> usedBlocks = new ArrayList<>();
 
-        hC hc = jC.b(sc_id);
-        eC ec = jC.a(sc_id);
+        hC hc = DataManagerProvider.b(sc_id);
+        eC ec = DataManagerProvider.a(sc_id);
 
         for (ProjectFileBean bean : hc.b()) {
             for (Map.Entry<String, ArrayList<BlockBean>> entry : ec.b(bean.getJavaName()).entrySet()) {

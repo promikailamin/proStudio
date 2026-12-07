@@ -17,7 +17,7 @@ import com.besome.sketch.lib.base.BaseAppCompatActivity;
 import java.lang.ref.WeakReference;
 
 import a.a.a.BaseAsyncTask;
-import a.a.a.Np;
+import a.a.a.FontCollectionManager;
 import a.a.a.UiUtils;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
@@ -132,7 +132,7 @@ public class ManageFontActivity extends BaseAppCompatActivity {
             activity.h();
             activity.setResult(RESULT_OK);
             activity.finish();
-            Np.g().d();
+            FontCollectionManager.g().d();
         }
 
         @Override

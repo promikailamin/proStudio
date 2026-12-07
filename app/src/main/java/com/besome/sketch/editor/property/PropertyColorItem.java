@@ -14,7 +14,7 @@ import com.besome.sketch.lib.ui.ColorPickerDialog;
 
 import java.util.Objects;
 
-import a.a.a.Kw;
+import a.a.a.PropertyValueChangeListener;
 import a.a.a.UiUtils;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
@@ -35,7 +35,7 @@ public class PropertyColorItem extends RelativeLayout implements View.OnClickLis
     private ImageView imgLeftIcon;
     private View propertyItem;
     private View propertyMenuItem;
-    private Kw valueChangeListener;
+    private PropertyValueChangeListener valueChangeListener;
 
     public PropertyColorItem(Context context, boolean z) {
         super(context);
@@ -109,7 +109,7 @@ public class PropertyColorItem extends RelativeLayout implements View.OnClickLis
         }
     }
 
-    public void setOnPropertyValueChangeListener(Kw onPropertyValueChangeListener) {
+    public void setOnPropertyValueChangeListener(PropertyValueChangeListener onPropertyValueChangeListener) {
         valueChangeListener = onPropertyValueChangeListener;
     }
 

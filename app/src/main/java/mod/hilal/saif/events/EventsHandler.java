@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.Locale;
 
 import a.a.a.Gx;
-import a.a.a.oq;
+import a.a.a.EventRegistry;
 import mod.hey.studios.util.Helper;
 import mod.jbk.util.LogUtil;
 import mod.jbk.util.OldResourceIdMapper;

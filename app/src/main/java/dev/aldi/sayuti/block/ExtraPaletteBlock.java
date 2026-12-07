@@ -17,8 +17,8 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Set;
 
-import a.a.a.Ox;
-import a.a.a.jC;
+import a.a.a.LayoutXmlGenerator;
+import a.a.a.DataManagerProvider;
 import a.a.a.jq;
 import a.a.a.kq;
 import mod.agus.jcoderz.beans.ViewBeans;
@@ -81,7 +81,7 @@ public class ExtraPaletteBlock {
             }
         }
         if (eventName.equals("onBindCustomView")) {
-            var eC = jC.a(sc_id);
+            var eC = DataManagerProvider.a(sc_id);
             var view = eC.c(xmlName, logicEditor.id);
             if (view == null) {
                 // in case the View's in a Drawer
@@ -90,7 +90,7 @@ public class ExtraPaletteBlock {
             if (view != null) {
                 String customView = view.customView;
                 if (customView != null && !customView.isEmpty()) {
-                    var customViewBeans = jC.a(sc_id).d(ProjectFileBean.getXmlName(customView));
+                    var customViewBeans = DataManagerProvider.a(sc_id).d(ProjectFileBean.getXmlName(customView));
                     if (customViewBeans != null) {
                         for (ViewBean viewBean : customViewBeans) {
                             if (viewBean.getClassInfo().a(str)) {
@@ -101,7 +101,7 @@ public class ExtraPaletteBlock {
                     }
                 }
             }
-        } else if (jC.a(sc_id).y(xmlName, str)) {
+        } else if (DataManagerProvider.a(sc_id).y(xmlName, str)) {
             mapSave.put(str, true);
             return true;
         }
@@ -117,38 +117,38 @@ public class ExtraPaletteBlock {
     public boolean e(String str, String str2) {
         return switch (str) {
             case "circleimageview" ->
-                    jC.a(sc_id).g(xmlName, ViewBeans.VIEW_TYPE_WIDGET_CIRCLEIMAGEVIEW, str2);
-            case "asynctask" -> jC.a(sc_id).d(javaName, 36, str2);
-            case "otpview" -> jC.a(sc_id).g(xmlName, ViewBeans.VIEW_TYPE_WIDGET_OTPVIEW, str2);
+                    DataManagerProvider.a(sc_id).g(xmlName, ViewBeans.VIEW_TYPE_WIDGET_CIRCLEIMAGEVIEW, str2);
+            case "asynctask" -> DataManagerProvider.a(sc_id).d(javaName, 36, str2);
+            case "otpview" -> DataManagerProvider.a(sc_id).g(xmlName, ViewBeans.VIEW_TYPE_WIDGET_OTPVIEW, str2);
             case "lottie" ->
-                    jC.a(sc_id).g(xmlName, ViewBeans.VIEW_TYPE_WIDGET_LOTTIEANIMATIONVIEW, str2);
+                    DataManagerProvider.a(sc_id).g(xmlName, ViewBeans.VIEW_TYPE_WIDGET_LOTTIEANIMATIONVIEW, str2);
             case "phoneauth" ->
-                    jC.a(sc_id).d(javaName, ComponentBean.COMPONENT_TYPE_FIREBASE_AUTH_PHONE, str2);
-            case "codeview" -> jC.a(sc_id).g(xmlName, ViewBeans.VIEW_TYPE_WIDGET_CODEVIEW, str2);
+                    DataManagerProvider.a(sc_id).d(javaName, ComponentBean.COMPONENT_TYPE_FIREBASE_AUTH_PHONE, str2);
+            case "codeview" -> DataManagerProvider.a(sc_id).g(xmlName, ViewBeans.VIEW_TYPE_WIDGET_CODEVIEW, str2);
             case "recyclerview" ->
-                    jC.a(sc_id).g(xmlName, ViewBeans.VIEW_TYPE_WIDGET_RECYCLERVIEW, str2);
+                    DataManagerProvider.a(sc_id).g(xmlName, ViewBeans.VIEW_TYPE_WIDGET_RECYCLERVIEW, str2);
             case "googlelogin" ->
-                    jC.a(sc_id).d(javaName, ComponentBean.COMPONENT_TYPE_FIREBASE_AUTH_GOOGLE_LOGIN, str2);
+                    DataManagerProvider.a(sc_id).d(javaName, ComponentBean.COMPONENT_TYPE_FIREBASE_AUTH_GOOGLE_LOGIN, str2);
             case "youtubeview" ->
-                    jC.a(sc_id).g(xmlName, ViewBeans.VIEW_TYPE_WIDGET_YOUTUBEPLAYERVIEW, str2);
+                    DataManagerProvider.a(sc_id).g(xmlName, ViewBeans.VIEW_TYPE_WIDGET_YOUTUBEPLAYERVIEW, str2);
             case "signinbutton" ->
-                    jC.a(sc_id).g(xmlName, ViewBeans.VIEW_TYPE_WIDGET_SIGNINBUTTON, str2);
-            case "cardview" -> jC.a(sc_id).g(xmlName, ViewBeans.VIEW_TYPE_LAYOUT_CARDVIEW, str2);
+                    DataManagerProvider.a(sc_id).g(xmlName, ViewBeans.VIEW_TYPE_WIDGET_SIGNINBUTTON, str2);
+            case "cardview" -> DataManagerProvider.a(sc_id).g(xmlName, ViewBeans.VIEW_TYPE_LAYOUT_CARDVIEW, str2);
             case "radiogroup" ->
-                    jC.a(sc_id).g(xmlName, ViewBeans.VIEW_TYPE_LAYOUT_RADIOGROUP, str2);
+                    DataManagerProvider.a(sc_id).g(xmlName, ViewBeans.VIEW_TYPE_LAYOUT_RADIOGROUP, str2);
             case "textinputlayout" ->
-                    jC.a(sc_id).g(xmlName, ViewBeans.VIEW_TYPE_LAYOUT_TEXTINPUTLAYOUT, str2);
+                    DataManagerProvider.a(sc_id).g(xmlName, ViewBeans.VIEW_TYPE_LAYOUT_TEXTINPUTLAYOUT, str2);
             case "collapsingtoolbar" ->
-                    jC.a(sc_id).g(xmlName, ViewBeans.VIEW_TYPE_LAYOUT_COLLAPSINGTOOLBARLAYOUT, str2);
+                    DataManagerProvider.a(sc_id).g(xmlName, ViewBeans.VIEW_TYPE_LAYOUT_COLLAPSINGTOOLBARLAYOUT, str2);
             case "cloudmessage" ->
-                    jC.a(sc_id).d(javaName, ComponentBean.COMPONENT_TYPE_FIREBASE_CLOUD_MESSAGE, str2);
+                    DataManagerProvider.a(sc_id).d(javaName, ComponentBean.COMPONENT_TYPE_FIREBASE_CLOUD_MESSAGE, str2);
             case "datepicker" ->
-                    jC.a(sc_id).g(xmlName, ViewBeans.VIEW_TYPE_WIDGET_DATEPICKER, str2);
-            case "customVar" -> jC.a(sc_id).f(xmlName, 5, str2);
+                    DataManagerProvider.a(sc_id).g(xmlName, ViewBeans.VIEW_TYPE_WIDGET_DATEPICKER, str2);
+            case "customVar" -> DataManagerProvider.a(sc_id).f(xmlName, 5, str2);
             case "timepicker" ->
-                    jC.a(sc_id).g(xmlName, ViewBeans.VIEW_TYPE_WIDGET_TIMEPICKER, str2);
+                    DataManagerProvider.a(sc_id).g(xmlName, ViewBeans.VIEW_TYPE_WIDGET_TIMEPICKER, str2);
             case "swiperefreshlayout" ->
-                    jC.a(sc_id).g(xmlName, ViewBeans.VIEW_TYPE_LAYOUT_SWIPEREFRESHLAYOUT, str2);
+                    DataManagerProvider.a(sc_id).g(xmlName, ViewBeans.VIEW_TYPE_LAYOUT_SWIPEREFRESHLAYOUT, str2);
             default -> true;
         };
     }
@@ -157,39 +157,39 @@ public class ExtraPaletteBlock {
      * @see ReturnMoreblockManager#listMoreblocks(Iterator, LogicEditorActivity)
      */
     private void moreBlocks() {
-        ReturnMoreblockManager.listMoreblocks(jC.a(sc_id).i(javaName).iterator(), logicEditor);
+        ReturnMoreblockManager.listMoreblocks(DataManagerProvider.a(sc_id).i(javaName).iterator(), logicEditor);
     }
 
     private void variables() {
-        ArrayList<String> booleanVariables = jC.a(sc_id).e(javaName, 0);
+        ArrayList<String> booleanVariables = DataManagerProvider.a(sc_id).e(javaName, 0);
         for (int i = 0; i < booleanVariables.size(); i++) {
             if (i == 0) logicEditor.a("Boolean", getTitleBgColor());
 
             logicEditor.a(booleanVariables.get(i), "b", "getVar").setTag(booleanVariables.get(i));
         }
 
-        ArrayList<String> numberVariables = jC.a(sc_id).e(javaName, 1);
+        ArrayList<String> numberVariables = DataManagerProvider.a(sc_id).e(javaName, 1);
         for (int i = 0; i < numberVariables.size(); i++) {
             if (i == 0) logicEditor.a("Number", getTitleBgColor());
 
             logicEditor.a(numberVariables.get(i), "d", "getVar").setTag(numberVariables.get(i));
         }
 
-        ArrayList<String> stringVariables = jC.a(sc_id).e(javaName, 2);
+        ArrayList<String> stringVariables = DataManagerProvider.a(sc_id).e(javaName, 2);
         for (int i = 0; i < stringVariables.size(); i++) {
             if (i == 0) logicEditor.a("String", getTitleBgColor());
 
             logicEditor.a(stringVariables.get(i), "s", "getVar").setTag(stringVariables.get(i));
         }
 
-        ArrayList<String> mapVariables = jC.a(sc_id).e(javaName, 3);
+        ArrayList<String> mapVariables = DataManagerProvider.a(sc_id).e(javaName, 3);
         for (int i = 0; i < mapVariables.size(); i++) {
             if (i == 0) logicEditor.a("Map", getTitleBgColor());
 
             logicEditor.a(mapVariables.get(i), "a", "getVar").setTag(mapVariables.get(i));
         }
 
-        ArrayList<String> customVariables = jC.a(sc_id).e(javaName, 5);
+        ArrayList<String> customVariables = DataManagerProvider.a(sc_id).e(javaName, 5);
         for (int i = 0; i < customVariables.size(); i++) {
             if (i == 0) logicEditor.a(Helper.getResString(R.string.palette_custom_variable), getTitleBgColor());
 
@@ -201,7 +201,7 @@ public class ExtraPaletteBlock {
             }
         }
 
-        ArrayList<String> customVariables2 = jC.a(sc_id).e(javaName, 6);
+        ArrayList<String> customVariables2 = DataManagerProvider.a(sc_id).e(javaName, 6);
         for (int i = 0; i < customVariables2.size(); i++) {
             if (i == 0) logicEditor.a(Helper.getResString(R.string.palette_custom_variable), getTitleBgColor());
 
@@ -236,7 +236,7 @@ public class ExtraPaletteBlock {
     }
 
     private void blockComponents() {
-        ArrayList<ComponentBean> components = jC.a(sc_id).e(javaName);
+        ArrayList<ComponentBean> components = DataManagerProvider.a(sc_id).e(javaName);
         for (int i = 0, componentsSize = components.size(); i < componentsSize; i++) {
             ComponentBean component = components.get(i);
 
@@ -253,7 +253,7 @@ public class ExtraPaletteBlock {
     private void blockCustomViews() {
         if (eventName.equals("onBindCustomView")) {
             String viewId = logicEditor.id;
-            var eC = jC.a(sc_id);
+            var eC = DataManagerProvider.a(sc_id);
             ViewBean viewBean = eC.c(xmlName, viewId);
             if (viewBean == null) {
                 // Event is of a Drawer View
@@ -266,7 +266,7 @@ public class ExtraPaletteBlock {
 
             String viewBeanCustomView = viewBean.customView;
             if (viewBeanCustomView != null && !viewBeanCustomView.isEmpty()) {
-                ArrayList<ViewBean> customViews = jC.a(sc_id).d(ProjectFileBean.getXmlName(viewBeanCustomView));
+                ArrayList<ViewBean> customViews = DataManagerProvider.a(sc_id).d(ProjectFileBean.getXmlName(viewBeanCustomView));
                 if (customViews != null) {
                     for (int i = 0, customViewsSize = customViews.size(); i < customViewsSize; i++) {
                         ViewBean customView = customViews.get(i);
@@ -290,11 +290,11 @@ public class ExtraPaletteBlock {
             logicEditor.a("b", "checkboxIsChecked");
             return;
         }
-        ArrayList<ViewBean> views = jC.a(sc_id).d(xmlName);
+        ArrayList<ViewBean> views = DataManagerProvider.a(sc_id).d(xmlName);
         if (views != null) {
             for (int i = 0, viewsSize = views.size(); i < viewsSize; i++) {
                 ViewBean view = views.get(i);
-                Set<String> toNotAdd = new Ox(new jq(), projectFile).readAttributesToReplace(view);
+                Set<String> toNotAdd = new LayoutXmlGenerator(new jq(), projectFile).readAttributesToReplace(view);
 
                 if (i == 0) {
                     logicEditor.a(Helper.getResString(R.string.common_word_views), getTitleBgColor());
@@ -312,7 +312,7 @@ public class ExtraPaletteBlock {
 
     private void blockDrawer() {
         if (projectFile.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_DRAWER)) {
-            ArrayList<ViewBean> drawerViews = jC.a(sc_id).d(projectFile.getDrawerXmlName());
+            ArrayList<ViewBean> drawerViews = DataManagerProvider.a(sc_id).d(projectFile.getDrawerXmlName());
             if (drawerViews != null) {
                 for (int i = 0, drawerViewsSize = drawerViews.size(); i < drawerViewsSize; i++) {
                     ViewBean drawerView = drawerViews.get(i);
@@ -368,7 +368,7 @@ public class ExtraPaletteBlock {
     }
 
     private void list() {
-        for (Pair<Integer, String> list : jC.a(sc_id).j(javaName)) {
+        for (Pair<Integer, String> list : DataManagerProvider.a(sc_id).j(javaName)) {
             int type = list.first;
             String name = list.second;
 
@@ -885,7 +885,7 @@ public class ExtraPaletteBlock {
             {
                 boolean signInButtonUsed = isWidgetUsed("SignInButton");
                 boolean youtubePlayerViewUsed = isWidgetUsed("YoutubePlayerView");
-                boolean adMobUsed = "Y".equals(jC.c(sc_id).b().useYn);
+                boolean adMobUsed = "Y".equals(DataManagerProvider.c(sc_id).b().useYn);
                 boolean mapViewUsed = isWidgetUsed("MapView");
 
                 if (signInButtonUsed || youtubePlayerViewUsed || adMobUsed || mapViewUsed) {

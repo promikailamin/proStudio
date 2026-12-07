@@ -8,7 +8,7 @@ import androidx.core.content.ContextCompat;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-import a.a.a.Sp;
+import a.a.a.DialogStateTracker;
 import a.a.a.UiUtils;
 import pro.sketchware.R;
 
@@ -53,7 +53,7 @@ public abstract class BasePermissionAppCompatActivity extends BaseAppCompatActiv
     public abstract void h(int i);
 
     public void i(int i) {
-        if (!Sp.a) {
+        if (!DialogStateTracker.a) {
             MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
             dialog.setTitle(R.string.common_message_permission_title_storage);
             dialog.setIcon(R.drawable.break_warning_96_red);
@@ -68,11 +68,11 @@ public abstract class BasePermissionAppCompatActivity extends BaseAppCompatActiv
                 l();
                 v.dismiss();
             });
-            dialog.setOnDismissListener(dialog1 -> Sp.a = false);
+            dialog.setOnDismissListener(dialog1 -> DialogStateTracker.a = false);
             dialog.setCancelable(false);
             // dialog.setCanceledOnTouchOutside(false);
             dialog.show();
-            Sp.a = true;
+            DialogStateTracker.a = true;
         }
     }
 
@@ -88,7 +88,7 @@ public abstract class BasePermissionAppCompatActivity extends BaseAppCompatActiv
     public abstract void m();
 
     public void j(int i) {
-        if (!Sp.a) {
+        if (!DialogStateTracker.a) {
             MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
             dialog.setTitle(R.string.common_message_permission_title_storage);
             dialog.setIcon(R.drawable.break_warning_96_red);
@@ -103,11 +103,11 @@ public abstract class BasePermissionAppCompatActivity extends BaseAppCompatActiv
                 m();
                 v.dismiss();
             });
-            dialog.setOnDismissListener(dialog1 -> Sp.a = false);
+            dialog.setOnDismissListener(dialog1 -> DialogStateTracker.a = false);
             dialog.setCancelable(false);
             // dialog.setCanceledOnTouchOutside(false);
             dialog.show();
-            Sp.a = true;
+            DialogStateTracker.a = true;
         }
     }
 }

@@ -33,7 +33,7 @@ import mod.jbk.util.SoundPlayingAdapter;
 import a.a.a.UiUtils;
 import a.a.a.FileHelper;
 import a.a.a.BaseFragment;
-import a.a.a.Qp;
+import a.a.a.SoundCollectionManager;
 import a.a.a.wq;
 
 import pro.sketchware.R;
@@ -137,7 +137,7 @@ public class CollectionSoundsFragment extends BaseFragment {
     }
 
     public void loadProjectSounds() {
-        sounds = Qp.g().f();
+        sounds = SoundCollectionManager.g().f();
         adapter.notifyDataSetChanged();
         showOrHideNoSoundsText();
     }

@@ -5,8 +5,8 @@ import com.besome.sketch.beans.BlockBean;
 import java.util.ArrayList;
 import java.util.Map.Entry;
 
-import a.a.a.Jx;
-import a.a.a.jC;
+import a.a.a.ActivityCodeGenerator;
+import a.a.a.DataManagerProvider;
 import a.a.a.jq;
 
 public class PermissionManager {
@@ -22,7 +22,7 @@ public class PermissionManager {
 
     private ArrayList<String> addedPermissions() {
         ArrayList<String> permList = new ArrayList<>();
-        for (Entry<String, ArrayList<BlockBean>> blocks : jC.a(sc_id).b(javaName).entrySet()) {
+        for (Entry<String, ArrayList<BlockBean>> blocks : DataManagerProvider.a(sc_id).b(javaName).entrySet()) {
             for (BlockBean block : blocks.getValue()) {
                 if (block.opCode.equals("addPermission")) {
                     String firstParam = block.parameters.get(0);
@@ -55,7 +55,7 @@ public class PermissionManager {
     }
 
     private void removePermission(boolean isAppCompat, ArrayList<String> checkPerm, ArrayList<String> reqPerm) {
-        for (Entry<String, ArrayList<BlockBean>> blocks : jC.a(sc_id).b(javaName).entrySet()) {
+        for (Entry<String, ArrayList<BlockBean>> blocks : DataManagerProvider.a(sc_id).b(javaName).entrySet()) {
             for (BlockBean block : blocks.getValue()) {
                 if (block.opCode.equals("removePermission") && !block.parameters.get(0).trim().isEmpty()) {
                     String permission = block.parameters.get(0).startsWith("Manifest") ? block.parameters.get(0) : ("Manifest.permission." + block.parameters.get(0));
@@ -112,17 +112,17 @@ public class PermissionManager {
                     permissionCode.append(checkPerm.get(i));
                 }
 
-                permissionCode.append(") {" + Jx.EOL + "ActivityCompat.requestPermissions(this, new String[] {");
+                permissionCode.append(") {" + ActivityCodeGenerator.EOL + "ActivityCompat.requestPermissions(this, new String[] {");
 
                 for (int i = 0; i < addPerm.size(); i++) {
                     if (i != 0) permissionCode.append(", ");
                     permissionCode.append(addPerm.get(i));
                 }
 
-                permissionCode.append("}, 1000);" + Jx.EOL +
-                        "} else {" + Jx.EOL +
-                        "initializeLogic(_savedInstanceState);" + Jx.EOL +
-                        "}" + Jx.EOL);
+                permissionCode.append("}, 1000);" + ActivityCodeGenerator.EOL +
+                        "} else {" + ActivityCodeGenerator.EOL +
+                        "initializeLogic(_savedInstanceState);" + ActivityCodeGenerator.EOL +
+                        "}" + ActivityCodeGenerator.EOL);
             }
 
         } else {
@@ -153,36 +153,36 @@ public class PermissionManager {
             removePermission(false, checkPerm, addPerm);
 
             if (!checkPerm.isEmpty() && !addPerm.isEmpty()) {
-                permissionCode.append("if (Build.VERSION.SDK_INT >= 23) {" + Jx.EOL + "if (");
+                permissionCode.append("if (Build.VERSION.SDK_INT >= 23) {" + ActivityCodeGenerator.EOL + "if (");
 
                 for (int i = 0; i < checkPerm.size(); i++) {
-                    if (i != 0) permissionCode.append(Jx.EOL + "||");
+                    if (i != 0) permissionCode.append(ActivityCodeGenerator.EOL + "||");
                     permissionCode.append(checkPerm.get(i));
                 }
 
-                permissionCode.append(") {" + Jx.EOL + "requestPermissions(new String[] {");
+                permissionCode.append(") {" + ActivityCodeGenerator.EOL + "requestPermissions(new String[] {");
 
                 for (int i = 0; i < addPerm.size(); i++) {
                     if (i != 0) permissionCode.append(", ");
                     permissionCode.append(addPerm.get(i));
                 }
 
-                permissionCode.append("}, 1000);" + Jx.EOL +
-                        "} else {" + Jx.EOL +
-                        "initializeLogic(_savedInstanceState);" + Jx.EOL +
-                        "}" + Jx.EOL +
-                        "} else {" + Jx.EOL +
-                        "initializeLogic(_savedInstanceState);" + Jx.EOL +
-                        "}" + Jx.EOL);
+                permissionCode.append("}, 1000);" + ActivityCodeGenerator.EOL +
+                        "} else {" + ActivityCodeGenerator.EOL +
+                        "initializeLogic(_savedInstanceState);" + ActivityCodeGenerator.EOL +
+                        "}" + ActivityCodeGenerator.EOL +
+                        "} else {" + ActivityCodeGenerator.EOL +
+                        "initializeLogic(_savedInstanceState);" + ActivityCodeGenerator.EOL +
+                        "}" + ActivityCodeGenerator.EOL);
             }
         }
 
         hasPermission = !checkPerm.isEmpty() || !addPerm.isEmpty();
 
         if (permissionCode.toString().trim().isEmpty()) {
-            return "initializeLogic(_savedInstanceState);" + Jx.EOL;
+            return "initializeLogic(_savedInstanceState);" + ActivityCodeGenerator.EOL;
         } else {
-            return Jx.EOL + permissionCode;
+            return ActivityCodeGenerator.EOL + permissionCode;
         }
     }
 }

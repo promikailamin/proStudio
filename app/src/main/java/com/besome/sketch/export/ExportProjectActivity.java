@@ -28,18 +28,18 @@ import java.security.Security;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import a.a.a.KB;
+import a.a.a.ZipUtils;
 import a.a.a.BaseAsyncTask;
 import a.a.a.ProjectBuilder;
 import a.a.a.eC;
 import a.a.a.hC;
 import a.a.a.iC;
 import a.a.a.kC;
-import a.a.a.lC;
+import a.a.a.ProjectListManager;
 import a.a.a.FileHelper;
 import a.a.a.wq;
 import a.a.a.MapUtils;
-import a.a.a.yq;
+import a.a.a.ProjectFilePaths;
 import kellinwood.security.zipsigner.ZipSigner;
 import kellinwood.security.zipsigner.optional.CustomKeySigner;
 import kellinwood.security.zipsigner.optional.LoadKeystoreException;
@@ -97,7 +97,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
     private String export_src_filename;
     private String sc_id;
     private HashMap<String, Object> sc_metadata = null;
-    private yq project_metadata = null;
+    private ProjectFilePaths project_metadata = null;
 
     private Button sign_apk_button;
     private Button export_aab_button;
@@ -147,8 +147,8 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
             sc_id = savedInstanceState.getString("sc_id");
         }
 
-        sc_metadata = lC.b(sc_id);
-        project_metadata = new yq(getApplicationContext(), wq.d(sc_id), sc_metadata);
+        sc_metadata = ProjectListManager.b(sc_id);
+        project_metadata = new ProjectFilePaths(getApplicationContext(), wq.d(sc_id), sc_metadata);
 
         initializeOutputDirectories();
         initializeSignApkViews();
@@ -320,13 +320,13 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
 
             /* Start generating project files */
             ProjectBuilder builder = new ProjectBuilder(this, project_metadata);
-            project_metadata.a(iCVar, hCVar, eCVar, yq.ExportType.ANDROID_STUDIO);
+            project_metadata.a(iCVar, hCVar, eCVar, ProjectFilePaths.ExportType.ANDROID_STUDIO);
             builder.buildBuiltInLibraryInformation();
             project_metadata.b(hCVar, eCVar, iCVar, builder.getBuiltInLibraryManager());
 
-            if (MapUtils.a(lC.b(sc_id), "custom_icon")) {
+            if (MapUtils.a(ProjectListManager.b(sc_id), "custom_icon")) {
                 project_metadata.aa(wq.e() + File.separator + sc_id + File.separator + "mipmaps");
-                if (MapUtils.a(lC.b(sc_id), "isIconAdaptive", false)) {
+                if (MapUtils.a(ProjectListManager.b(sc_id), "isIconAdaptive", false)) {
                     project_metadata.createLauncherIconXml("""
                             <?xml version="1.0" encoding="utf-8"?>
                             <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android" >
@@ -380,7 +380,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
 
             /* The generated manifest references DebugActivity and the Application class, so both
              * must remain in the exported source or the app crashes at launch. */
-            new KB().a(exportedSourcesZipPath, toCompress, new ArrayList<>());
+            new ZipUtils().a(exportedSourcesZipPath, toCompress, new ArrayList<>());
             project_metadata.e();
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed()) return;
@@ -418,7 +418,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
         GetKeyStoreCredentialsDialog credentialsDialog = new GetKeyStoreCredentialsDialog(this,
                 R.drawable.ic_mtrl_key, Helper.getResString(R.string.export_project_sign_outputted_aab), Helper.getResString(R.string.export_project_sign_aab_notice));
         credentialsDialog.setListener(credentials -> {
-            BuildingAsyncTask task = new BuildingAsyncTask(this, yq.ExportType.AAB);
+            BuildingAsyncTask task = new BuildingAsyncTask(this, ProjectFilePaths.ExportType.AAB);
             task.enableAppBundleBuild();
             if (credentials != null) {
                 if (credentials.isForSigningWithTestkey()) {
@@ -497,7 +497,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
             sign_apk_loading_anim.setVisibility(View.VISIBLE);
             sign_apk_loading_anim.playAnimation();
 
-            BuildingAsyncTask task = new BuildingAsyncTask(this, yq.ExportType.SIGN_APP);
+            BuildingAsyncTask task = new BuildingAsyncTask(this, ProjectFilePaths.ExportType.SIGN_APP);
             if (credentials != null) {
                 if (credentials.isForSigningWithTestkey()) {
                     task.setSignWithTestkey(true);
@@ -560,9 +560,9 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
 
     private static class BuildingAsyncTask extends BaseAsyncTask implements DialogInterface.OnCancelListener, BuildProgressReceiver {
         private final WeakReference<ExportProjectActivity> activity;
-        private final yq project_metadata;
+        private final ProjectFilePaths project_metadata;
         private final WeakReference<LottieAnimationView> loading_sign_apk;
-        private final yq.ExportType exportType;
+        private final ProjectFilePaths.ExportType exportType;
 
         private ProjectBuilder builder;
         private boolean canceled = false;
@@ -574,7 +574,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
         private String signingAlgorithm = null;
         private boolean signWithTestkey = false;
 
-        public BuildingAsyncTask(ExportProjectActivity exportProjectActivity, yq.ExportType exportType) {
+        public BuildingAsyncTask(ExportProjectActivity exportProjectActivity, ProjectFilePaths.ExportType exportType) {
             super(exportProjectActivity);
             this.exportType = exportType;
             activity = new WeakReference<>(exportProjectActivity);
@@ -640,9 +640,9 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
                     cancel(true);
                     return;
                 }
-                if (MapUtils.a(lC.b(sc_id), "custom_icon")) {
+                if (MapUtils.a(ProjectListManager.b(sc_id), "custom_icon")) {
                     project_metadata.aa(wq.e() + File.separator + sc_id + File.separator + "mipmaps");
-                    if (MapUtils.a(lC.b(sc_id), "isIconAdaptive", false)) {
+                    if (MapUtils.a(ProjectListManager.b(sc_id), "isIconAdaptive", false)) {
                         project_metadata.createLauncherIconXml("""
                                 <?xml version="1.0" encoding="utf-8"?>
                                 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android" >
@@ -786,16 +786,16 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
                     }
 
                     publishProgress(Helper.getResString(R.string.export_project_progress_aligning_apk));
-                    builder.runZipalign(builder.yq.unsignedUnalignedApkPath, builder.yq.unsignedAlignedApkPath);
+                    builder.runZipalign(builder.filePaths.unsignedUnalignedApkPath, builder.filePaths.unsignedAlignedApkPath);
                     if (canceled) {
                         cancel(true);
                         return;
                     }
 
                     publishProgress(Helper.getResString(R.string.design_progress_signing_apk));
-                    String outputLocation = getCorrectResultFilename(builder.yq.releaseApkPath);
+                    String outputLocation = getCorrectResultFilename(builder.filePaths.releaseApkPath);
                     if (signWithTestkey) {
-                        TestkeySignBridge.signWithTestkey(builder.yq.unsignedAlignedApkPath, outputLocation);
+                        TestkeySignBridge.signWithTestkey(builder.filePaths.unsignedAlignedApkPath, outputLocation);
                     } else if (isResultJarSigningEnabled()) {
                         Security.addProvider(new BouncyCastleProvider());
                         CustomKeySigner.signZip(
@@ -805,11 +805,11 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
                                 signingAliasName,
                                 signingAliasPassword,
                                 signingAlgorithm,
-                                builder.yq.unsignedAlignedApkPath,
+                                builder.filePaths.unsignedAlignedApkPath,
                                 outputLocation
                         );
                     } else {
-                        FileUtil.copyFile(builder.yq.unsignedAlignedApkPath, outputLocation);
+                        FileUtil.copyFile(builder.filePaths.unsignedAlignedApkPath, outputLocation);
                     }
                 }
             } catch (Throwable throwable) {

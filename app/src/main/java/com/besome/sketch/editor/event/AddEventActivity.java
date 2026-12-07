@@ -30,14 +30,14 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Set;
 
-import a.a.a.Ox;
+import a.a.a.LayoutXmlGenerator;
 import a.a.a.ToastUtil;
-import a.a.a.gB;
-import a.a.a.jC;
+import a.a.a.ViewAnimationUtils;
+import a.a.a.DataManagerProvider;
 import a.a.a.jq;
 import a.a.a.UiUtils;
-import a.a.a.oq;
-import a.a.a.rs;
+import a.a.a.EventRegistry;
+import a.a.a.EventListFragment;
 import a.a.a.ViewUtil;
 import dev.chrisbanes.insetter.Insetter;
 import mod.hilal.saif.events.EventsHandler;
@@ -74,7 +74,7 @@ public class AddEventActivity extends BaseAppCompatActivity implements View.OnCl
     private void l() {
         if (eventsToAdd.isEmpty() && !C) {
             C = true;
-            gB.a(binding.eventsPreview, 300, new Animator.AnimatorListener() {
+            ViewAnimationUtils.a(binding.eventsPreview, 300, new Animator.AnimatorListener() {
                 @Override
                 public void onAnimationStart(@NonNull Animator animation) {
                 }
@@ -95,7 +95,7 @@ public class AddEventActivity extends BaseAppCompatActivity implements View.OnCl
         } else if (!eventsToAdd.isEmpty() && C) {
             C = false;
             binding.eventsPreview.setVisibility(View.VISIBLE);
-            gB.b(binding.eventsPreview, 300, null);
+            ViewAnimationUtils.b(binding.eventsPreview, 300, null);
         }
     }
 
@@ -104,7 +104,7 @@ public class AddEventActivity extends BaseAppCompatActivity implements View.OnCl
         // Event Manager are available without restarting the app
         EventsHandler.refreshCachedCustomEvents();
         EventsHandler.refreshCachedCustomListeners();
-        oq.refreshActivityEvents();
+        EventRegistry.refreshActivityEvents();
 
         addableEtcEvents.clear();
         addableActivityEvents.clear();
@@ -113,7 +113,7 @@ public class AddEventActivity extends BaseAppCompatActivity implements View.OnCl
         addableViewEvents.clear();
         eventsToAdd.clear();
 
-        for (var activityEvent : oq.getAllActivityEvents()) {
+        for (var activityEvent : EventRegistry.getAllActivityEvents()) {
             // "initializeLogic" is the implicit default event (targetId "onCreate") that
             // always exists; offering it again here would create a duplicate event whose
             // blocks compile into initialize(Bundle) instead of initializeLogic().
@@ -122,7 +122,7 @@ public class AddEventActivity extends BaseAppCompatActivity implements View.OnCl
             }
 
             boolean exists = false;
-            for (var existingEvent : jC.a(sc_id).g(projectFile.getJavaName())) {
+            for (var existingEvent : DataManagerProvider.a(sc_id).g(projectFile.getJavaName())) {
                 if (existingEvent.eventType == EventBean.EVENT_TYPE_ACTIVITY
                         && activityEvent.equals(existingEvent.eventName)) {
                     exists = true;
@@ -134,19 +134,19 @@ public class AddEventActivity extends BaseAppCompatActivity implements View.OnCl
                 addableActivityEvents.add(new EventBean(EventBean.EVENT_TYPE_ACTIVITY, 0, activityEvent, activityEvent));
             }
         }
-        ArrayList<ViewBean> views = jC.a(sc_id).d(projectFile.getXmlName());
-        ArrayList<ComponentBean> components = jC.a(sc_id).e(projectFile.getJavaName());
+        ArrayList<ViewBean> views = DataManagerProvider.a(sc_id).d(projectFile.getXmlName());
+        ArrayList<ComponentBean> components = DataManagerProvider.a(sc_id).e(projectFile.getJavaName());
         if (views != null) {
             for (ViewBean view : views) {
-                Set<String> toNotAdd = new Ox(new jq(), projectFile).readAttributesToReplace(view);
-                for (String viewEvent : oq.getEventsForClass(view.getClassInfo())) {
+                Set<String> toNotAdd = new LayoutXmlGenerator(new jq(), projectFile).readAttributesToReplace(view);
+                for (String viewEvent : EventRegistry.getEventsForClass(view.getClassInfo())) {
                     boolean exists;
                     if (viewEvent.equals("onBindCustomView") && (view.customView.isEmpty()
                             || view.customView.equals("none"))) {
                         exists = true;
                     } else {
                         exists = false;
-                        for (var existingEvent : jC.a(sc_id).g(projectFile.getJavaName())) {
+                        for (var existingEvent : DataManagerProvider.a(sc_id).g(projectFile.getJavaName())) {
                             if (existingEvent.eventType == EventBean.EVENT_TYPE_VIEW
                                     && view.id.equals(existingEvent.targetId)
                                     && viewEvent.equals(existingEvent.eventName)) {
@@ -164,9 +164,9 @@ public class AddEventActivity extends BaseAppCompatActivity implements View.OnCl
         }
         if (components != null) {
             for (ComponentBean component : components) {
-                for (String componentEvent : oq.getComponentEventsForClass(component.getClassInfo())) {
+                for (String componentEvent : EventRegistry.getComponentEventsForClass(component.getClassInfo())) {
                     boolean exists = false;
-                    for (var existingEvent : jC.a(sc_id).g(projectFile.getJavaName())) {
+                    for (var existingEvent : DataManagerProvider.a(sc_id).g(projectFile.getJavaName())) {
                         if (existingEvent.eventType == EventBean.EVENT_TYPE_COMPONENT
                                 && component.componentId.equals(existingEvent.targetId)
                                 && componentEvent.equals(existingEvent.eventName)) {
@@ -181,11 +181,11 @@ public class AddEventActivity extends BaseAppCompatActivity implements View.OnCl
             }
         }
         ViewBean fab;
-        if (projectFile.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_FAB) && (fab = jC.a(sc_id).h(projectFile.getXmlName())) != null) {
-            for (String fabEvent : oq.getEventsForClass(fab.getClassInfo())) {
+        if (projectFile.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_FAB) && (fab = DataManagerProvider.a(sc_id).h(projectFile.getXmlName())) != null) {
+            for (String fabEvent : EventRegistry.getEventsForClass(fab.getClassInfo())) {
                 boolean exists = false;
-                Set<String> toNotAdd = new Ox(new jq(), projectFile).readAttributesToReplace(fab);
-                for (var existingFabEvent : jC.a(sc_id).g(projectFile.getJavaName())) {
+                Set<String> toNotAdd = new LayoutXmlGenerator(new jq(), projectFile).readAttributesToReplace(fab);
+                for (var existingFabEvent : DataManagerProvider.a(sc_id).g(projectFile.getJavaName())) {
                     if (existingFabEvent.eventType == EventBean.EVENT_TYPE_VIEW
                             && fab.id.equals(existingFabEvent.targetId)
                             && fabEvent.equals(existingFabEvent.eventName)) {
@@ -199,13 +199,13 @@ public class AddEventActivity extends BaseAppCompatActivity implements View.OnCl
             }
         }
         if (projectFile.hasActivityOption(ProjectFileBean.OPTION_ACTIVITY_DRAWER)) {
-            ArrayList<ViewBean> drawerViews = jC.a(sc_id).d(projectFile.getDrawerXmlName());
+            ArrayList<ViewBean> drawerViews = DataManagerProvider.a(sc_id).d(projectFile.getDrawerXmlName());
             if (drawerViews != null) {
                 for (ViewBean drawerView : drawerViews) {
-                    Set<String> toNotAdd = new Ox(new jq(), projectFile).readAttributesToReplace(drawerView);
-                    for (String drawerViewEvent : oq.getEventsForClass(drawerView.getClassInfo())) {
+                    Set<String> toNotAdd = new LayoutXmlGenerator(new jq(), projectFile).readAttributesToReplace(drawerView);
+                    for (String drawerViewEvent : EventRegistry.getEventsForClass(drawerView.getClassInfo())) {
                         boolean exists = false;
-                        for (var existingEvent : jC.a(sc_id).g(projectFile.getJavaName())) {
+                        for (var existingEvent : DataManagerProvider.a(sc_id).g(projectFile.getJavaName())) {
                             // Match the namespaced target too: NEW drawer events store
                             // "_drawer_" + id, legacy ones store the raw id - both mean
                             // "this drawer widget already has this event".
@@ -233,7 +233,7 @@ public class AddEventActivity extends BaseAppCompatActivity implements View.OnCl
         if (categoryAdapter.lastSelectedCategory == -1) {
             eventAdapter.setEvents(categories.get(categoryIndex));
             categoryAdapter.lastSelectedCategory = categoryIndex;
-            binding.tvCategory.setText(rs.a(getApplicationContext(), categoryIndex));
+            binding.tvCategory.setText(EventListFragment.a(getApplicationContext(), categoryIndex));
             if (categoryAdapter != null) {
                 categoryAdapter.notifyItemChanged(categoryIndex);
             }
@@ -269,26 +269,26 @@ public class AddEventActivity extends BaseAppCompatActivity implements View.OnCl
                         if (!moreBlockView.b()) {
                             eventAdapter.setEvents(categories.get(4));
                             categoryAdapter.lastSelectedCategory = 4;
-                            binding.tvCategory.setText(rs.a(getApplicationContext(), 4));
+                            binding.tvCategory.setText(EventListFragment.a(getApplicationContext(), 4));
                             binding.emptyMessage.setVisibility(View.GONE);
                             binding.moreblockLayout.setVisibility(View.VISIBLE);
                             categoryAdapter.notifyDataSetChanged();
                             finished = true;
                         } else {
                             Pair<String, String> blockInformation = moreBlockView.getBlockInformation();
-                            jC.a(sc_id).a(projectFile.getJavaName(), blockInformation.first, blockInformation.second);
+                            DataManagerProvider.a(sc_id).a(projectFile.getJavaName(), blockInformation.first, blockInformation.second);
                         }
                     }
                     if (!finished) {
                         for (EventBean eventBean : eventsToAdd) {
-                            jC.a(sc_id).a(projectFile.getJavaName(), eventBean);
+                            DataManagerProvider.a(sc_id).a(projectFile.getJavaName(), eventBean);
                         }
                         if (eventsToAdd.size() == 1) {
                             ToastUtil.a(getApplicationContext(), getApplicationContext().getString(R.string.event_message_new_event), ToastUtil.TOAST_NORMAL).show();
                         } else if (eventsToAdd.size() > 1) {
                             ToastUtil.a(getApplicationContext(), getApplicationContext().getString(R.string.event_message_new_events), ToastUtil.TOAST_NORMAL).show();
                         }
-                        jC.a(sc_id).k();
+                        DataManagerProvider.a(sc_id).k();
                         setResult(RESULT_OK);
                         finish();
                     }
@@ -358,13 +358,13 @@ public class AddEventActivity extends BaseAppCompatActivity implements View.OnCl
     @Override
     public void onPostCreate(Bundle savedInstanceState) {
         super.onPostCreate(savedInstanceState);
-        moreBlockView.setFuncNameValidator(jC.a(sc_id).a(projectFile));
+        moreBlockView.setFuncNameValidator(DataManagerProvider.a(sc_id).a(projectFile));
     }
 
     @Override
     public void onResume() {
         super.onResume();
-        gB.a(binding.container, 500);
+        ViewAnimationUtils.a(binding.container, 500);
         if (projectFile != null) {
             initialize();
         }
@@ -399,7 +399,7 @@ public class AddEventActivity extends BaseAppCompatActivity implements View.OnCl
             layoutParams.width = a;
             layoutParams.height = a;
             imageView.setLayoutParams(layoutParams);
-            imageView.setImageResource(oq.getEventIconResource(event.eventName));
+            imageView.setImageResource(EventRegistry.getEventIconResource(event.eventName));
             imageView.setColorFilter(MaterialColors.getColor(imageView, com.google.android.material.R.attr.colorOutline));
             holder.binding.eventsPreview.addView(imageView);
             holder.binding.imgIcon.setImageResource(EventBean.getEventIconResource(event.eventType, event.targetType));
@@ -421,7 +421,7 @@ public class AddEventActivity extends BaseAppCompatActivity implements View.OnCl
             } else {
                 holder.binding.tvTargetId.setText(event.targetId);
             }
-            holder.binding.tvEventName.setText(oq.getEventName(event.eventName));
+            holder.binding.tvEventName.setText(EventRegistry.getEventName(event.eventName));
             holder.binding.checkbox.setChecked(event.isSelected);
             e = false;
         }
@@ -506,7 +506,7 @@ public class AddEventActivity extends BaseAppCompatActivity implements View.OnCl
 
         @Override
         public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
-            holder.binding.imgIcon.setImageResource(rs.a(position));
+            holder.binding.imgIcon.setImageResource(EventListFragment.a(position));
             if (lastSelectedCategory == position) {
                 holder.binding.container.setBackgroundResource(R.drawable.border_top_corner_white_no_stroke);
                 holder.binding.imgIcon.animate().scaleX(1.0f).scaleY(1.0f).alpha(1.0f).start();
@@ -551,7 +551,7 @@ public class AddEventActivity extends BaseAppCompatActivity implements View.OnCl
                     if (layoutPosition != lastSelectedCategory) {
                         lastSelectedCategory = getLayoutPosition();
                         notifyDataSetChanged();
-                        AddEventActivity.this.binding.tvCategory.setText(rs.a(getApplicationContext(), lastSelectedCategory));
+                        AddEventActivity.this.binding.tvCategory.setText(EventListFragment.a(getApplicationContext(), lastSelectedCategory));
                         if (lastSelectedCategory == 4) {
                             AddEventActivity.this.binding.moreblockLayout.setVisibility(View.VISIBLE);
                             AddEventActivity.this.binding.emptyMessage.setVisibility(View.GONE);
@@ -581,7 +581,7 @@ public class AddEventActivity extends BaseAppCompatActivity implements View.OnCl
                 holder.binding.llImgEvent.setVisibility(View.GONE);
             }
             holder.binding.imgIcon.setImageResource(EventBean.getEventIconResource(event.eventType, event.targetType));
-            holder.binding.imgEvent.setImageResource(oq.getEventIconResource(event.eventName));
+            holder.binding.imgEvent.setImageResource(EventRegistry.getEventIconResource(event.eventName));
         }
 
         @Override

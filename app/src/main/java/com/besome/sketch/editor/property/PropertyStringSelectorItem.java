@@ -15,9 +15,9 @@ import android.widget.TextView;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-import a.a.a.Kw;
+import a.a.a.PropertyValueChangeListener;
 import a.a.a.UiUtils;
-import a.a.a.sq;
+import a.a.a.BlockPropertyConstants;
 import a.a.a.ViewUtil;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
@@ -37,7 +37,7 @@ public class PropertyStringSelectorItem extends RelativeLayout implements View.O
     private View propertyItem;
     private View propertyMenuItem;
     private ViewGroup radioGroupContent;
-    private Kw valueChangeListener;
+    private PropertyValueChangeListener valueChangeListener;
 
     public PropertyStringSelectorItem(Context context, boolean z) {
         super(context);
@@ -91,7 +91,7 @@ public class PropertyStringSelectorItem extends RelativeLayout implements View.O
         }
     }
 
-    public void setOnPropertyValueChangeListener(Kw onPropertyValueChangeListener) {
+    public void setOnPropertyValueChangeListener(PropertyValueChangeListener onPropertyValueChangeListener) {
         valueChangeListener = onPropertyValueChangeListener;
     }
 
@@ -130,9 +130,9 @@ public class PropertyStringSelectorItem extends RelativeLayout implements View.O
         radioGroupContent = popupBinding.rgContent;
 
         String[] items = switch (key) {
-            case "property_ad_size" -> sq.k;
-            case "property_indeterminate" -> sq.l;
-            case "property_scale_type" -> sq.j;
+            case "property_ad_size" -> BlockPropertyConstants.k;
+            case "property_indeterminate" -> BlockPropertyConstants.l;
+            case "property_scale_type" -> BlockPropertyConstants.j;
             default -> null;
         };
 

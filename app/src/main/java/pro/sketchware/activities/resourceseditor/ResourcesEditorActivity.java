@@ -29,10 +29,10 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import a.a.a.jC;
-import a.a.a.lC;
+import a.a.a.DataManagerProvider;
+import a.a.a.ProjectListManager;
 import a.a.a.wq;
-import a.a.a.yq;
+import a.a.a.ProjectFilePaths;
 import mod.hey.studios.code.SrcCodeEditor;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
@@ -54,7 +54,7 @@ import pro.sketchware.utility.UI;
 public class ResourcesEditorActivity extends BaseAppCompatActivity {
 
     private final String variantFullNameStarts = "values-";
-    public yq yq;
+    public ProjectFilePaths filePaths;
     public boolean isComingFromSrcCodeEditor;
     public String sc_id;
     public String variant;
@@ -109,8 +109,8 @@ public class ResourcesEditorActivity extends BaseAppCompatActivity {
     private void initializeManagers() {
         sc_id = getIntent().getStringExtra("sc_id");
 
-        yq = new yq(getApplicationContext(), sc_id);
-        yq.a(jC.c(sc_id), jC.b(sc_id), jC.a(sc_id));
+        filePaths = new ProjectFilePaths(getApplicationContext(), sc_id);
+        filePaths.a(DataManagerProvider.c(sc_id), DataManagerProvider.b(sc_id), DataManagerProvider.a(sc_id));
     }
 
     private void initializeEditors() {
@@ -405,7 +405,7 @@ public class ResourcesEditorActivity extends BaseAppCompatActivity {
 
     private void updateProjectMetadata() {
         if (variant.isEmpty()) {
-            HashMap<String, Object> metadata = yq.metadata;
+            HashMap<String, Object> metadata = filePaths.metadata;
 
             for (ColorModel color : colorsEditor.colorList) {
                 if (colorsEditor.defaultColors.containsKey(color.getColorName())) {
@@ -419,7 +419,7 @@ public class ResourcesEditorActivity extends BaseAppCompatActivity {
                 }
             }
 
-            lC.a(sc_id, metadata);
+            ProjectListManager.a(sc_id, metadata);
         }
     }
 
