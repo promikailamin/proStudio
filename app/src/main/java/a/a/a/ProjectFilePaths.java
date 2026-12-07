@@ -765,9 +765,21 @@ public class ProjectFilePaths {
     }
 
     /**
+     * Ensures plain source files exist for external editors.
+     */
+    public void exportPlainSources(hC projectFileManager, eC projectDataManger) {
+        try {
+            pro.studio.project.sync.SourceFileSync sourceSync = new pro.studio.project.sync.SourceFileSync(sc_id);
+            sourceSync.exportAll(this, projectFileManager, projectDataManger);
+        } catch (Exception ignored) {
+        }
+    }
+
+    /**
      * Generates the project's files, such as layouts, Java files, but also build.gradle and secrets.xml.
      */
     public void b(hC projectFileManager, eC projectDataManger, iC projectLibraryManager, BuiltInLibraryManager builtInLibraryManager) {
+        exportPlainSources(projectFileManager, projectDataManger);
         ArrayList<SrcCodeBean> srcCodeBeans = a(projectFileManager, projectDataManger, builtInLibraryManager);
         if (N.u) {
             XmlBuilder pathsTag = new XmlBuilder("paths");
@@ -845,10 +857,24 @@ public class ProjectFilePaths {
         // Generate Activities unless a custom version of it exists already
         // at /Internal storage/.prostudio/data/<sc_id>/files/java/
         ArrayList<SrcCodeBean> srcCodeBeans = new ArrayList<>();
+        pro.studio.project.sync.SourceFileSync sourceSync = new pro.studio.project.sync.SourceFileSync(sc_id);
         for (ProjectFileBean activity : projectFileManager.b()) {
-            if (!javaFiles.contains(new File(javaDir + activity.getJavaName()))) {
-                srcCodeBeans.add(new SrcCodeBean(activity.getJavaName(),
-                        new ActivityCodeGenerator(N, activity, projectDataManager).generateCode(isAndroidStudioExport, sc_id)));
+            File customJava = new File(javaDir + activity.getJavaName());
+            if (!javaFiles.contains(customJava)) {
+                String generated = new ActivityCodeGenerator(N, activity, projectDataManager).generateCode(isAndroidStudioExport, sc_id);
+                srcCodeBeans.add(new SrcCodeBean(activity.getJavaName(), generated));
+                // keep a plain, readable Java source file in project files for external editors
+                try {
+                    if (!customJava.exists()) {
+                        FileUtil.makeDir(javaDir);
+                        FileUtil.writeFile(customJava.getAbsolutePath(), generated);
+                        sourceSync.markJavaSynced(activity);
+                    }
+                } catch (Exception ignored) {
+                }
+            } else {
+                srcCodeBeans.add(new SrcCodeBean(activity.getJavaName(), FileUtil.readFile(customJava.getAbsolutePath())));
+                sourceSync.markJavaSynced(activity);
             }
         }
 
@@ -869,11 +895,33 @@ public class ProjectFilePaths {
             ox.a(eC.a(projectDataManager.d(xmlName)), projectDataManager.h(xmlName));
             var ogFile = new File(layoutDir + xmlName);
             if (!layoutFiles.contains(ogFile)) {
-                srcCodeBeans.add(new SrcCodeBean(xmlName, CommandBlock.applyCommands(xmlName, ox.b())));
+                String xml = ox.b();
+                // keep a plain, readable layout XML source file for external editors
+                try {
+                    FileUtil.makeDir(layoutDir);
+                    FileUtil.writeFile(ogFile.getAbsolutePath(), xml);
+                    sourceSync.markLayoutSynced(xmlName);
+                } catch (Exception ignored) {
+                }
+                srcCodeBeans.add(new SrcCodeBean(xmlName, CommandBlock.applyCommands(xmlName, xml)));
 
                 if (isViewBindingEnable()) {
                     var privFile = new File(context.getCacheDir(), xmlName);
-                    FileUtil.writeFile(privFile.getAbsolutePath(), CommandBlock.applyCommands(xmlName, ox.b()));
+                    FileUtil.writeFile(privFile.getAbsolutePath(), CommandBlock.applyCommands(xmlName, xml));
+                    var code = viewBindingBuilder.generateBindingForLayout(privFile);
+                    srcCodeBeans.add(new SrcCodeBean(
+                            ViewBindingBuilder.generateFileNameForLayout(xmlName.replace(".xml", "")) + ".java",
+                            CommandBlock.applyCommands(xmlName, code)
+                    ));
+                }
+            } else {
+                String xml = FileUtil.readFile(ogFile.getAbsolutePath());
+                srcCodeBeans.add(new SrcCodeBean(xmlName, CommandBlock.applyCommands(xmlName, xml)));
+                sourceSync.markLayoutSynced(xmlName);
+
+                if (isViewBindingEnable()) {
+                    var privFile = new File(context.getCacheDir(), xmlName);
+                    FileUtil.writeFile(privFile.getAbsolutePath(), CommandBlock.applyCommands(xmlName, xml));
                     var code = viewBindingBuilder.generateBindingForLayout(privFile);
                     srcCodeBeans.add(new SrcCodeBean(
                             ViewBindingBuilder.generateFileNameForLayout(xmlName.replace(".xml", "")) + ".java",
@@ -890,11 +938,32 @@ public class ProjectFilePaths {
             ox.a(eC.a(projectDataManager.d(xmlName)));
             var ogFile = new File(layoutDir + xmlName);
             if (!layoutFiles.contains(ogFile)) {
-                srcCodeBeans.add(new SrcCodeBean(xmlName, CommandBlock.applyCommands(xmlName, ox.b())));
+                String xml = ox.b();
+                try {
+                    FileUtil.makeDir(layoutDir);
+                    FileUtil.writeFile(ogFile.getAbsolutePath(), xml);
+                    sourceSync.markLayoutSynced(xmlName);
+                } catch (Exception ignored) {
+                }
+                srcCodeBeans.add(new SrcCodeBean(xmlName, CommandBlock.applyCommands(xmlName, xml)));
 
                 if (isViewBindingEnable()) {
                     var privFile = new File(context.getCacheDir(), xmlName);
-                    FileUtil.writeFile(privFile.getAbsolutePath(), CommandBlock.applyCommands(xmlName, ox.b()));
+                    FileUtil.writeFile(privFile.getAbsolutePath(), CommandBlock.applyCommands(xmlName, xml));
+                    var code = viewBindingBuilder.generateBindingForLayout(privFile);
+                    srcCodeBeans.add(new SrcCodeBean(
+                            ViewBindingBuilder.generateFileNameForLayout(xmlName.replace(".xml", "")) + ".java",
+                            CommandBlock.applyCommands(xmlName, code)
+                    ));
+                }
+            } else {
+                String xml = FileUtil.readFile(ogFile.getAbsolutePath());
+                srcCodeBeans.add(new SrcCodeBean(xmlName, CommandBlock.applyCommands(xmlName, xml)));
+                sourceSync.markLayoutSynced(xmlName);
+
+                if (isViewBindingEnable()) {
+                    var privFile = new File(context.getCacheDir(), xmlName);
+                    FileUtil.writeFile(privFile.getAbsolutePath(), CommandBlock.applyCommands(xmlName, xml));
                     var code = viewBindingBuilder.generateBindingForLayout(privFile);
                     srcCodeBeans.add(new SrcCodeBean(
                             ViewBindingBuilder.generateFileNameForLayout(xmlName.replace(".xml", "")) + ".java",
