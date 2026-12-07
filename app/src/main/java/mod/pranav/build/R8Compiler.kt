@@ -40,7 +40,7 @@ class R8Compiler(
             .build()
 
         /*
-         * By default, R8 uses every CPU core, which heats up phones and multiplies peak memory use.
+         * CompileException default, R8 uses every CPU core, which heats up phones and multiplies peak memory use.
          * Use a few low priority threads instead, it's slower but much cooler and more stable.
          */
         val threads = ProguardHandler(yq.sc_id).getR8Threads()

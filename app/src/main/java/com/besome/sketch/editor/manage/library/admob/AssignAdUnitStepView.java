@@ -18,9 +18,9 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.util.ArrayList;
 
 import a.a.a.Uu;
-import a.a.a.bB;
+import a.a.a.ToastUtil;
 import a.a.a.gB;
-import a.a.a.wB;
+import a.a.a.ViewUtil;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
 import pro.sketchware.databinding.ManageLibraryAdmobSetUnitBinding;
@@ -48,8 +48,8 @@ public class AssignAdUnitStepView extends LinearLayout implements Uu, OnClickLis
         RadioButton radioButton = new RadioButton(getContext());
         radioButton.setText(text);
         LayoutParams layoutParams = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        layoutParams.topMargin = (int) wB.a(getContext(), 4F);
-        layoutParams.bottomMargin = (int) wB.a(getContext(), 4F);
+        layoutParams.topMargin = (int) ViewUtil.a(getContext(), 4F);
+        layoutParams.bottomMargin = (int) ViewUtil.a(getContext(), 4F);
         radioButton.setGravity(Gravity.CENTER | Gravity.LEFT);
         radioButton.setLayoutParams(layoutParams);
         return radioButton;
@@ -172,7 +172,7 @@ public class AssignAdUnitStepView extends LinearLayout implements Uu, OnClickLis
         if (!bannerAdUnitId.isEmpty() && !interstitialAdUnitId.isEmpty()) {
             return true;
         } else {
-            bB.a(getContext(), Helper.getResString(R.string.design_library_admob_message_select_ad_unit), 1).show();
+            ToastUtil.a(getContext(), Helper.getResString(R.string.design_library_admob_message_select_ad_unit), 1).show();
             return false;
         }
     }

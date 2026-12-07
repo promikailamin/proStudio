@@ -52,19 +52,19 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 
-import a.a.a.DB;
+import a.a.a.SharedPrefsStore;
 import a.a.a.DeviceUtils;
 import a.a.a.Iw;
 import a.a.a.Op;
 import a.a.a.Rp;
 import a.a.a.ay;
-import a.a.a.bB;
+import a.a.a.ToastUtil;
 import a.a.a.cC;
 import a.a.a.cy;
 import a.a.a.jC;
-import a.a.a.oB;
+import a.a.a.FileHelper;
 import a.a.a.uy;
-import a.a.a.wB;
+import a.a.a.ViewUtil;
 import a.a.a.wq;
 import mod.agus.jcoderz.beans.ViewBeans;
 import mod.hey.studios.util.ProjectFile;
@@ -378,7 +378,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
                 viewPane.resetView(false);
                 if (currentTouchedView instanceof uy uyVar) {
                     ArrayList<ViewBean> arrayList = new ArrayList<>();
-                    oB oBVar = new oB();
+                    FileHelper oBVar = new FileHelper();
                     boolean areImagesAdded = false;
                     for (int i3 = 0; i3 < uyVar.getData().size(); i3++) {
                         ViewBean viewBean = uyVar.getData().get(i3);
@@ -411,7 +411,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
                         }
                     }
                     if (areImagesAdded) {
-                        bB.a(getContext(), getString(R.string.view_widget_favorites_image_auto_added), bB.TOAST_NORMAL).show();
+                        ToastUtil.a(getContext(), getString(R.string.view_widget_favorites_image_auto_added), ToastUtil.TOAST_NORMAL).show();
                     }
                     if (!arrayList.isEmpty()) {
                         HashMap<String, String> idMappings = new HashMap<>();
@@ -518,7 +518,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
         }
         setContentDescription("SketchwarePro_ViewEditor");
 
-        wB.a(context, this, R.layout.view_editor);
+        ViewUtil.a(context, this, R.layout.view_editor);
 
         paletteWidget = findViewById(R.id.palette_widget);
         paletteFavorite = findViewById(R.id.palette_favorite);
@@ -534,7 +534,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
         findViewById(R.id.btn_editproperties).setOnClickListener(this);
         findViewById(R.id.img_close).setOnClickListener(this);
 
-        dip = wB.a(context, 1.0f);
+        dip = ViewUtil.a(context, 1.0f);
         defaultIconWidth = (int) (defaultIconWidth * dip);
         defaultIconHeight = (int) (defaultIconHeight * dip);
         displayWidth = getResources().getDisplayMetrics().widthPixels;
@@ -611,7 +611,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
         shape.addView(viewPane);
 
         vibrator = (Vibrator) context.getSystemService(Context.VIBRATOR_SERVICE);
-        useVibrate = new DB(context, "P12").a("P12I0", true);
+        useVibrate = new SharedPrefsStore(context, "P12").a("P12I0", true);
         minDist = ViewConfiguration.get(context).getScaledTouchSlop();
 
         paletteWidget.cardView.setOnClickListener(view -> widgetsCreatorManager.showWidgetsCreatorDialog(-1));
@@ -676,7 +676,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
                     }
                 }
                 if (isAdViewUsed && !draggingListener.isAdmobEnabled()) {
-                    bB.b(getContext(), getString(R.string.design_library_guide_setup_first), bB.TOAST_NORMAL).show();
+                    ToastUtil.b(getContext(), getString(R.string.design_library_guide_setup_first), ToastUtil.TOAST_NORMAL).show();
                     return;
                 }
 
@@ -688,7 +688,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
                     }
                 }
                 if (isMapViewUsed && !draggingListener.isGoogleMapEnabled()) {
-                    bB.b(getContext(), getString(R.string.design_library_guide_setup_first), bB.TOAST_NORMAL).show();
+                    ToastUtil.b(getContext(), getString(R.string.design_library_guide_setup_first), ToastUtil.TOAST_NORMAL).show();
                     return;
                 }
                 boolean isAppCompatViewUsed = false;
@@ -710,17 +710,17 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
                 }
 
                 if (isAppCompatViewUsed && !isAppCompatEnabled) {
-                    bB.b(getContext(), getString(R.string.design_library_guide_setup_first), bB.TOAST_NORMAL).show();
+                    ToastUtil.b(getContext(), getString(R.string.design_library_guide_setup_first), ToastUtil.TOAST_NORMAL).show();
                     return;
                 }
             } else if (currentTouchedView instanceof IconAdView && !draggingListener.isAdmobEnabled()) {
-                bB.b(getContext(), getString(R.string.design_library_guide_setup_first), bB.TOAST_NORMAL).show();
+                ToastUtil.b(getContext(), getString(R.string.design_library_guide_setup_first), ToastUtil.TOAST_NORMAL).show();
                 return;
             } else if (currentTouchedView instanceof IconMapView && !draggingListener.isGoogleMapEnabled()) {
-                bB.b(getContext(), getString(R.string.design_library_guide_setup_first), bB.TOAST_NORMAL).show();
+                ToastUtil.b(getContext(), getString(R.string.design_library_guide_setup_first), ToastUtil.TOAST_NORMAL).show();
                 return;
             } else if (currentTouchedView instanceof AndroidxOrMaterialView && !isAppCompatEnabled) {
-                bB.b(getContext(), getString(R.string.design_library_guide_setup_first), bB.TOAST_NORMAL).show();
+                ToastUtil.b(getContext(), getString(R.string.design_library_guide_setup_first), ToastUtil.TOAST_NORMAL).show();
                 return;
             }
         }
@@ -1195,7 +1195,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
         public PaletteGroupItem(Context context) {
             super(context);
 
-            wB.a(context, this, R.layout.palette_group_item);
+            ViewUtil.a(context, this, R.layout.palette_group_item);
             imgGroup = findViewById(R.id.img_group);
         }
 

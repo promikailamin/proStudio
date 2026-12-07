@@ -27,8 +27,8 @@ import java.util.ArrayList;
 import java.util.stream.Collectors;
 
 import a.a.a.jC;
-import a.a.a.oB;
-import a.a.a.qA;
+import a.a.a.FileHelper;
+import a.a.a.BaseFragment;
 
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
@@ -38,12 +38,12 @@ import pro.sketchware.databinding.ManageFontListItemBinding;
 import pro.sketchware.utility.FileUtil;
 import pro.sketchware.utility.SketchwareUtil;
 
-public class ProjectFontsFragment extends qA {
+public class ProjectFontsFragment extends BaseFragment {
 
     public String sc_id;
     public boolean isSelecting = false;
     public String dirPath = "";
-    public oB oB;
+    public FileHelper FileHelper;
     public ArrayList<ProjectResourceBean> projectResourceBeans;
     private FrManageFontListBinding binding;
     private fontAdapter adapter;
@@ -209,8 +209,8 @@ public class ProjectFontsFragment extends qA {
     @Override
     public void onActivityCreated(Bundle bundle) {
         super.onActivityCreated(bundle);
-        oB = new oB();
-        oB.f(dirPath);
+        FileHelper = new FileHelper();
+        FileHelper.f(dirPath);
         projectResourceBeans = new ArrayList<>();
         if (bundle == null) {
             sc_id = requireActivity().getIntent().getStringExtra("sc_id");

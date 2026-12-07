@@ -24,7 +24,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import a.a.a.DeviceUtils;
 import a.a.a.SB;
 import a.a.a.ZB;
-import a.a.a.bB;
+import a.a.a.ToastUtil;
 import a.a.a.jC;
 import a.a.a.UiUtils;
 import a.a.a.uq;
@@ -127,7 +127,7 @@ public class InnerAddComponentBottomSheet extends BottomSheetDialogFragment {
             if (!UiUtils.a()) {
                 String componentDocsUrlByTypeName = ComponentBean.getComponentDocsUrlByTypeName(componentBean.type);
                 if (componentDocsUrlByTypeName.isEmpty()) {
-                    bB.a(getContext(), Helper.getResString(R.string.component_add_message_docs_updated_soon), bB.TOAST_NORMAL).show();
+                    ToastUtil.a(getContext(), Helper.getResString(R.string.component_add_message_docs_updated_soon), ToastUtil.TOAST_NORMAL).show();
                     return;
                 }
                 try {
@@ -149,7 +149,7 @@ public class InnerAddComponentBottomSheet extends BottomSheetDialogFragment {
             @Override
             protected void onDebouncedClick(View v) {
                 if (checks() && getContext() != null) {
-                    bB.a(requireContext(), Helper.getResString(R.string.component_message_component_block_added), bB.TOAST_WARNING).show();
+                    ToastUtil.a(requireContext(), Helper.getResString(R.string.component_message_component_block_added), ToastUtil.TOAST_WARNING).show();
                     UiUtils.a(requireContext(), binding.edInput);
                     if (onSaveClickListener != null) {
                         onSaveClickListener.onSaveClick(InnerAddComponentBottomSheet.this);
@@ -213,7 +213,7 @@ public class InnerAddComponentBottomSheet extends BottomSheetDialogFragment {
                     return false;
                 }
                 if (jC.c(scId).d().useYn.equals(ProjectLibraryBean.LIB_USE_N)) {
-                    bB.b(getContext(), Helper.getResString(R.string.design_library_guide_setup_first), bB.TOAST_WARNING).show();
+                    ToastUtil.b(getContext(), Helper.getResString(R.string.design_library_guide_setup_first), ToastUtil.TOAST_WARNING).show();
                     return false;
                 }
                 jC.a(scId).a(projectFileBean.getJavaName(), componentType, componentId, Helper.getText(binding.edInputFirebasePath));
@@ -221,10 +221,10 @@ public class InnerAddComponentBottomSheet extends BottomSheetDialogFragment {
 
             case ComponentBean.COMPONENT_TYPE_FIREBASE_AUTH:
                 if (jC.c(scId).d().useYn.equals(ProjectLibraryBean.LIB_USE_N)) {
-                    bB.b(getContext(), Helper.getResString(R.string.design_library_guide_setup_first), bB.TOAST_WARNING).show();
+                    ToastUtil.b(getContext(), Helper.getResString(R.string.design_library_guide_setup_first), ToastUtil.TOAST_WARNING).show();
                     return false;
                 } else if (jC.c(scId).d().reserved2.trim().isEmpty()) {
-                    bB.b(getContext(), Helper.getResString(R.string.design_library_firebase_guide_setup_first), bB.TOAST_WARNING).show();
+                    ToastUtil.b(getContext(), Helper.getResString(R.string.design_library_firebase_guide_setup_first), ToastUtil.TOAST_WARNING).show();
                     return false;
                 } else {
                     jC.a(scId).a(projectFileBean.getJavaName(), componentType, componentId, Helper.getText(binding.edInputFirebasePath));
@@ -233,7 +233,7 @@ public class InnerAddComponentBottomSheet extends BottomSheetDialogFragment {
 
             case ComponentBean.COMPONENT_TYPE_FRAGMENT_ADAPTER:
                 if (jC.c(scId).c().useYn.equals(ProjectLibraryBean.LIB_USE_N)) {
-                    bB.b(getContext(), Helper.getResString(R.string.design_library_guide_setup_first), bB.TOAST_WARNING).show();
+                    ToastUtil.b(getContext(), Helper.getResString(R.string.design_library_guide_setup_first), ToastUtil.TOAST_WARNING).show();
                     return false;
                 }
                 jC.a(scId).a(projectFileBean.getJavaName(), componentType, componentId);
@@ -242,7 +242,7 @@ public class InnerAddComponentBottomSheet extends BottomSheetDialogFragment {
             case ComponentBean.COMPONENT_TYPE_INTERSTITIAL_AD:
             case ComponentBean.COMPONENT_TYPE_REWARDED_VIDEO_AD:
                 if (jC.c(scId).b().useYn.equals(ProjectLibraryBean.LIB_USE_N)) {
-                    bB.b(getContext(), Helper.getResString(R.string.design_library_guide_setup_first), bB.TOAST_WARNING).show();
+                    ToastUtil.b(getContext(), Helper.getResString(R.string.design_library_guide_setup_first), ToastUtil.TOAST_WARNING).show();
                     return false;
                 }
                 jC.a(scId).a(projectFileBean.getJavaName(), componentType, componentId);

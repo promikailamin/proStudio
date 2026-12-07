@@ -140,7 +140,7 @@ public class mq {
             case "MediaPlayer" -> "MediaPlayer";
             case "SoundPool" -> "SoundPool";
             case "ObjectAnimator" -> "ObjectAnimator";
-            case "firebase", "Firebase", "Firebase DB" -> "FirebaseDB";
+            case "firebase", "Firebase", "Firebase SharedPrefsStore" -> "FirebaseDB";
             case "firebaseauth", "Firebase Auth" -> "FirebaseAuth";
             case "gyroscope", "Gyroscope" -> "Gyroscope";
             case "InterstitialAd" -> "InterstitialAd";

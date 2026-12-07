@@ -30,7 +30,7 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.regex.Pattern;
 
-import a.a.a.bB;
+import a.a.a.ToastUtil;
 import a.a.a.UiUtils;
 import a.a.a.uq;
 import pro.sketchware.R;
@@ -268,13 +268,13 @@ public class CollectionImportActivity extends BaseAppCompatActivity {
         }
 
         if (!conflicting.isEmpty()) {
-            bB.b(getApplicationContext(),
+            ToastUtil.b(getApplicationContext(),
                     getString(R.string.design_manager_message_collection_name_conflict),
-                    bB.TOAST_WARNING).show();
+                    ToastUtil.TOAST_WARNING).show();
         } else {
-            bB.a(getApplicationContext(),
+            ToastUtil.a(getApplicationContext(),
                     getString(R.string.design_manager_message_collection_name_no_conflict),
-                    bB.TOAST_NORMAL).show();
+                    ToastUtil.TOAST_NORMAL).show();
         }
 
         selectedItems = new ArrayList<>(conflicting.size() + valid.size());
@@ -537,7 +537,7 @@ public class CollectionImportActivity extends BaseAppCompatActivity {
                 error = getString(R.string.common_message_name_unavailable);
             }
             if (error != null) {
-                bB.b(this, error + "\n[" + name + "]", bB.TOAST_WARNING).show();
+                ToastUtil.b(this, error + "\n[" + name + "]", ToastUtil.TOAST_WARNING).show();
                 return;
             }
         }
@@ -587,8 +587,8 @@ public class CollectionImportActivity extends BaseAppCompatActivity {
     }
 
     private void toastNameUnavailable() {
-        bB.b(this, getString(R.string.common_message_name_unavailable),
-                bB.TOAST_WARNING).show();
+        ToastUtil.b(this, getString(R.string.common_message_name_unavailable),
+                ToastUtil.TOAST_WARNING).show();
     }
 
     // ---------------------------------------------------------------------

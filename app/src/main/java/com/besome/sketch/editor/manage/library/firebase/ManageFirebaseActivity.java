@@ -28,9 +28,9 @@ import java.io.File;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import a.a.a.DB;
+import a.a.a.SharedPrefsStore;
 import a.a.a.DeviceUtils;
-import a.a.a.bB;
+import a.a.a.ToastUtil;
 import dev.pranav.filepicker.FilePickerCallback;
 import dev.pranav.filepicker.FilePickerDialogFragment;
 import dev.pranav.filepicker.FilePickerOptions;
@@ -51,7 +51,7 @@ public class ManageFirebaseActivity extends BaseAppCompatActivity implements Vie
     private TextView tvAppId;
     private TextView tvApiKey;
     private TextView tvStorageUrl;
-    private DB s = null;
+    private SharedPrefsStore s = null;
     private ProjectLibraryBean firebaseLibraryBean;
     private final ActivityResultLauncher<Intent> openSettings = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
         if (result.getResultCode() == Activity.RESULT_OK) {
@@ -79,7 +79,7 @@ public class ManageFirebaseActivity extends BaseAppCompatActivity implements Vie
                 downloadChromeDialog();
             }
         } else {
-            bB.a(getApplicationContext(), Helper.getResString(R.string.common_message_check_network), bB.TOAST_NORMAL).show();
+            ToastUtil.a(getApplicationContext(), Helper.getResString(R.string.common_message_check_network), ToastUtil.TOAST_NORMAL).show();
         }
     }
 
@@ -177,7 +177,7 @@ public class ManageFirebaseActivity extends BaseAppCompatActivity implements Vie
             }
         });
 
-        s = new DB(getApplicationContext(), "P1");
+        s = new SharedPrefsStore(getApplicationContext(), "P1");
         firebaseLibraryBean = getIntent().getParcelableExtra("firebase");
         sc_id = savedInstanceState != null ? savedInstanceState.getString("sc_id") : getIntent().getStringExtra("sc_id");
         LinearLayout switchLayout = binding.layoutSwitch;

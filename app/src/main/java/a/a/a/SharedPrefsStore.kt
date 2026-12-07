@@ -4,7 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import java.util.HashMap
 
-class DB(context: Context, str: String) {
+class SharedPrefsStore(context: Context, str: String) {
     @JvmField
     var a: SharedPreferences = context.getSharedPreferences(str, 0)
 

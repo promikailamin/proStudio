@@ -17,7 +17,7 @@ abstract class Lp {
     var b: String? = null
 
     @JvmField
-    var c: oB? = null
+    var c: FileHelper? = null
 
     @JvmField
     var d: Gson? = null
@@ -31,7 +31,7 @@ abstract class Lp {
 
     open fun a() {
         b()
-        c = oB()
+        c = FileHelper()
         d = GsonBuilder().create()
         c()
     }

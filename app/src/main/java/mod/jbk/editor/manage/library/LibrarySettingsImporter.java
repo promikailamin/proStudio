@@ -33,7 +33,7 @@ import java.util.stream.Collectors;
 import a.a.a.iC;
 import a.a.a.lC;
 import a.a.a.UiUtils;
-import a.a.a.wB;
+import a.a.a.ViewUtil;
 import a.a.a.wq;
 import a.a.a.MapUtils;
 import pro.sketchware.R;
@@ -62,7 +62,7 @@ public class LibrarySettingsImporter {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(activity);
         dialog.setTitle(R.string.design_library_title_select_project);
         dialog.setIcon(R.drawable.ic_mtrl_category);
-        LinearLayout root = (LinearLayout) wB.a(activity, R.layout.manage_library_popup_project_selector);
+        LinearLayout root = (LinearLayout) ViewUtil.a(activity, R.layout.manage_library_popup_project_selector);
         LottieAnimationView animationView = root.findViewById(R.id.animation_view);
         RecyclerView recyclerView = root.findViewById(R.id.list);
         recyclerView.setLayoutManager(new LinearLayoutManager(null));

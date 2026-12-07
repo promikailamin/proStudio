@@ -25,7 +25,7 @@ import com.google.firebase.analytics.FirebaseAnalytics;
 
 import java.util.ArrayList;
 
-import a.a.a.MA;
+import a.a.a.BaseAsyncTask;
 import a.a.a.lC;
 import dev.chrisbanes.insetter.Insetter;
 import pro.sketchware.dialogs.ProgressDialog;
@@ -39,13 +39,13 @@ public abstract class BaseAppCompatActivity extends AppCompatActivity {
     public Activity parent;
     protected ProgressDialog progressDialog;
     private LoadingDialog lottieDialog;
-    private ArrayList<MA> taskList;
+    private ArrayList<BaseAsyncTask> taskList;
 
-    public void a(MA var1) {
+    public void a(BaseAsyncTask var1) {
         taskList.add(var1);
     }
 
-    public void addTask(MA task) {
+    public void addTask(BaseAsyncTask task) {
         taskList.add(task);
     }
 
@@ -63,7 +63,7 @@ public abstract class BaseAppCompatActivity extends AppCompatActivity {
     }
 
     public void g() {
-        for (MA task : taskList) {
+        for (BaseAsyncTask task : taskList) {
             if (task.getStatus() != Status.FINISHED && !task.isCancelled()) {
                 task.cancel(true);
             }

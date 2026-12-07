@@ -16,13 +16,13 @@ import com.google.android.material.transition.MaterialSharedAxis;
 import dev.chrisbanes.insetter.Insetter;
 import pro.sketchware.R;
 
-public class qA extends Fragment {
+public class BaseFragment extends Fragment {
 
     public Activity a;
     @Deprecated
     public Context b;
 
-    public qA() {
+    public BaseFragment() {
     }
 
     public void a() {
@@ -31,7 +31,7 @@ public class qA extends Fragment {
         }
     }
 
-    public void addTask(MA var1) {
+    public void addTask(BaseAsyncTask var1) {
         if (getActivity() instanceof BaseAppCompatActivity) {
             ((BaseAppCompatActivity) getActivity()).addTask(var1);
         }

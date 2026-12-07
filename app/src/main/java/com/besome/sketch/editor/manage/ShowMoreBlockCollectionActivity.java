@@ -25,7 +25,7 @@ import a.a.a.Pp;
 import a.a.a.Rs;
 import a.a.a.Ss;
 import a.a.a.Ts;
-import a.a.a.bB;
+import a.a.a.ToastUtil;
 import mod.hey.studios.util.Helper;
 import mod.jbk.util.BlockUtil;
 import pro.sketchware.R;
@@ -122,7 +122,7 @@ public class ShowMoreBlockCollectionActivity extends BaseAppCompatActivity imple
     public void onClick(View v) {
         if (v.getId() == R.id.save_button && moreBlockNameValidator.b()) {
             Pp.h().a(moreBlockName, Helper.getText(binding.edInput), true);
-            bB.a(getApplicationContext(), Helper.getResString(R.string.design_manager_message_edit_complete), bB.TOAST_NORMAL).show();
+            ToastUtil.a(getApplicationContext(), Helper.getResString(R.string.design_manager_message_edit_complete), ToastUtil.TOAST_NORMAL).show();
             finish();
         }
     }

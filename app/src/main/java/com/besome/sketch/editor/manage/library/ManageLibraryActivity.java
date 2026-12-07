@@ -32,7 +32,7 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.List;
 
-import a.a.a.MA;
+import a.a.a.BaseAsyncTask;
 import a.a.a.jC;
 import a.a.a.UiUtils;
 import dev.aldi.sayuti.editor.manage.ManageLocalLibraryActivity;
@@ -456,7 +456,7 @@ public class ManageLibraryActivity extends BaseAppCompatActivity implements View
         dialog.show();
     }
 
-    private static class SaveLibraryTask extends MA {
+    private static class SaveLibraryTask extends BaseAsyncTask {
 
         private final WeakReference<ManageLibraryActivity> activity;
 

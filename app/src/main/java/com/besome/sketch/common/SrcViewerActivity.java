@@ -21,7 +21,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.util.ArrayList;
 
 import a.a.a.ProjectBuilder;
-import a.a.a.bB;
+import a.a.a.ToastUtil;
 import a.a.a.jC;
 import a.a.a.yq;
 import a.a.a.yq.ExportType;
@@ -91,7 +91,7 @@ public class SrcViewerActivity extends BaseAppCompatActivity {
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed()) return;
                     if (sourceCodeBeans == null) {
-                        bB.b(getApplicationContext(), Helper.getResString(R.string.common_error_unknown), bB.TOAST_NORMAL).show();
+                        ToastUtil.b(getApplicationContext(), Helper.getResString(R.string.common_error_unknown), ToastUtil.TOAST_NORMAL).show();
                     } else {
                         binding.filesListSpinner.setAdapter(new FilesListSpinnerAdapter());
                         for (SrcCodeBean src : sourceCodeBeans) {

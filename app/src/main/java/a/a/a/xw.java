@@ -24,7 +24,7 @@ import pro.sketchware.R;
 import pro.sketchware.databinding.FrManageViewListBinding;
 import pro.sketchware.databinding.ManageViewCustomListItemBinding;
 
-public class xw extends qA {
+public class xw extends BaseFragment {
 
     public String g;
     public ArrayList<ProjectFileBean> h = new ArrayList<>();

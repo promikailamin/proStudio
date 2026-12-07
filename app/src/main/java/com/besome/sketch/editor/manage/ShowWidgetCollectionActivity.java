@@ -18,7 +18,7 @@ import a.a.a.DeviceUtils;
 import a.a.a.NB;
 import a.a.a.Op;
 import a.a.a.Rp;
-import a.a.a.bB;
+import a.a.a.ToastUtil;
 import a.a.a.kC;
 import a.a.a.UiUtils;
 import a.a.a.wq;
@@ -61,7 +61,7 @@ public class ShowWidgetCollectionActivity extends BaseAppCompatActivity implemen
             onBackPressed();
         } else if (id == R.id.save_button && widgetNameValidator.b()) {
             Rp.h().a(widgetName, Helper.getText(binding.edInput), true);
-            bB.a(getApplicationContext(), getString(R.string.design_manager_message_edit_complete), bB.TOAST_NORMAL).show();
+            ToastUtil.a(getApplicationContext(), getString(R.string.design_manager_message_edit_complete), ToastUtil.TOAST_NORMAL).show();
             finish();
         }
     }

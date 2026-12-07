@@ -31,7 +31,7 @@ import java.util.ArrayList;
 
 import a.a.a.UiUtils;
 import a.a.a.Op;
-import a.a.a.qA;
+import a.a.a.BaseFragment;
 import a.a.a.wq;
 
 import pro.sketchware.R;
@@ -39,7 +39,7 @@ import pro.sketchware.databinding.FrManageImageListBinding;
 import pro.sketchware.databinding.ManageImageListItemBinding;
 import pro.sketchware.utility.SvgUtils;
 
-public class CollectionImagesFragment extends qA implements View.OnClickListener {
+public class CollectionImagesFragment extends BaseFragment implements View.OnClickListener {
 
     private final ActivityResultLauncher<Intent> openImageImportDetails = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
         var data = result.getData();

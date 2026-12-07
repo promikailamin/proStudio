@@ -406,7 +406,7 @@ public class ZipSigner
             main.putAll(input.getMainAttributes());
         } else {
             main.putValue("Manifest-Version", "1.0");
-            main.putValue("Created-By", "1.0 (Android SignApk)");
+            main.putValue("Created-CompileException", "1.0 (Android SignApk)");
         }
 
         // BASE64Encoder base64 = new BASE64Encoder();
@@ -458,7 +458,7 @@ public class ZipSigner
     private void generateSignatureFile(Manifest manifest, OutputStream out)
     throws IOException, GeneralSecurityException {
         out.write( ("Signature-Version: 1.0\r\n").getBytes());
-        out.write( ("Created-By: 1.0 (Android SignApk)\r\n").getBytes());
+        out.write( ("Created-CompileException: 1.0 (Android SignApk)\r\n").getBytes());
 
 
         // BASE64Encoder base64 = new BASE64Encoder();

@@ -29,14 +29,14 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import a.a.a.KB;
-import a.a.a.MA;
+import a.a.a.BaseAsyncTask;
 import a.a.a.ProjectBuilder;
 import a.a.a.eC;
 import a.a.a.hC;
 import a.a.a.iC;
 import a.a.a.kC;
 import a.a.a.lC;
-import a.a.a.oB;
+import a.a.a.FileHelper;
 import a.a.a.wq;
 import a.a.a.MapUtils;
 import a.a.a.yq;
@@ -81,7 +81,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
 
     public ExportProjectBinding binding;
 
-    private final oB file_utility = new oB();
+    private final FileHelper file_utility = new FileHelper();
     /**
      * /sketchware/signed_apk
      */
@@ -558,7 +558,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
         export_source_output_path.setText(export_src_postfix + File.separator + export_src_filename);
     }
 
-    private static class BuildingAsyncTask extends MA implements DialogInterface.OnCancelListener, BuildProgressReceiver {
+    private static class BuildingAsyncTask extends BaseAsyncTask implements DialogInterface.OnCancelListener, BuildProgressReceiver {
         private final WeakReference<ExportProjectActivity> activity;
         private final yq project_metadata;
         private final WeakReference<LottieAnimationView> loading_sign_apk;
@@ -589,9 +589,9 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
         }
 
         /**
-         * a.a.a.MA's doInBackground()
+         * a.a.a.BaseAsyncTask's doInBackground()
          */
-        @Override // a.a.a.MA
+        @Override // a.a.a.BaseAsyncTask
         public void b() {
             if (canceled) {
                 cancel(true);
@@ -605,7 +605,7 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
                 FileUtil.deleteFile(project_metadata.projectMyscPath);
 
                 publishProgress(Helper.getResString(R.string.design_run_title_ready_to_build));
-                oB oBVar = new oB();
+                FileHelper oBVar = new FileHelper();
                 /* Check if /Internal storage/sketchware/signed_apk/ exists */
                 if (!oBVar.e(wq.o())) {
                     /* Doesn't exist yet, let's create it */
@@ -867,9 +867,9 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
         }
 
         /**
-         * a.a.a.MA's onPostExecute()
+         * a.a.a.BaseAsyncTask's onPostExecute()
          */
-        @Override // a.a.a.MA
+        @Override // a.a.a.BaseAsyncTask
         public void a() {
             ExportProjectActivity currentActivity = activity.get();
             if (currentActivity != null) {
@@ -895,10 +895,10 @@ public class ExportProjectActivity extends BaseAppCompatActivity {
         }
 
         /**
-         * Called by a.a.a.MA if doInBackground() (a.a.a.MA#b()) returned a non-empty String,
+         * Called by a.a.a.BaseAsyncTask if doInBackground() (a.a.a.BaseAsyncTask#b()) returned a non-empty String,
          * ergo, an error occurred.
          */
-        @Override // a.a.a.MA
+        @Override // a.a.a.BaseAsyncTask
         public void a(String str) {
             ExportProjectActivity currentActivity = activity.get();
             if (currentActivity != null) {

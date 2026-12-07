@@ -35,18 +35,18 @@ import java.util.Locale;
 import java.util.Optional;
 import java.util.regex.Pattern;
 
-import a.a.a.By;
+import a.a.a.CompileException;
 import a.a.a.HB;
-import a.a.a.MA;
+import a.a.a.BaseAsyncTask;
 import a.a.a.Np;
 import a.a.a.Op;
 import a.a.a.PB;
 import a.a.a.Qp;
 import a.a.a.ResNameValidator;
-import a.a.a.bB;
+import a.a.a.ToastUtil;
 import a.a.a.iB;
 import a.a.a.UiUtils;
-import a.a.a.oB;
+import a.a.a.FileHelper;
 import a.a.a.uq;
 import a.a.a.wq;
 import a.a.a.yy;
@@ -259,7 +259,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
         imageValidator.a(1);
 
         if (dirPath != null && !dirPath.isEmpty()) {
-            new oB().f(dirPath);
+            new FileHelper().f(dirPath);
         }
         savedImagesResult = new ArrayList<>();
 
@@ -467,7 +467,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
             filePickerLauncher.launch(Intent.createChooser(intent, getString(R.string.common_word_choose)));
         } catch (ActivityNotFoundException unused) {
             enablePickerTriggers();
-            bB.b(this, getString(R.string.common_error_activity_not_found), bB.TOAST_NORMAL).show();
+            ToastUtil.b(this, getString(R.string.common_error_activity_not_found), ToastUtil.TOAST_NORMAL).show();
         }
     }
 
@@ -744,16 +744,16 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
             String base = multiCommonBaseName != null ? multiCommonBaseName.trim() : "";
             String baseError = getMultiNameShapeError(base);
             if (baseError != null) {
-                bB.b(this, baseError, bB.TOAST_WARNING).show();
+                ToastUtil.b(this, baseError, ToastUtil.TOAST_WARNING).show();
                 return null;
             }
             ArrayList<String> names = new ArrayList<>(pickedImageUris.size());
             for (int i = 0; i < pickedImageUris.size(); i++) {
                 String name = base + "_" + (i + 1);
                 if (getReservedImageNames().contains(name)) {
-                    bB.b(this,
+                    ToastUtil.b(this,
                             getString(R.string.common_message_name_unavailable) + " [" + name + "]",
-                            bB.TOAST_WARNING).show();
+                            ToastUtil.TOAST_WARNING).show();
                     return null;
                 }
                 names.add(name);
@@ -772,7 +772,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
                 String label = (name != null && !name.trim().isEmpty())
                         ? name.trim()
                         : String.valueOf(i + 1);
-                bB.b(this, error + "\n[" + label + "]", bB.TOAST_WARNING).show();
+                ToastUtil.b(this, error + "\n[" + label + "]", ToastUtil.TOAST_WARNING).show();
                 return null;
             }
             names.add(name.trim());
@@ -782,9 +782,9 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
         java.util.Set<String> seen = new java.util.HashSet<>();
         for (String name : names) {
             if (!seen.add(name)) {
-                bB.b(this,
+                ToastUtil.b(this,
                         getString(R.string.common_message_name_unavailable) + " [" + name + "]",
-                        bB.TOAST_WARNING).show();
+                        ToastUtil.TOAST_WARNING).show();
                 return null;
             }
         }
@@ -979,7 +979,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
         }
 
         if (!validFontPicked || fontUri == null) {
-            bB.b(this, Helper.getResString(R.string.design_manager_message_no_font_selected), Toast.LENGTH_LONG).show();
+            ToastUtil.b(this, Helper.getResString(R.string.design_manager_message_no_font_selected), Toast.LENGTH_LONG).show();
             return;
         }
 
@@ -1016,7 +1016,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
         int message = editing
                 ? R.string.design_manager_message_edit_complete
                 : R.string.design_manager_message_add_complete;
-        bB.a(this, getString(message), bB.TOAST_NORMAL).show();
+        ToastUtil.a(this, getString(message), ToastUtil.TOAST_NORMAL).show();
     }
 
     @SuppressWarnings("ConstantConditions")
@@ -1024,11 +1024,11 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
         if (e instanceof yy) {
             switch (e.getMessage()) {
                 case "duplicate_name" ->
-                        bB.b(this, getString(R.string.collection_duplicated_name), Toast.LENGTH_LONG).show();
+                        ToastUtil.b(this, getString(R.string.collection_duplicated_name), Toast.LENGTH_LONG).show();
                 case "file_no_exist" ->
-                        bB.b(this, getString(R.string.collection_no_exist_file), Toast.LENGTH_LONG).show();
+                        ToastUtil.b(this, getString(R.string.collection_no_exist_file), Toast.LENGTH_LONG).show();
                 case "fail_to_copy" ->
-                        bB.b(this, getString(R.string.collection_failed_to_copy), Toast.LENGTH_LONG).show();
+                        ToastUtil.b(this, getString(R.string.collection_failed_to_copy), Toast.LENGTH_LONG).show();
             }
             return true;
         }
@@ -1045,13 +1045,13 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
      * {@code a.a.a.Op} path re-encodes new images to PNG through a bitmap
      * transform that cannot read vector files. Rasters keep the legacy path.
      */
-    private void addImagesToCollection(ProjectResourceBean image) throws By {
+    private void addImagesToCollection(ProjectResourceBean image) throws CompileException {
         ArrayList<ProjectResourceBean> items = new ArrayList<>();
         items.add(image);
         addImagesToCollection(items);
     }
 
-    private void addImagesToCollection(ArrayList<ProjectResourceBean> items) throws By {
+    private void addImagesToCollection(ArrayList<ProjectResourceBean> items) throws CompileException {
         ArrayList<ProjectResourceBean> svgItems = new ArrayList<>();
         ArrayList<ProjectResourceBean> rasterItems = new ArrayList<>();
         for (ProjectResourceBean item : items) {
@@ -1073,11 +1073,11 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
             for (ProjectResourceBean item : svgItems) {
                 for (CollectionBean existing : op.e) {
                     if (existing.name.equals(item.resName)) {
-                        throw new By(getString(R.string.collection_duplicated_name) + "[" + item.resName + "]");
+                        throw new CompileException(getString(R.string.collection_duplicated_name) + "[" + item.resName + "]");
                     }
                 }
                 if (!new File(item.resFullName).exists()) {
-                    throw new By(getString(R.string.collection_no_exist_file));
+                    throw new CompileException(getString(R.string.collection_no_exist_file));
                 }
             }
             op.c.f(op.b);
@@ -1136,7 +1136,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
         return name + "." + ext;
     }
 
-    private static class ImageSaveAsyncTask extends MA {
+    private static class ImageSaveAsyncTask extends BaseAsyncTask {
         private final WeakReference<AddResourceActivity> activityRef;
         private final String imageName;
         private final int rotation;
@@ -1190,7 +1190,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
 
         @Override
         @SuppressWarnings("ConstantValue")
-        public void b() throws By {
+        public void b() throws CompileException {
             AddResourceActivity activity = this.activityRef.get();
             if (activity == null) return;
             ImagePreviewController preview = activity.imagePreviewController;
@@ -1221,7 +1221,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
                             String itemImageName = itemImageName(i);
                             String filePath = HB.a(activity.getApplicationContext(), uri);
                             if (filePath == null) {
-                                throw new By("Unable to read selected image");
+                                throw new CompileException("Unable to read selected image");
                             }
                             ProjectResourceBean image = new ProjectResourceBean(
                                     ProjectResourceBean.PROJECT_RES_TYPE_FILE, itemImageName, filePath);
@@ -1305,10 +1305,10 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
                     if (dupList != null && !dupList.isEmpty()) {
                         message += "[" + String.join(", ", dupList) + "]";
                     }
-                    throw new By(message);
+                    throw new CompileException(message);
                 }
                 e.printStackTrace();
-                throw new By(e.getMessage());
+                throw new CompileException(e.getMessage());
             }
         }
 

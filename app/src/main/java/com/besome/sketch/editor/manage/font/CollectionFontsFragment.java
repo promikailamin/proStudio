@@ -23,8 +23,8 @@ import java.io.File;
 import java.util.ArrayList;
 
 import a.a.a.Np;
-import a.a.a.oB;
-import a.a.a.qA;
+import a.a.a.FileHelper;
+import a.a.a.BaseFragment;
 import a.a.a.wq;
 
 import mod.hey.studios.util.Helper;
@@ -33,7 +33,7 @@ import pro.sketchware.databinding.FrManageFontListBinding;
 import pro.sketchware.databinding.ManageFontBinding;
 import pro.sketchware.databinding.ManageFontListItemBinding;
 
-public class CollectionFontsFragment extends qA {
+public class CollectionFontsFragment extends BaseFragment {
 
     public String sc_id;
     public fontAdapter adapter;
@@ -140,7 +140,7 @@ public class CollectionFontsFragment extends qA {
     public void onActivityCreated(Bundle bundle) {
         super.onActivityCreated(bundle);
 
-        new oB().f(dirPath);
+        new FileHelper().f(dirPath);
 
         if (bundle == null) {
             sc_id = requireActivity().getIntent().getStringExtra("sc_id");

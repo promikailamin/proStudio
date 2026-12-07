@@ -16,7 +16,7 @@ import com.google.android.material.card.MaterialCardView;
 
 import a.a.a.Rs;
 import a.a.a.Ts;
-import a.a.a.wB;
+import a.a.a.ViewUtil;
 import pro.sketchware.R;
 import pro.sketchware.databinding.PaletteBlockBinding;
 
@@ -39,7 +39,7 @@ public class PaletteBlock extends LinearLayout {
     private void initialize(Context context) {
         this.context = context;
         binding = PaletteBlockBinding.inflate(LayoutInflater.from(context), this, true);
-        f = wB.a(context, 1.0F);
+        f = ViewUtil.a(context, 1.0F);
     }
 
     public Ts a(String var1, String var2, String var3) {

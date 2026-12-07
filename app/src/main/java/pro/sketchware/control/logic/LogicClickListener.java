@@ -29,7 +29,7 @@ import java.util.List;
 import java.util.function.Function;
 
 import a.a.a.ZB;
-import a.a.a.bB;
+import a.a.a.ToastUtil;
 import a.a.a.eC;
 import a.a.a.jC;
 import a.a.a.uq;
@@ -387,7 +387,7 @@ public class LogicClickListener implements View.OnClickListener {
                     if (item.type == Item.TYPE_ITEM && isChecked) {
                         if (isInUseChecker.apply(item.text)) {
                             //noinspection ConstantConditions Item#inUseMessage can't be null if Item#type is Item#TYPE_ITEM
-                            SketchwareUtil.toastError(Helper.getResString(item.inUseMessage), bB.TOAST_WARNING);
+                            SketchwareUtil.toastError(Helper.getResString(item.inUseMessage), ToastUtil.TOAST_WARNING);
                             checkBoxHolder.checkBox.performClick();
                         }
                     }

@@ -15,7 +15,7 @@ import com.besome.sketch.lib.base.BaseAppCompatActivity;
 
 import java.lang.ref.WeakReference;
 
-import a.a.a.MA;
+import a.a.a.BaseAsyncTask;
 import a.a.a.Qp;
 import a.a.a.UiUtils;
 import pro.sketchware.R;
@@ -109,7 +109,7 @@ public class ManageSoundActivity extends BaseAppCompatActivity implements ViewPa
         }
     }
 
-    private static class SaveAsyncTask extends MA {
+    private static class SaveAsyncTask extends BaseAsyncTask {
         private final WeakReference<ManageSoundActivity> activityWeakReference;
 
         public SaveAsyncTask(ManageSoundActivity activity) {

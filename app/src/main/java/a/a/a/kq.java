@@ -180,7 +180,7 @@ public class kq {
             case "varMap" -> "Map";
             case "varStr" -> "String";
             case "searchview" -> "SearchView";
-            case "firebase" -> "Firebase DB";
+            case "firebase" -> "Firebase SharedPrefsStore";
             case "bottomnavigation" -> "BottomNavigation";
             case "calendarview" -> "CalendarView";
             case "speechtotext" -> "SpeechToText";

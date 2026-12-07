@@ -13,9 +13,9 @@ import com.besome.sketch.lib.ui.PropertyTwoLineItem;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import a.a.a.DeviceUtils;
-import a.a.a.bB;
+import a.a.a.ToastUtil;
 import a.a.a.UiUtils;
-import a.a.a.wB;
+import a.a.a.ViewUtil;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
 import pro.sketchware.databinding.ProgramInfoBinding;
@@ -81,7 +81,7 @@ public class ProgramInfoActivity extends BaseAppCompatActivity {
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
         dialog.setTitle(R.string.common_word_reset);
         dialog.setIcon(R.drawable.rollback_96);
-        View rootView = wB.a(this, R.layout.all_init_popup);
+        View rootView = ViewUtil.a(this, R.layout.all_init_popup);
         RadioGroup radioGroup = rootView.findViewById(R.id.rg_type);
         ((RadioButton) rootView.findViewById(R.id.rb_all)).setText(Helper.getResString(R.string.program_information_reset_system_title_all_settings_data));
         ((RadioButton) rootView.findViewById(R.id.rb_only_config)).setText(Helper.getResString(R.string.program_information_reset_system_title_all_settings));
@@ -108,7 +108,7 @@ public class ProgramInfoActivity extends BaseAppCompatActivity {
                     case ITEM_SYSTEM_INFORMATION -> toSystemInfoActivity();
                     case ITEM_OPEN_SOURCE_LICENSES -> {
                         if (!DeviceUtils.h(getApplicationContext())) {
-                            bB.a(getApplicationContext(), Helper.getResString(R.string.common_message_check_network), bB.TOAST_NORMAL).show();
+                            ToastUtil.a(getApplicationContext(), Helper.getResString(R.string.common_message_check_network), ToastUtil.TOAST_NORMAL).show();
                         } else {
                             toLicenseActivity();
                         }

@@ -18,7 +18,7 @@ import com.besome.sketch.lib.base.BaseAppCompatActivity;
 
 import java.lang.ref.WeakReference;
 
-import a.a.a.MA;
+import a.a.a.BaseAsyncTask;
 import a.a.a.Op;
 import a.a.a.UiUtils;
 import pro.sketchware.R;
@@ -131,7 +131,7 @@ public class ManageImageActivity extends BaseAppCompatActivity implements ViewPa
         }
     }
 
-    private static class SaveImagesAsyncTask extends MA {
+    private static class SaveImagesAsyncTask extends BaseAsyncTask {
         private final WeakReference<ManageImageActivity> activity;
 
         public SaveImagesAsyncTask(ManageImageActivity activity) {

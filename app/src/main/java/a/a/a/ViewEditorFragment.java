@@ -35,7 +35,7 @@ import pro.sketchware.R;
 import pro.sketchware.utility.SketchwareUtil;
 import pro.sketchware.widgets.WidgetsCreatorManager;
 
-public class ViewEditorFragment extends qA {
+public class ViewEditorFragment extends BaseFragment {
 
     public ViewEditor viewEditor;
     private ProjectFileBean projectFileBean;
@@ -367,7 +367,7 @@ public class ViewEditorFragment extends qA {
 
         if (hidePropertyViewAnimator == null) {
             if (getActivity() == null) return;
-            hidePropertyViewAnimator = ObjectAnimator.ofFloat(viewProperty, View.TRANSLATION_Y, wB.a(requireActivity(), (float) viewProperty.getHeight()));
+            hidePropertyViewAnimator = ObjectAnimator.ofFloat(viewProperty, View.TRANSLATION_Y, ViewUtil.a(requireActivity(), (float) viewProperty.getHeight()));
             hidePropertyViewAnimator.setDuration(300L);
             hidePropertyViewAnimator.setInterpolator(new DecelerateInterpolator());
         }
