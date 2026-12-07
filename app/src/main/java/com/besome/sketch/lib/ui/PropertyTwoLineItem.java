@@ -6,7 +6,7 @@ import android.widget.RelativeLayout;
 import android.widget.TextView;
 
 import a.a.a.ViewUtil;
-import pro.sketchware.R;
+import pro.studio.R;
 
 public class PropertyTwoLineItem extends RelativeLayout {
     private int key = -1;

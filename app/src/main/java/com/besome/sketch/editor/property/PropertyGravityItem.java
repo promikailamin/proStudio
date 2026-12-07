@@ -16,9 +16,9 @@ import a.a.a.PropertyValueChangeListener;
 import a.a.a.UiUtils;
 import a.a.a.BlockPropertyConstants;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.PropertyPopupSelectorGravityBinding;
-import pro.sketchware.databinding.PropertySelectorItemBinding;
+import pro.studio.R;
+import pro.studio.databinding.PropertyPopupSelectorGravityBinding;
+import pro.studio.databinding.PropertySelectorItemBinding;
 
 @SuppressLint("ViewConstructor")
 public class PropertyGravityItem extends RelativeLayout implements View.OnClickListener {

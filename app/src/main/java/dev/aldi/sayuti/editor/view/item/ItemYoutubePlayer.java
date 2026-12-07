@@ -13,7 +13,7 @@ import com.besome.sketch.beans.ViewBean;
 import com.besome.sketch.editor.view.ItemView;
 
 import a.a.a.ViewUtil;
-import pro.sketchware.R;
+import pro.studio.R;
 
 public class ItemYoutubePlayer extends LinearLayout implements ItemView {
 

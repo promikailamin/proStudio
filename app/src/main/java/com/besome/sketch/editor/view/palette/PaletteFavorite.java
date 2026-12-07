@@ -12,7 +12,7 @@ import java.util.ArrayList;
 
 import a.a.a.CollectionWidgetIcon;
 import a.a.a.ViewUtil;
-import pro.sketchware.R;
+import pro.studio.R;
 
 public class PaletteFavorite extends LinearLayout {
     private LinearLayout collectionWidgets;

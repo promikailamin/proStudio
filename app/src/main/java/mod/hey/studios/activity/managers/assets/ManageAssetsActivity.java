@@ -39,14 +39,14 @@ import dev.pranav.filepicker.FilePickerOptions;
 import dev.pranav.filepicker.SelectionMode;
 import mod.hey.studios.code.SrcCodeEditor;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.DialogCreateNewFileLayoutBinding;
-import pro.sketchware.databinding.DialogInputLayoutBinding;
-import pro.sketchware.databinding.ManageFileBinding;
-import pro.sketchware.databinding.ManageJavaItemHsBinding;
-import pro.sketchware.utility.FilePathUtil;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.studio.R;
+import pro.studio.databinding.DialogCreateNewFileLayoutBinding;
+import pro.studio.databinding.DialogInputLayoutBinding;
+import pro.studio.databinding.ManageFileBinding;
+import pro.studio.databinding.ManageJavaItemHsBinding;
+import pro.studio.utility.FilePathUtil;
+import pro.studio.utility.FileUtil;
+import pro.studio.utility.ProStudioUtil;
 
 public class ManageAssetsActivity extends BaseAppCompatActivity {
 
@@ -136,7 +136,7 @@ public class ManageAssetsActivity extends BaseAppCompatActivity {
                 String editable = Helper.getText(inputText).trim();
 
                 if (editable.isEmpty()) {
-                    SketchwareUtil.toastError(Helper.getResString(R.string.manage_assets_invalid_name));
+                    ProStudioUtil.toastError(Helper.getResString(R.string.manage_assets_invalid_name));
                     return;
                 }
 
@@ -146,12 +146,12 @@ public class ManageAssetsActivity extends BaseAppCompatActivity {
                 } else if (checkedChipId == R.id.chip_folder) {
                     FileUtil.makeDir(new File(current_path, editable).getAbsolutePath());
                 } else {
-                    SketchwareUtil.toast(Helper.getResString(R.string.manage_assets_select_file_type));
+                    ProStudioUtil.toast(Helper.getResString(R.string.manage_assets_select_file_type));
                     return;
                 }
 
                 refresh();
-                SketchwareUtil.toast(Helper.getResString(R.string.manage_assets_file_created_successfully));
+                ProStudioUtil.toast(Helper.getResString(R.string.manage_assets_file_created_successfully));
                 dialogInterface.dismiss();
             });
         });
@@ -181,7 +181,7 @@ public class ManageAssetsActivity extends BaseAppCompatActivity {
                         try {
                             FileUtil.copyDirectory(file, new File(current_path, file.getName()));
                         } catch (IOException e) {
-                            runOnUiThread(() -> SketchwareUtil.toastError(Helper.getResString(R.string.manage_assets_import_file_failed, e.getMessage())));
+                            runOnUiThread(() -> ProStudioUtil.toastError(Helper.getResString(R.string.manage_assets_import_file_failed, e.getMessage())));
                         }
                     }
                     runOnUiThread(ManageAssetsActivity.this::refresh);
@@ -206,7 +206,7 @@ public class ManageAssetsActivity extends BaseAppCompatActivity {
                     if (!Helper.getText(inputText).isEmpty()) {
                         FileUtil.renameFile(assetsAdapter.getItem(position), new File(current_path, Helper.getText(inputText)).getAbsolutePath());
                         refresh();
-                        SketchwareUtil.toast(Helper.getResString(R.string.common_word_renamed_successfully));
+                        ProStudioUtil.toast(Helper.getResString(R.string.common_word_renamed_successfully));
                     }
                     dialogInterface.dismiss();
                 })
@@ -227,7 +227,7 @@ public class ManageAssetsActivity extends BaseAppCompatActivity {
                 .setPositiveButton(R.string.common_word_delete, (dialog, which) -> {
                     FileUtil.deleteFile(assetsAdapter.getItem(position));
                     refresh();
-                    SketchwareUtil.toast(Helper.getResString(R.string.common_word_deleted_successfully));
+                    ProStudioUtil.toast(Helper.getResString(R.string.common_word_deleted_successfully));
                 })
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .create()

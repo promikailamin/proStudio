@@ -15,10 +15,10 @@ import a.a.a.BuiltInLibraryInfo;
 import a.a.a.ZipUtils;
 import a.a.a.ProjectBuilder;
 import a.a.a.FileHelper;
-import pro.sketchware.SketchApplication;
+import pro.studio.ProStudioApplication;
 
 public class BuiltInLibraries {
-    public static final File EXTRACTED_COMPILE_ASSETS_PATH = new File(SketchApplication.getContext().getFilesDir(), "libs");
+    public static final File EXTRACTED_COMPILE_ASSETS_PATH = new File(ProStudioApplication.getContext().getFilesDir(), "libs");
     public static final File EXTRACTED_BUILT_IN_LIBRARIES_PATH = new File(EXTRACTED_COMPILE_ASSETS_PATH, "libs");
     public static final File EXTRACTED_BUILT_IN_LIBRARY_DEX_FILES_PATH = new File(EXTRACTED_COMPILE_ASSETS_PATH, "dexs");
 

@@ -35,7 +35,7 @@ import a.a.a.UiUtils;
 import a.a.a.EventRegistry;
 import mod.hey.studios.project.ProjectSettings;
 import mod.pranav.viewbinding.ViewBindingBuilder;
-import pro.sketchware.R;
+import pro.studio.R;
 
 public class ViewPropertyItems extends LinearLayout implements PropertyValueChangeListener, View.OnClickListener {
     private final boolean b = false;

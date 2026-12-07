@@ -52,12 +52,12 @@ import a.a.a.wq;
 import a.a.a.CollectionException;
 import mod.hey.studios.util.Helper;
 import mod.jbk.util.LogUtil;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ManageResourceAddBinding;
-import pro.sketchware.lib.validator.FontNameValidator;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.FilePathUtil;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.studio.R;
+import pro.studio.databinding.ManageResourceAddBinding;
+import pro.studio.lib.validator.FontNameValidator;
+import pro.studio.utility.FileUtil;
+import pro.studio.utility.FilePathUtil;
+import pro.studio.utility.ProStudioUtil;
 
 /**
  * Unified dialog activity for adding or editing a project resource (Image, Sound, or Font).
@@ -817,19 +817,19 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
         final int currentGeneration = ++fontPickGeneration;
         validFontPicked = false;
         String filenameExtension = FileUtil.getFileExtension(
-                SketchwareUtil.getSafDocumentDisplayName(intentData).orElse(".ttf"));
-        SketchwareUtil.copySafDocumentToTempFile(intentData, this, filenameExtension, tempFontFile -> {
+                ProStudioUtil.getSafDocumentDisplayName(intentData).orElse(".ttf"));
+        ProStudioUtil.copySafDocumentToTempFile(intentData, this, filenameExtension, tempFontFile -> {
             if (currentGeneration != fontPickGeneration) {
                 return;
             }
             fontUri = Uri.fromFile(tempFontFile);
             if (!fontPreviewController.loadFont(tempFontFile, false)) {
                 validFontPicked = false;
-                SketchwareUtil.toastError("Warning: Font doesn't seem to be valid");
+                ProStudioUtil.toastError("Warning: Font doesn't seem to be valid");
                 return;
             }
             validFontPicked = true;
-            String extractedFontName = SketchwareUtil.getSafDocumentDisplayName(intentData)
+            String extractedFontName = ProStudioUtil.getSafDocumentDisplayName(intentData)
                     .orElse("invalid.ttf")
                     .toLowerCase(Locale.ROOT);
             int dotIndex = extractedFontName.lastIndexOf(".");
@@ -845,7 +845,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
             }
             validFontPicked = false;
             fontPreviewController.hidePreview();
-            SketchwareUtil.toast("Couldn't read picked font: " + e.getMessage());
+            ProStudioUtil.toast("Couldn't read picked font: " + e.getMessage());
             LogUtil.e("AddResourceActivity", "Failed to read picked font", e);
         }));
     }
@@ -927,7 +927,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
         String soundName = Helper.getText(binding.edInput);
         String ext = FileUtil.getFileExtension(getFilenameOfPickedFile(soundUri));
 
-        SketchwareUtil.copySafDocumentToTempFile(soundUri, this, ext, tempFile -> {
+        ProStudioUtil.copySafDocumentToTempFile(soundUri, this, ext, tempFile -> {
             String soundFilePath = tempFile.getAbsolutePath();
             ProjectResourceBean resourceBean = new ProjectResourceBean(
                     ProjectResourceBean.PROJECT_RES_TYPE_FILE, soundName, soundFilePath);
@@ -954,7 +954,7 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
             }
             finish();
         }, e -> {
-            SketchwareUtil.toastError("Error while loading sound: " + e.getMessage());
+            ProStudioUtil.toastError("Error while loading sound: " + e.getMessage());
             LogUtil.e("AddResourceActivity", "Failed to load sound", e);
         });
     }
@@ -1125,13 +1125,13 @@ public class AddResourceActivity extends BaseDialogActivity implements View.OnCl
     }
 
     private String getFilenameOfPickedFile(Uri input) {
-        Optional<String> displayName = SketchwareUtil.getSafDocumentDisplayName(input);
+        Optional<String> displayName = ProStudioUtil.getSafDocumentDisplayName(input);
         if (!displayName.isPresent()) return "Unknown filename";
         String name = displayName.get();
         if (name.contains(".")) {
             return name;
         }
-        Optional<String> mimeType = SketchwareUtil.doSingleStringContentQuery(input, MediaStore.MediaColumns.MIME_TYPE);
+        Optional<String> mimeType = ProStudioUtil.doSingleStringContentQuery(input, MediaStore.MediaColumns.MIME_TYPE);
         String ext = mimeType.map(s -> s.split("/")[1]).orElse("");
         return name + "." + ext;
     }

@@ -34,12 +34,12 @@ import a.a.a.UiUtils;
 import a.a.a.ViewUtil;
 import mod.bobur.VectorDrawableLoader;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ImagePickerItemBinding;
-import pro.sketchware.databinding.PropertyResourceItemBinding;
-import pro.sketchware.databinding.SearchWithRecyclerViewBinding;
-import pro.sketchware.utility.FilePathUtil;
-import pro.sketchware.utility.SvgUtils;
+import pro.studio.R;
+import pro.studio.databinding.ImagePickerItemBinding;
+import pro.studio.databinding.PropertyResourceItemBinding;
+import pro.studio.databinding.SearchWithRecyclerViewBinding;
+import pro.studio.utility.FilePathUtil;
+import pro.studio.utility.SvgUtils;
 
 public class PropertyResourceItem extends RelativeLayout implements View.OnClickListener {
 

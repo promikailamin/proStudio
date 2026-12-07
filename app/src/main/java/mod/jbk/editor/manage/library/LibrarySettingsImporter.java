@@ -36,7 +36,7 @@ import a.a.a.UiUtils;
 import a.a.a.ViewUtil;
 import a.a.a.wq;
 import a.a.a.MapUtils;
-import pro.sketchware.R;
+import pro.studio.R;
 
 public class LibrarySettingsImporter {
     private static final ProjectComparator PROJECT_COMPARATOR = new ProjectComparator();

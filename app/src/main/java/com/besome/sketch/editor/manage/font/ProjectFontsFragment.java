@@ -31,12 +31,12 @@ import a.a.a.FileHelper;
 import a.a.a.BaseFragment;
 
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.FrManageFontListBinding;
-import pro.sketchware.databinding.ManageFontBinding;
-import pro.sketchware.databinding.ManageFontListItemBinding;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.studio.R;
+import pro.studio.databinding.FrManageFontListBinding;
+import pro.studio.databinding.ManageFontBinding;
+import pro.studio.databinding.ManageFontListItemBinding;
+import pro.studio.utility.FileUtil;
+import pro.studio.utility.ProStudioUtil;
 
 public class ProjectFontsFragment extends BaseFragment {
 
@@ -62,7 +62,7 @@ public class ProjectFontsFragment extends BaseFragment {
                         if (getActivity() instanceof ManageFontActivity) {
                             ((ManageFontActivity) getActivity()).collectionFontsFragment.loadProjectResources();
                         }
-                        SketchwareUtil.toast(Helper.getResString(R.string.design_manager_message_add_complete));
+                        ProStudioUtil.toast(Helper.getResString(R.string.design_manager_message_add_complete));
                     }
                 }
             });
@@ -109,9 +109,9 @@ public class ProjectFontsFragment extends BaseFragment {
             String unavailableMessage = Helper.getResString(R.string.common_message_name_unavailable);
             String unavailableList = String.join(", ", unavailableResourceNames);
             String message = unavailableMessage + "\n[" + unavailableList + "]";
-            SketchwareUtil.toast(message);
+            ProStudioUtil.toast(message);
         } else {
-            SketchwareUtil.toast(Helper.getResString(R.string.design_manager_message_import_complete));
+            ProStudioUtil.toast(Helper.getResString(R.string.design_manager_message_import_complete));
             projectResourceBeans.addAll(newResourceBeans);
             adapter.notifyDataSetChanged();
         }
@@ -263,7 +263,7 @@ public class ProjectFontsFragment extends BaseFragment {
 
                 setSelectingMode(false);
                 toggleEmptyStateVisibility();
-                SketchwareUtil.toast(Helper.getResString(R.string.common_message_complete_delete));
+                ProStudioUtil.toast(Helper.getResString(R.string.common_message_complete_delete));
                 ((ManageFontActivity) requireActivity()).changeFabState(true);
             }
         });

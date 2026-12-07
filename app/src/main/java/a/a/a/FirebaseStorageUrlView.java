@@ -5,8 +5,8 @@ import android.widget.LinearLayout;
 import com.besome.sketch.beans.ProjectLibraryBean;
 import com.besome.sketch.editor.manage.library.firebase.FirebaseActivity;
 
-import pro.sketchware.R;
-import pro.sketchware.databinding.ManageLibraryFirebaseStorageUrlSettingsBinding;
+import pro.studio.R;
+import pro.studio.databinding.ManageLibraryFirebaseStorageUrlSettingsBinding;
 
 public class FirebaseStorageUrlView extends LinearLayout implements FirebaseStepView {
 
@@ -44,7 +44,7 @@ public class FirebaseStorageUrlView extends LinearLayout implements FirebaseStep
     //todo: Update docs url
     @Override
     public String getDocUrl() {
-        return "https://docs.sketchware.io/docs/firebase-storage.html";
+        return "https://docs.prostudio.io/docs/firebase-storage.html";
     }
 
     @Override

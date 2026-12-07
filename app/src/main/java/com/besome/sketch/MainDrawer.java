@@ -25,13 +25,13 @@ import a.a.a.UiUtils;
 import dev.chrisbanes.insetter.Insetter;
 import dev.chrisbanes.insetter.Side;
 import mod.hilal.saif.activities.tools.AppSettings;
-import pro.sketchware.R;
-import pro.sketchware.activities.about.AboutActivity;
-import pro.sketchware.activities.main.activities.MainActivity;
-import pro.sketchware.utility.UI;
+import pro.studio.R;
+import pro.studio.activities.about.AboutActivity;
+import pro.studio.activities.main.activities.MainActivity;
+import pro.studio.utility.UI;
 
 public class MainDrawer extends NavigationView {
-    private static final int DEF_STYLE_RES = R.style.Widget_SketchwarePro_NavigationView_Main;
+    private static final int DEF_STYLE_RES = R.style.Widget_ProStudio_NavigationView_Main;
 
     public MainDrawer(@NonNull Context context) {
         this(context, null);

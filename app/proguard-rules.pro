@@ -47,14 +47,14 @@
 -keep class **.BuildConfig { *; }
 
 # ----------------------------------------------------------------------------
-# 5. Sketchware Data Beans, Models & Core Packages
+# 5. proStudio Data Beans, Models & Core Packages
 # ----------------------------------------------------------------------------
 -keep class com.besome.sketch.beans.** { *; }
 -keep class mod.** { *; }
 -keep class dev.aldi.sayuti.** { *; }
 -keep class a.a.a.** { *; }
--keep class next.sketchware.** { *; }
--keep class pro.sketchware.** { *; }
+-keep class next.prostudio.** { *; }
+-keep class pro.studio.** { *; }
 
 # ----------------------------------------------------------------------------
 # 6. Gson & JSON Serialization Models, Parcelable & Serializable

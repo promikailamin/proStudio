@@ -122,24 +122,24 @@ import mod.jbk.editor.manage.MoreblockImporter;
 import mod.jbk.util.BlockUtil;
 import mod.jbk.util.LogUtil;
 import mod.pranav.viewbinding.ViewBindingBuilder;
-import pro.sketchware.R;
-import pro.sketchware.activities.editor.view.CodeViewerActivity;
-import pro.sketchware.activities.resourceseditor.ResourcesEditorActivity;
-import pro.sketchware.databinding.ImagePickerItemBinding;
-import pro.sketchware.databinding.LogicEditorBinding;
-import pro.sketchware.databinding.LogicPopupAddListBinding;
-import pro.sketchware.databinding.LogicPopupAddVariableBinding;
-import pro.sketchware.databinding.PaletteBlockBinding;
-import pro.sketchware.databinding.PropertyPopupInputIntentDataBinding;
-import pro.sketchware.databinding.PropertyPopupInputTextBinding;
-import pro.sketchware.databinding.PropertyPopupSaveToFavoriteBinding;
-import pro.sketchware.databinding.PropertyPopupSelectorColorBinding;
-import pro.sketchware.databinding.PropertyPopupSelectorSingleBinding;
-import pro.sketchware.databinding.SearchWithRecyclerViewBinding;
-import pro.sketchware.lib.base.BaseTextWatcher;
-import pro.sketchware.menu.ExtraMenuBean;
-import pro.sketchware.utility.FilePathUtil;
-import pro.sketchware.utility.SvgUtils;
+import pro.studio.R;
+import pro.studio.activities.editor.view.CodeViewerActivity;
+import pro.studio.activities.resourceseditor.ResourcesEditorActivity;
+import pro.studio.databinding.ImagePickerItemBinding;
+import pro.studio.databinding.LogicEditorBinding;
+import pro.studio.databinding.LogicPopupAddListBinding;
+import pro.studio.databinding.LogicPopupAddVariableBinding;
+import pro.studio.databinding.PaletteBlockBinding;
+import pro.studio.databinding.PropertyPopupInputIntentDataBinding;
+import pro.studio.databinding.PropertyPopupInputTextBinding;
+import pro.studio.databinding.PropertyPopupSaveToFavoriteBinding;
+import pro.studio.databinding.PropertyPopupSelectorColorBinding;
+import pro.studio.databinding.PropertyPopupSelectorSingleBinding;
+import pro.studio.databinding.SearchWithRecyclerViewBinding;
+import pro.studio.lib.base.BaseTextWatcher;
+import pro.studio.menu.ExtraMenuBean;
+import pro.studio.utility.FilePathUtil;
+import pro.studio.utility.SvgUtils;
 
 @SuppressLint({"ClickableViewAccessibility", "RtlHardcoded", "SetTextI18n", "DefaultLocale"})
 public class LogicEditorActivity extends BaseAppCompatActivity implements View.OnClickListener, BlockCategorySelectListener, View.OnTouchListener, MoreblockImporterDialog.CallBack {
@@ -1068,7 +1068,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
                                         case "resource_bg":
                                         case "resource":
                                             for (String str : DataManagerProvider.d(scId).m()) {
-                                                // Like this in vanilla Sketchware. Don't ask me why.
+                                                // Like this in vanilla proStudio. Don't ask me why.
                                                 //noinspection StatementWithEmptyBody
                                                 if (parameter.equals(str)) {
                                                 }
@@ -1077,7 +1077,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
 
                                         case "activity":
                                             for (String str : DataManagerProvider.b(scId).d()) {
-                                                // Like this in vanilla Sketchware. Don't ask me why.
+                                                // Like this in vanilla proStudio. Don't ask me why.
                                                 //noinspection StatementWithEmptyBody
                                                 if (parameter.equals(str.substring(str.indexOf(".java")))) {
                                                 }
@@ -1086,7 +1086,7 @@ public class LogicEditorActivity extends BaseAppCompatActivity implements View.O
 
                                         case "sound":
                                             for (String str : DataManagerProvider.d(scId).p()) {
-                                                // Like this in vanilla Sketchware. Don't ask me why.
+                                                // Like this in vanilla proStudio. Don't ask me why.
                                                 //noinspection StatementWithEmptyBody
                                                 if (parameter.equals(str)) {
                                                 }

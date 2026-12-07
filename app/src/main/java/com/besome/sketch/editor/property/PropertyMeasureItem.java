@@ -14,10 +14,10 @@ import a.a.a.PropertyValueChangeListener;
 import a.a.a.UiUtils;
 import a.a.a.BlockPropertyConstants;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.PropertyPopupMeasurementBinding;
-import pro.sketchware.databinding.PropertySelectorItemBinding;
-import pro.sketchware.lib.validator.MinMaxInputValidator;
+import pro.studio.R;
+import pro.studio.databinding.PropertyPopupMeasurementBinding;
+import pro.studio.databinding.PropertySelectorItemBinding;
+import pro.studio.lib.validator.MinMaxInputValidator;
 
 @SuppressLint("ViewConstructor")
 public class PropertyMeasureItem extends RelativeLayout implements View.OnClickListener {

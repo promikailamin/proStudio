@@ -9,7 +9,7 @@ import androidx.core.content.ContextCompat;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
-import pro.sketchware.R;
+import pro.studio.R;
 
 public abstract class BaseProjectsFragment extends BaseFragment {
 

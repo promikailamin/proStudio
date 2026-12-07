@@ -44,11 +44,11 @@ import a.a.a.UiUtils;
 import a.a.a.ViewUtil;
 import mod.hey.studios.project.ProjectSettings;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.PropertyGridItemBinding;
-import pro.sketchware.databinding.PropertyGroupItemBinding;
-import pro.sketchware.databinding.PropertyPopupSaveToFavoriteBinding;
-import pro.sketchware.databinding.ViewPropertyBinding;
+import pro.studio.R;
+import pro.studio.databinding.PropertyGridItemBinding;
+import pro.studio.databinding.PropertyGroupItemBinding;
+import pro.studio.databinding.PropertyPopupSaveToFavoriteBinding;
+import pro.studio.databinding.ViewPropertyBinding;
 
 public class ViewProperty extends LinearLayout implements PropertyValueChangeListener {
 

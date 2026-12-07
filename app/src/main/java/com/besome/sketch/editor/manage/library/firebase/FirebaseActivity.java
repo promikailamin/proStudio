@@ -30,8 +30,8 @@ import a.a.a.UiUtils;
 import a.a.a.FirebaseStorageUrlView;
 import a.a.a.FirebaseStepView;
 import mod.jbk.editor.manage.library.LibrarySettingsImporter;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ManageLibraryFirebaseBinding;
+import pro.studio.R;
+import pro.studio.databinding.ManageLibraryFirebaseBinding;
 
 public class FirebaseActivity extends BaseAppCompatActivity implements View.OnClickListener {
     public ManageLibraryFirebaseBinding binding;

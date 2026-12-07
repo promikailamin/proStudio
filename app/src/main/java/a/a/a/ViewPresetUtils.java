@@ -6,7 +6,7 @@ import com.besome.sketch.beans.ViewBean;
 
 import java.util.ArrayList;
 
-import pro.sketchware.R;
+import pro.studio.R;
 
 public class ViewPresetUtils {
 

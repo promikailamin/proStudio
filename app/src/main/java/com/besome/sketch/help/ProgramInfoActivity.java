@@ -17,8 +17,8 @@ import a.a.a.ToastUtil;
 import a.a.a.UiUtils;
 import a.a.a.ViewUtil;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ProgramInfoBinding;
+import pro.studio.R;
+import pro.studio.databinding.ProgramInfoBinding;
 
 public class ProgramInfoActivity extends BaseAppCompatActivity {
 

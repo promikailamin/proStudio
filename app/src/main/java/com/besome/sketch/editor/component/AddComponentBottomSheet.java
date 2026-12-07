@@ -22,11 +22,11 @@ import java.util.ArrayList;
 
 import mod.hey.studios.util.Helper;
 import mod.hilal.saif.components.ComponentsHandler;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ComponentAddItemBinding;
-import pro.sketchware.databinding.LogicAddComponentBinding;
-import pro.sketchware.dialogs.InnerAddComponentBottomSheet;
-import pro.sketchware.utility.AnalyticsHelper;
+import pro.studio.R;
+import pro.studio.databinding.ComponentAddItemBinding;
+import pro.studio.databinding.LogicAddComponentBinding;
+import pro.studio.dialogs.InnerAddComponentBottomSheet;
+import pro.studio.utility.AnalyticsHelper;
 
 public class AddComponentBottomSheet extends BottomSheetDialogFragment {
     private String sc_id;

@@ -8,7 +8,7 @@ import com.besome.sketch.lib.base.BaseAppCompatActivity;
 
 import a.a.a.FileHelper;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.databinding.ActivityOssLibrariesBinding;
+import pro.studio.databinding.ActivityOssLibrariesBinding;
 
 public class LicenseActivity extends BaseAppCompatActivity {
 

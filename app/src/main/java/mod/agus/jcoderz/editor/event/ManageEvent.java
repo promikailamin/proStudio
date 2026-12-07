@@ -5,8 +5,8 @@ import java.util.ArrayList;
 import a.a.a.Gx;
 import a.a.a.ComponentCodeGenerator;
 import mod.hilal.saif.events.EventsHandler;
-import pro.sketchware.R;
-import pro.sketchware.blocks.generator.components.analyzers.BlockReturnAnalyzer;
+import pro.studio.R;
+import pro.studio.blocks.generator.components.analyzers.BlockReturnAnalyzer;
 
 public class ManageEvent {
 

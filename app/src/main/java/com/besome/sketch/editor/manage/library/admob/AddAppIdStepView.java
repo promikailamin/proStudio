@@ -15,9 +15,9 @@ import a.a.a.AdMobStepView;
 import a.a.a.ToastUtil;
 import a.a.a.ViewAnimationUtils;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ManageLibraryAdmobAppIdBinding;
-import pro.sketchware.databinding.ManageLibrarySettingAdmobAppIdAddBinding;
+import pro.studio.R;
+import pro.studio.databinding.ManageLibraryAdmobAppIdBinding;
+import pro.studio.databinding.ManageLibrarySettingAdmobAppIdAddBinding;
 
 public class AddAppIdStepView extends LinearLayout implements AdMobStepView, View.OnClickListener {
     private ManageLibraryAdmobAppIdBinding binding;

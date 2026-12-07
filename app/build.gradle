@@ -16,9 +16,9 @@ android {
     }.standardOutput.asText.get().trim()
 
     defaultConfig {
-        applicationId = "pro.sketchware"
-        namespace = "pro.sketchware"
-        //noinspection ExpiredTargetSdkVersion since we don't target getting Sketchware Pro on Google Play.
+        applicationId = "pro.studio"
+        namespace = "pro.studio"
+        //noinspection ExpiredTargetSdkVersion since we don't target getting proStudio on Google Play.
         targetSdk = 28
         minSdk = 26
         versionCode = 150

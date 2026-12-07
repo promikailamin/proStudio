@@ -58,12 +58,12 @@ import a.a.a.FileHelper;
 import a.a.a.BaseFragment;
 import a.a.a.ToastUtil;
 
-import pro.sketchware.R;
-import pro.sketchware.activities.importicon.ImportIconActivity;
-import pro.sketchware.databinding.FrManageImageListBinding;
-import pro.sketchware.databinding.ManageImageListItemBinding;
-import pro.sketchware.utility.FilePathUtil;
-import pro.sketchware.utility.SvgUtils;
+import pro.studio.R;
+import pro.studio.activities.importicon.ImportIconActivity;
+import pro.studio.databinding.FrManageImageListBinding;
+import pro.studio.databinding.ManageImageListItemBinding;
+import pro.studio.utility.FilePathUtil;
+import pro.studio.utility.SvgUtils;
 
 public class ProjectImagesFragment extends BaseFragment {
 

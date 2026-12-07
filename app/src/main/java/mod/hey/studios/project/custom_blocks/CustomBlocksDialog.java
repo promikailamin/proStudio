@@ -33,12 +33,12 @@ import mod.hey.studios.editor.manage.block.ExtraBlockInfo;
 import mod.hey.studios.editor.manage.block.v2.BlockLoader;
 import mod.hey.studios.util.Helper;
 import mod.hilal.saif.activities.tools.ConfigActivity;
-import pro.sketchware.R;
-import pro.sketchware.databinding.DialogPaletteBinding;
-import pro.sketchware.databinding.ItemCustomBlockBinding;
-import pro.sketchware.databinding.ViewUsedCustomBlocksBinding;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.studio.R;
+import pro.studio.databinding.DialogPaletteBinding;
+import pro.studio.databinding.ItemCustomBlockBinding;
+import pro.studio.databinding.ViewUsedCustomBlocksBinding;
+import pro.studio.utility.FileUtil;
+import pro.studio.utility.ProStudioUtil;
 
 public class CustomBlocksDialog {
 
@@ -102,7 +102,7 @@ public class CustomBlocksDialog {
                     String errorMsg = (missingBlocks == 1)
                             ? Helper.getResString(R.string.custom_blocks_one_missing_block)
                             : Helper.getResString(R.string.custom_blocks_missing_blocks_count, missingBlocks);
-                    SketchwareUtil.toastError(errorMsg);
+                    ProStudioUtil.toastError(errorMsg);
                 }
 
                 if (!customBlocks.isEmpty()) {
@@ -125,7 +125,7 @@ public class CustomBlocksDialog {
                             if (bean.isSelected && canImport(bean)) selectedBeans.add(bean);
                         }
                         if (selectedBeans.isEmpty()) {
-                            SketchwareUtil.toastError(Helper.getResString(R.string.custom_blocks_select_at_least_one_block));
+                            ProStudioUtil.toastError(Helper.getResString(R.string.custom_blocks_select_at_least_one_block));
                             return;
                         }
                         importAll(context, customBlocksManager, selectedBeans);
@@ -198,7 +198,7 @@ public class CustomBlocksDialog {
                     allBlocksList.addAll(blocksList);
                     FileUtil.writeFile(blocksDir, new Gson().toJson(allBlocksList));
                     BlockLoader.refresh();
-                    SketchwareUtil.toast(Helper.getResString(R.string.custom_blocks_blocks_imported));
+                    ProStudioUtil.toast(Helper.getResString(R.string.custom_blocks_blocks_imported));
                 })
                 .show();
     }
@@ -269,7 +269,7 @@ public class CustomBlocksDialog {
             allBlocksList.addAll(blocksList);
             FileUtil.writeFile(blocksDir, new Gson().toJson(allBlocksList));
             BlockLoader.refresh();
-            SketchwareUtil.toast(Helper.getResString(R.string.custom_blocks_blocks_imported));
+            ProStudioUtil.toast(Helper.getResString(R.string.custom_blocks_blocks_imported));
             dialogInterface.dismiss();
         });
         dialog.setNegativeButton(R.string.common_word_cancel, null);
@@ -465,9 +465,9 @@ public class CustomBlocksDialog {
 
             private void handleNonImportableClick(@NonNull BlockBean block) {
                 if (isMissingBlock(block)) {
-                    SketchwareUtil.toastError(Helper.getResString(R.string.custom_blocks_block_is_missing));
+                    ProStudioUtil.toastError(Helper.getResString(R.string.custom_blocks_block_is_missing));
                 } else {
-                    SketchwareUtil.toastError(Helper.getResString(R.string.custom_blocks_block_already_in_collection));
+                    ProStudioUtil.toastError(Helper.getResString(R.string.custom_blocks_block_already_in_collection));
                 }
             }
 

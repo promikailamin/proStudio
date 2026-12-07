@@ -1,6 +1,6 @@
 package mod.hilal.saif.activities.tools;
 
-import static pro.sketchware.utility.GsonUtils.getGson;
+import static pro.studio.utility.GsonUtils.getGson;
 
 import android.annotation.SuppressLint;
 import android.app.Activity;
@@ -48,14 +48,14 @@ import java.util.Objects;
 
 import mod.hey.studios.editor.manage.block.v2.BlockLoader;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ActivityBlocksManagerBinding;
-import pro.sketchware.databinding.DialogBlockConfigurationBinding;
-import pro.sketchware.databinding.DialogPaletteBinding;
-import pro.sketchware.databinding.PalletCustomviewBinding;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.PropertiesUtil;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.studio.R;
+import pro.studio.databinding.ActivityBlocksManagerBinding;
+import pro.studio.databinding.DialogBlockConfigurationBinding;
+import pro.studio.databinding.DialogPaletteBinding;
+import pro.studio.databinding.PalletCustomviewBinding;
+import pro.studio.utility.FileUtil;
+import pro.studio.utility.PropertiesUtil;
+import pro.studio.utility.ProStudioUtil;
 
 public class BlocksManager extends BaseAppCompatActivity {
 
@@ -277,7 +277,7 @@ public class BlocksManager extends BaseAppCompatActivity {
                 // fall-through to shared handler
             }
 
-            SketchwareUtil.showFailedToParseJsonDialog(this, new File(blocks_dir), "Custom Blocks", v -> readSettings());
+            ProStudioUtil.showFailedToParseJsonDialog(this, new File(blocks_dir), "Custom Blocks", v -> readSettings());
         }
     }
 
@@ -306,7 +306,7 @@ public class BlocksManager extends BaseAppCompatActivity {
                     // fall-through to shared handler
                 }
 
-                SketchwareUtil.showFailedToParseJsonDialog(this, new File(pallet_dir), "Custom Block Palettes", v -> refreshList());
+                ProStudioUtil.showFailedToParseJsonDialog(this, new File(pallet_dir), "Custom Block Palettes", v -> refreshList());
             }
             pallet_listmap = new ArrayList<>();
         }
@@ -466,14 +466,14 @@ public class BlocksManager extends BaseAppCompatActivity {
             String colorInput = Objects.requireNonNull(dialogBinding.colorEditText.getText()).toString();
 
             if (nameInput.isEmpty()) {
-                SketchwareUtil.toast(getString(R.string.blocks_manager_name_cannot_be_empty), Toast.LENGTH_SHORT);
+                ProStudioUtil.toast(getString(R.string.blocks_manager_name_cannot_be_empty), Toast.LENGTH_SHORT);
                 return;
             }
             // add hash for the color 
             colorInput = "#" + colorInput;
 
             if (!PropertiesUtil.isHexColor(colorInput)) {
-                SketchwareUtil.toast(getString(R.string.blocks_manager_enter_valid_hex_color), Toast.LENGTH_SHORT);
+                ProStudioUtil.toast(getString(R.string.blocks_manager_enter_valid_hex_color), Toast.LENGTH_SHORT);
                 return;
             }
 

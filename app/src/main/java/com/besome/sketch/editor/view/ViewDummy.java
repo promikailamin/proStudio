@@ -11,7 +11,7 @@ import android.widget.RelativeLayout;
 
 import a.a.a.Rs;
 import a.a.a.ViewUtil;
-import pro.sketchware.R;
+import pro.studio.R;
 
 public class ViewDummy extends RelativeLayout {
     public ImageView img_notallowed;

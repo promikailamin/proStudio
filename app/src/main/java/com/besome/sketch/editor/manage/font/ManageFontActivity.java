@@ -20,8 +20,8 @@ import a.a.a.BaseAsyncTask;
 import a.a.a.FontCollectionManager;
 import a.a.a.UiUtils;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ManageFontBinding;
+import pro.studio.R;
+import pro.studio.databinding.ManageFontBinding;
 
 public class ManageFontActivity extends BaseAppCompatActivity {
 

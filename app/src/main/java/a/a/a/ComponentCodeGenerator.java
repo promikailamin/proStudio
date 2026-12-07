@@ -25,7 +25,7 @@ import mod.hilal.saif.components.ComponentsHandler;
 import mod.jbk.build.BuiltInLibraries;
 import mod.jbk.editor.manage.library.ExcludeBuiltInLibrariesActivity;
 import mod.pranav.viewbinding.ViewBindingBuilder;
-import pro.sketchware.utility.FileUtil;
+import pro.studio.utility.FileUtil;
 
 public class ComponentCodeGenerator {
 
@@ -264,7 +264,7 @@ public class ComponentCodeGenerator {
         }
 
         String sc_id = metadata.sc_id;
-        String local_lib_file = FileUtil.getExternalStorageDir() + "/.sketchware/data/" + sc_id + "/local_library";
+        String local_lib_file = FileUtil.getExternalStorageDir() + "/.prostudio/data/" + sc_id + "/local_library";
         String fileContent = FileUtil.readFile(local_lib_file);
 
         if (!fileContent.isEmpty()) {
@@ -1265,7 +1265,7 @@ public class ComponentCodeGenerator {
             case "Gyroscope":
                 return componentName + " = (SensorManager) getSystemService(Context.SENSOR_SERVICE);\r\n" +
                         "if (" + componentName + ".getDefaultSensor(Sensor.TYPE_GYROSCOPE) == null) {\r\n" +
-                        "SketchwareUtil.showMessage(getApplicationContext(), \"Gyroscope is not supported on this device\");\r\n" +
+                        "ProStudioUtil.showMessage(getApplicationContext(), \"Gyroscope is not supported on this device\");\r\n" +
                         "}";
 
             case "FirebaseAuth":
@@ -2877,14 +2877,14 @@ public class ComponentCodeGenerator {
     }
 
     /**
-     * @return Content of a <code>SketchwareUtil.java</code> file, with indentation
+     * @return Content of a <code>ProStudioUtil.java</code> file, with indentation
      */
     public static String i(String packageName, boolean isMaterial3Enabled) {
-        StringBuilder sketchwareUtilSource = new StringBuilder();
+        StringBuilder prostudioUtilSource = new StringBuilder();
 
-        sketchwareUtilSource.append("package ").append(packageName).append(";");
+        prostudioUtilSource.append("package ").append(packageName).append(";");
 
-        sketchwareUtilSource.append("""
+        prostudioUtilSource.append("""
                 
                 import android.app.*;
                 import android.content.*;
@@ -2903,14 +2903,14 @@ public class ComponentCodeGenerator {
                 """);
 
         if (isMaterial3Enabled) {
-            sketchwareUtilSource.append("""
+            prostudioUtilSource.append("""
                     import com.google.android.material.color.MaterialColors;
                     
                     """);
         }
 
-        sketchwareUtilSource.append("""
-                public class SketchwareUtil {
+        prostudioUtilSource.append("""
+                public class ProStudioUtil {
                 
                     public static int TOP = 1;
                     public static int CENTER = 2;
@@ -3058,7 +3058,7 @@ public class ComponentCodeGenerator {
                 """);
 
         if (isMaterial3Enabled) {
-            sketchwareUtilSource.append("""
+            prostudioUtilSource.append("""
                     
                         public static int getMaterialColor(Context context, int resourceId) {
                             return MaterialColors.getColor(context, resourceId, "getMaterialColor");
@@ -3067,7 +3067,7 @@ public class ComponentCodeGenerator {
                     """);
         }
 
-        sketchwareUtilSource.append("""
+        prostudioUtilSource.append("""
                     public static int getLocationX(View _view) {
                         int _location[] = new int[2];
                         _view.getLocationInWindow(_location);
@@ -3169,7 +3169,7 @@ public class ComponentCodeGenerator {
                 }
                 """);
 
-        return sketchwareUtilSource.toString();
+        return prostudioUtilSource.toString();
     }
 
     /**

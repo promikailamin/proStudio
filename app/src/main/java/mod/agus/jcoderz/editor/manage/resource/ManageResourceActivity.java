@@ -39,15 +39,15 @@ import dev.pranav.filepicker.SelectionMode;
 import mod.bobur.VectorDrawableLoader;
 import mod.hey.studios.code.SrcCodeEditor;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.DialogCreateNewFileLayoutBinding;
-import pro.sketchware.databinding.DialogInputLayoutBinding;
-import pro.sketchware.databinding.ManageFileBinding;
-import pro.sketchware.databinding.ManageJavaItemHsBinding;
-import pro.sketchware.utility.FilePathUtil;
-import pro.sketchware.utility.FileResConfig;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.studio.R;
+import pro.studio.databinding.DialogCreateNewFileLayoutBinding;
+import pro.studio.databinding.DialogInputLayoutBinding;
+import pro.studio.databinding.ManageFileBinding;
+import pro.studio.databinding.ManageJavaItemHsBinding;
+import pro.studio.utility.FilePathUtil;
+import pro.studio.utility.FileResConfig;
+import pro.studio.utility.FileUtil;
+import pro.studio.utility.ProStudioUtil;
 
 @SuppressLint("SetTextI18n")
 public class ManageResourceActivity extends BaseAppCompatActivity {
@@ -211,7 +211,7 @@ public class ManageResourceActivity extends BaseAppCompatActivity {
             Button positiveButton = ((androidx.appcompat.app.AlertDialog) dialogInterface).getButton(DialogInterface.BUTTON_POSITIVE);
             positiveButton.setOnClickListener(view -> {
                 if (Helper.getText(inputText).isEmpty()) {
-                    SketchwareUtil.toastError(Helper.getResString(R.string.manage_assets_invalid_name));
+                    ProStudioUtil.toastError(Helper.getResString(R.string.manage_assets_invalid_name));
                     return;
                 }
 
@@ -224,7 +224,7 @@ public class ManageResourceActivity extends BaseAppCompatActivity {
                 }
 
                 if (FileUtil.isExistFile(path)) {
-                    SketchwareUtil.toastError(Helper.getResString(R.string.manage_resource_file_exists_already));
+                    ProStudioUtil.toastError(Helper.getResString(R.string.manage_resource_file_exists_already));
                     return;
                 }
                 if (isFolder) {
@@ -233,7 +233,7 @@ public class ManageResourceActivity extends BaseAppCompatActivity {
                     FileUtil.writeFile(path, "<?xml version=\"1.0\" encoding=\"utf-8\"?>");
                 }
                 handleAdapter(temp);
-                SketchwareUtil.toast(Helper.getResString(R.string.manage_resource_created_file_successfully));
+                ProStudioUtil.toast(Helper.getResString(R.string.manage_resource_created_file_successfully));
                 dialog.dismiss();
             });
 
@@ -261,7 +261,7 @@ public class ManageResourceActivity extends BaseAppCompatActivity {
             @Override
             public void onFilesSelected(@NotNull List<? extends File> files) {
                 if (files.isEmpty()) {
-                    SketchwareUtil.toastError(Helper.getResString(R.string.manage_resource_no_files_selected));
+                    ProStudioUtil.toastError(Helper.getResString(R.string.manage_resource_no_files_selected));
                     return;
                 }
                 ExecutorService executor = Executors.newSingleThreadExecutor();
@@ -270,7 +270,7 @@ public class ManageResourceActivity extends BaseAppCompatActivity {
                         try {
                             FileUtil.copyDirectory(file, new File(temp + File.separator + file.getName()));
                         } catch (IOException e) {
-                            runOnUiThread(() -> SketchwareUtil.toastError(Helper.getResString(R.string.manage_resource_import_resource_failed, e.getMessage())));
+                            runOnUiThread(() -> ProStudioUtil.toastError(Helper.getResString(R.string.manage_resource_import_resource_failed, e.getMessage())));
                         }
                     }
                     runOnUiThread(() -> {
@@ -297,9 +297,9 @@ public class ManageResourceActivity extends BaseAppCompatActivity {
                 .setPositiveButton(R.string.assets_manager_rename, (dialogInterface, i) -> {
                     if (!Helper.getText(inputText).isEmpty()) {
                         if (FileUtil.renameFile(path, path.substring(0, path.lastIndexOf("/")) + "/" + Helper.getText(inputText))) {
-                            SketchwareUtil.toast(Helper.getResString(R.string.common_word_renamed_successfully));
+                            ProStudioUtil.toast(Helper.getResString(R.string.common_word_renamed_successfully));
                         } else {
-                            SketchwareUtil.toastError(Helper.getResString(R.string.manage_nativelibs_renaming_failed));
+                            ProStudioUtil.toastError(Helper.getResString(R.string.manage_nativelibs_renaming_failed));
                         }
                         handleAdapter(temp);
                         handleFab();
@@ -328,7 +328,7 @@ public class ManageResourceActivity extends BaseAppCompatActivity {
                 .setPositiveButton(R.string.common_word_delete, (dialog, which) -> {
                     FileUtil.deleteFile(frc.listFileResource.get(position));
                     handleAdapter(temp);
-                    SketchwareUtil.toast(Helper.getResString(R.string.str_deleted));
+                    ProStudioUtil.toast(Helper.getResString(R.string.str_deleted));
                 })
                 .setNegativeButton(R.string.common_word_cancel, null)
                 .create()
@@ -347,7 +347,7 @@ public class ManageResourceActivity extends BaseAppCompatActivity {
             }
             startActivity(intent);
         } else {
-            SketchwareUtil.toast(Helper.getResString(R.string.manage_resource_only_xml_editable));
+            ProStudioUtil.toast(Helper.getResString(R.string.manage_resource_only_xml_editable));
         }
     }
 
@@ -360,7 +360,7 @@ public class ManageResourceActivity extends BaseAppCompatActivity {
             intent.putExtra("xml", "");
             startActivity(intent);
         } else {
-            SketchwareUtil.toast(Helper.getResString(R.string.manage_resource_only_xml_editable));
+            ProStudioUtil.toast(Helper.getResString(R.string.manage_resource_only_xml_editable));
         }
     }
 
@@ -421,7 +421,7 @@ public class ManageResourceActivity extends BaseAppCompatActivity {
                             intent.setDataAndType(uri, "text/plain");
                             startActivity(intent);
                         } else {
-                            SketchwareUtil.toast(Helper.getResString(R.string.manage_resource_only_xml_editable));
+                            ProStudioUtil.toast(Helper.getResString(R.string.manage_resource_only_xml_editable));
                         }
                     } else if (title.equals(getString(R.string.common_word_edit))) {
                         goEdit2(position);

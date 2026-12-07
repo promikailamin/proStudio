@@ -29,8 +29,8 @@ import a.a.a.ViewPresetUtils;
 import a.a.a.ReservedNames;
 import a.a.a.ViewUtil;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ManageScreenActivityAddTempBinding;
+import pro.studio.R;
+import pro.studio.databinding.ManageScreenActivityAddTempBinding;
 
 public class AddViewActivity extends BaseAppCompatActivity {
 

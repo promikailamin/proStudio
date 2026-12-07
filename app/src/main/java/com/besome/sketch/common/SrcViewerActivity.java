@@ -26,9 +26,9 @@ import a.a.a.DataManagerProvider;
 import a.a.a.ProjectFilePaths;
 import a.a.a.ProjectFilePaths.ExportType;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.SrcViewerBinding;
-import pro.sketchware.utility.EditorUtils;
+import pro.studio.R;
+import pro.studio.databinding.SrcViewerBinding;
+import pro.studio.utility.EditorUtils;
 
 public class SrcViewerActivity extends BaseAppCompatActivity {
 

@@ -13,7 +13,7 @@ import java.util.List;
 
 import a.a.a.SelectionListener;
 import a.a.a.ViewUtil;
-import pro.sketchware.R;
+import pro.studio.R;
 
 public class SelectableButtonBar extends LinearLayout {
 

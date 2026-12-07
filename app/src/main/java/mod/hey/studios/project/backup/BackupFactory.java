@@ -46,14 +46,14 @@ import mod.hey.studios.editor.manage.block.ExtraBlockInfo;
 import mod.hey.studios.editor.manage.block.v2.BlockLoader;
 import mod.hey.studios.project.custom_blocks.CustomBlocksManager;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
+import pro.studio.R;
 import mod.hilal.saif.activities.tools.ConfigActivity;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.studio.utility.FileUtil;
+import pro.studio.utility.ProStudioUtil;
 
 public class BackupFactory {
     public static final String EXTENSION = "swb";
-    public static final String DEF_PATH = ".sketchware/backups/";
+    public static final String DEF_PATH = ".prostudio/backups/";
 
     private static final String[] resSubfolders = {
             "fonts", "icons", "images", "sounds"
@@ -81,13 +81,13 @@ public class BackupFactory {
 
     private static File getAllLocalLibsDir() {
         return new File(Environment.getExternalStorageDirectory(),
-                ".sketchware/libs/local_libs");
+                ".prostudio/libs/local_libs");
     }
 
     private static HashMap<String, Object> getProject(File file) {
         try {
             Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
-            byte[] key = "sketchwaresecure".getBytes();
+            byte[] key = "prostudiosecure".getBytes();
             cipher.init(2, new SecretKeySpec(key, "AES"), new IvParameterSpec(key));
             byte[] encrypted;
             try (RandomAccessFile raf = new RandomAccessFile(file, "r")) {
@@ -108,7 +108,7 @@ public class BackupFactory {
 
         try {
             Cipher cipher = Cipher.getInstance("AES/CBC/PKCS5Padding");
-            byte[] key = "sketchwaresecure".getBytes();
+            byte[] key = "prostudiosecure".getBytes();
             cipher.init(1, new SecretKeySpec(key, "AES"), new IvParameterSpec(key));
             byte[] encrypted = cipher.doFinal((string.trim()).getBytes());
             try (RandomAccessFile raf = new RandomAccessFile(path, "rw")) {
@@ -124,7 +124,7 @@ public class BackupFactory {
 
     public static String getNewScId() {
         File myscList = new File(Environment.getExternalStorageDirectory(),
-                ".sketchware/mysc/list/");
+                ".prostudio/mysc/list/");
 
         ArrayList<String> list = new ArrayList<>();
         FileUtil.listDir(myscList.getAbsolutePath(), list);
@@ -338,7 +338,7 @@ public class BackupFactory {
                 finalFileName = finalFileName.replaceFirst(Pattern.quote(Objects.requireNonNull(matcher.group(0))), getFormattedDateFrom(matcher.group(1)));
             }
         } catch (Exception ignored) {
-            SketchwareUtil.toastError(Helper.getResString(R.string.backup_factory_backup_filename_parse_failed));
+            ProStudioUtil.toastError(Helper.getResString(R.string.backup_factory_backup_filename_parse_failed));
             // Example name: InternalDemo v1.0 (com.jbk.internal.demo, 1) 2021-12-31T125827
             finalFileName = projectNameOnly + " v" + versionName + " (" + pkgName + ", " + versionCode + ") " + getFormattedDateFrom("yyyy-M-dd'T'HHmmss");
         }
@@ -820,21 +820,21 @@ public class BackupFactory {
 
     private File getDataDir() {
         return new File(Environment.getExternalStorageDirectory(),
-                ".sketchware/data/" + sc_id);
+                ".prostudio/data/" + sc_id);
     }
 
     private File getResDir(String subfolder) {
         return new File(Environment.getExternalStorageDirectory(),
-                ".sketchware/resources/" + subfolder + "/" + sc_id);
+                ".prostudio/resources/" + subfolder + "/" + sc_id);
     }
 
     private File getProjectPath() {
         return new File(Environment.getExternalStorageDirectory(),
-                ".sketchware/mysc/list/" + sc_id + "/project");
+                ".prostudio/mysc/list/" + sc_id + "/project");
     }
 
     private File getLocalLibsPath() {
         return new File(Environment.getExternalStorageDirectory(),
-                ".sketchware/data/" + sc_id + "/local_library");
+                ".prostudio/data/" + sc_id + "/local_library");
     }
 }

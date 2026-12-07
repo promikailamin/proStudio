@@ -20,10 +20,10 @@ import com.besome.sketch.beans.ProjectLibraryBean;
 import a.a.a.AdMobStepView;
 import a.a.a.ViewAnimationUtils;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ManageLibraryAdmobPreviewBinding;
-import pro.sketchware.databinding.ManageLibrarySettingAdmobTestDeviceItemBinding;
-import pro.sketchware.lib.base.BaseViewBindingAdapter;
+import pro.studio.R;
+import pro.studio.databinding.ManageLibraryAdmobPreviewBinding;
+import pro.studio.databinding.ManageLibrarySettingAdmobTestDeviceItemBinding;
+import pro.studio.lib.base.BaseViewBindingAdapter;
 
 public class ReviewStepView extends LinearLayout implements AdMobStepView {
 

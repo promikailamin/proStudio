@@ -3,7 +3,7 @@ package com.besome.sketch.editor.logic;
 import static com.besome.sketch.editor.logic.PaletteSelector.paletteSelectorRecord;
 import static com.google.android.material.color.MaterialColors.harmonizeWithPrimary;
 import static com.google.android.material.color.MaterialColors.isColorLight;
-import static pro.sketchware.utility.ThemeUtils.getColor;
+import static pro.studio.utility.ThemeUtils.getColor;
 
 import android.content.Context;
 import android.view.LayoutInflater;
@@ -17,8 +17,8 @@ import java.util.List;
 
 import a.a.a.BlockCategorySelectListener;
 import a.a.a.ViewUtil;
-import pro.sketchware.R;
-import pro.sketchware.databinding.PaletteSelectorItemBinding;
+import pro.studio.R;
+import pro.studio.databinding.PaletteSelectorItemBinding;
 
 public class PaletteSelectorAdapter extends RecyclerView.Adapter<PaletteSelectorAdapter.PaletteSelectorViewHolder> {
 

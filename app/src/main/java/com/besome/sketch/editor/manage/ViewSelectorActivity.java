@@ -26,12 +26,12 @@ import a.a.a.DataManagerProvider;
 import a.a.a.UiUtils;
 import a.a.a.ViewPresetUtils;
 import a.a.a.wq;
-import pro.sketchware.R;
-import pro.sketchware.databinding.FileSelectorPopupSelectXmlActivityItemBinding;
-import pro.sketchware.databinding.FileSelectorPopupSelectXmlBinding;
-import pro.sketchware.utility.SketchwareUtil;
-import pro.sketchware.utility.ThemeUtils;
-import pro.sketchware.utility.UI;
+import pro.studio.R;
+import pro.studio.databinding.FileSelectorPopupSelectXmlActivityItemBinding;
+import pro.studio.databinding.FileSelectorPopupSelectXmlBinding;
+import pro.studio.utility.ProStudioUtil;
+import pro.studio.utility.ThemeUtils;
+import pro.studio.utility.UI;
 
 public class ViewSelectorActivity extends BaseAppCompatActivity {
     private final int[] x = new int[19];
@@ -347,9 +347,9 @@ public class ViewSelectorActivity extends BaseAppCompatActivity {
                 if (currentXml.equals(xmlName)) {
                     viewHolder.itemBinding.cardView.setStrokeColor(
                             ThemeUtils.getColor(ViewSelectorActivity.this, R.attr.colorPrimary));
-                    viewHolder.itemBinding.cardView.setStrokeWidth(SketchwareUtil.dpToPx(3f));
+                    viewHolder.itemBinding.cardView.setStrokeWidth(ProStudioUtil.dpToPx(3f));
                 } else {
-                    viewHolder.itemBinding.cardView.setStrokeWidth(SketchwareUtil.dpToPx(0f));
+                    viewHolder.itemBinding.cardView.setStrokeWidth(ProStudioUtil.dpToPx(0f));
                 }
                 String javaName = projectFileBean.getJavaName();
                 viewHolder.itemBinding.imgEdit.setVisibility(View.VISIBLE);
@@ -364,9 +364,9 @@ public class ViewSelectorActivity extends BaseAppCompatActivity {
                 if (currentXml.equals(customView.getXmlName())) {
                     viewHolder.itemBinding.cardView.setStrokeColor(
                             ThemeUtils.getColor(ViewSelectorActivity.this, R.attr.colorPrimary));
-                    viewHolder.itemBinding.cardView.setStrokeWidth(SketchwareUtil.dpToPx(3f));
+                    viewHolder.itemBinding.cardView.setStrokeWidth(ProStudioUtil.dpToPx(3f));
                 } else {
-                    viewHolder.itemBinding.cardView.setStrokeWidth(SketchwareUtil.dpToPx(0f));
+                    viewHolder.itemBinding.cardView.setStrokeWidth(ProStudioUtil.dpToPx(0f));
                 }
                 if (customView.fileType == ProjectFileBean.PROJECT_FILE_TYPE_DRAWER) {
                     viewHolder.itemBinding.imgView.setImageResource(getViewIcon(4));

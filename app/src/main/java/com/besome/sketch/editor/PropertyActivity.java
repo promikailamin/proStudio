@@ -44,9 +44,9 @@ import a.a.a.DataManagerProvider;
 import a.a.a.UiUtils;
 import a.a.a.FeatureUsageConfig;
 import mod.hey.studios.project.ProjectSettings;
-import pro.sketchware.R;
-import pro.sketchware.databinding.CommonCategoryTriangleItemBinding;
-import pro.sketchware.databinding.PropertyBinding;
+import pro.studio.R;
+import pro.studio.databinding.CommonCategoryTriangleItemBinding;
+import pro.studio.databinding.PropertyBinding;
 
 public class PropertyActivity extends BaseAppCompatActivity implements PropertyValueChangeListener {
 

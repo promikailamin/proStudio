@@ -61,15 +61,15 @@ import mod.hey.studios.util.Helper;
 import mod.jbk.util.AudioMetadata;
 import mod.jbk.util.BlockUtil;
 import mod.jbk.util.SoundPlayingAdapter;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ManageCollectionBinding;
-import pro.sketchware.databinding.ManageCollectionBlockListItemBinding;
-import pro.sketchware.databinding.ManageCollectionMoreBlockListItemBinding;
-import pro.sketchware.databinding.ManageCollectionWidgetListItemBinding;
-import pro.sketchware.databinding.ManageFontListItemBinding;
-import pro.sketchware.databinding.ManageImageListItemBinding;
-import pro.sketchware.databinding.ManageSoundListItemBinding;
-import pro.sketchware.utility.SvgUtils;
+import pro.studio.R;
+import pro.studio.databinding.ManageCollectionBinding;
+import pro.studio.databinding.ManageCollectionBlockListItemBinding;
+import pro.studio.databinding.ManageCollectionMoreBlockListItemBinding;
+import pro.studio.databinding.ManageCollectionWidgetListItemBinding;
+import pro.studio.databinding.ManageFontListItemBinding;
+import pro.studio.databinding.ManageImageListItemBinding;
+import pro.studio.databinding.ManageSoundListItemBinding;
+import pro.studio.utility.SvgUtils;
 
 public class ManageCollectionActivity extends BaseAppCompatActivity implements View.OnClickListener {
     public ManageCollectionBinding binding;
