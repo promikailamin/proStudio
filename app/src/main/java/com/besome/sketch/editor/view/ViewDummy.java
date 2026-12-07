@@ -10,7 +10,7 @@ import android.widget.LinearLayout;
 import android.widget.RelativeLayout;
 
 import a.a.a.Rs;
-import a.a.a.wB;
+import a.a.a.ViewUtil;
 import pro.sketchware.R;
 
 public class ViewDummy extends RelativeLayout {
@@ -38,7 +38,7 @@ public class ViewDummy extends RelativeLayout {
     }
 
     public final void initialize(Context context) {
-        wB.a(context, this, R.layout.dummy);
+        ViewUtil.a(context, this, R.layout.dummy);
         img_notallowed = findViewById(R.id.img_notallowed);
         img_dummy = findViewById(R.id.img_dummy);
         layout_dummy = findViewById(R.id.layout_dummy);

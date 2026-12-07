@@ -16,7 +16,7 @@ import javax.crypto.Cipher
 import javax.crypto.spec.IvParameterSpec
 import javax.crypto.spec.SecretKeySpec
 
-class oB @JvmOverloads constructor(@JvmField var a: Boolean = false) {
+class FileHelper @JvmOverloads constructor(@JvmField var a: Boolean = false) {
     fun a(context: Context, str: String): Long {
         var inputStream: InputStream? = null
         return try {
@@ -102,10 +102,10 @@ class oB @JvmOverloads constructor(@JvmField var a: Boolean = false) {
                     if (child.isFile) {
                         if (child.delete()) {
                             if (a) {
-                                Log.d(oB::class.java.simpleName, "Delete file success.${child.absolutePath}")
+                                Log.d(FileHelper::class.java.simpleName, "Delete file success.${child.absolutePath}")
                             }
                         } else if (a) {
-                            Log.d(oB::class.java.simpleName, "Delete file failed.${child.absolutePath}")
+                            Log.d(FileHelper::class.java.simpleName, "Delete file failed.${child.absolutePath}")
                         }
                     }
                 }

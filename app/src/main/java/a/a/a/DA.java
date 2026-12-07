@@ -11,7 +11,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import pro.sketchware.R;
 
-public abstract class DA extends qA {
+public abstract class DA extends BaseFragment {
 
     private int pendingRequestCode;
 

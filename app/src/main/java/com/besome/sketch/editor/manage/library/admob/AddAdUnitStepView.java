@@ -24,7 +24,7 @@ import java.util.ArrayList;
 
 import a.a.a.SB;
 import a.a.a.Uu;
-import a.a.a.bB;
+import a.a.a.ToastUtil;
 import a.a.a.gB;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
@@ -90,7 +90,7 @@ public class AddAdUnitStepView extends LinearLayout implements Uu, OnClickListen
         dialog.setPositiveButton(R.string.common_word_delete, (v, which) -> {
             adUnitBeanArrayList.remove(position);
             adUnitsAdapter.notifyItemRemoved(position);
-            bB.a(getContext(), Helper.getResString(R.string.common_message_complete_delete), 0).show();
+            ToastUtil.a(getContext(), Helper.getResString(R.string.common_message_complete_delete), 0).show();
             v.dismiss();
         });
         dialog.setNegativeButton(R.string.common_word_cancel, null);
@@ -126,7 +126,7 @@ public class AddAdUnitStepView extends LinearLayout implements Uu, OnClickListen
         if (!adUnitBeanArrayList.isEmpty()) {
             return true;
         } else {
-            bB.a(getContext(), Helper.getResString(R.string.design_library_admob_setting_message_add_ad_unit), 1).show();
+            ToastUtil.a(getContext(), Helper.getResString(R.string.design_library_admob_setting_message_add_ad_unit), 1).show();
             return false;
         }
     }

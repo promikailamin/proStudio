@@ -20,7 +20,7 @@ import java.util.ArrayList;
 
 import a.a.a.Kw;
 import a.a.a.UiUtils;
-import a.a.a.wB;
+import a.a.a.ViewUtil;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
 import pro.sketchware.databinding.PropertyPopupSelectorSingleBinding;
@@ -50,7 +50,7 @@ public class PropertyCustomViewItem extends RelativeLayout implements View.OnCli
         RadioButton radioButton = new RadioButton(getContext());
         radioButton.setText(fileName);
         radioButton.setTag(fileName);
-        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, (int) (wB.a(getContext(), 1.0F) * 40.0F));
+        LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(-1, (int) (ViewUtil.a(getContext(), 1.0F) * 40.0F));
         radioButton.setGravity(19);
         radioButton.setLayoutParams(layoutParams);
         return radioButton;

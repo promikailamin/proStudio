@@ -20,10 +20,10 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import java.util.ArrayList;
 
 import a.a.a.Qs;
-import a.a.a.bB;
+import a.a.a.ToastUtil;
 import a.a.a.jC;
 import a.a.a.oq;
-import a.a.a.wB;
+import a.a.a.ViewUtil;
 import pro.sketchware.R;
 import pro.sketchware.databinding.EventGridItemBinding;
 
@@ -45,7 +45,7 @@ public class ViewEvents extends LinearLayout {
     }
 
     private void initialize(Context context) {
-        wB.a(context, this, R.layout.view_events);
+        ViewUtil.a(context, this, R.layout.view_events);
         RecyclerView eventsList = findViewById(R.id.list_events);
         eventsList.setHasFixedSize(true);
         eventsList.setAdapter(eventAdapter);
@@ -89,7 +89,7 @@ public class ViewEvents extends LinearLayout {
             eventBean.isSelected = true;
             jC.a(sc_id).a(projectFileBean.getJavaName(), eventBean);
             eventAdapter.notifyItemChanged(eventPosition);
-            bB.a(getContext(), getContext().getString(R.string.event_message_new_event), 0).show();
+            ToastUtil.a(getContext(), getContext().getString(R.string.event_message_new_event), 0).show();
         }
         if (onEventClickListener != null) {
             onEventClickListener.a(eventBean);
@@ -142,7 +142,7 @@ public class ViewEvents extends LinearLayout {
                         dialog.setPositiveButton(R.string.common_word_delete, (view, which) -> {
                             view.dismiss();
                             EventBean.deleteEvent(sc_id, event, projectFileBean);
-                            bB.a(getContext(), getContext().getString(R.string.common_message_complete_delete), 0).show();
+                            ToastUtil.a(getContext(), getContext().getString(R.string.common_message_complete_delete), 0).show();
                             event.isSelected = false;
                             eventAdapter.notifyItemChanged(position);
                         });

@@ -35,7 +35,7 @@ import a.a.a.Ss;
 import a.a.a.eC;
 import a.a.a.jC;
 import a.a.a.uq;
-import a.a.a.wB;
+import a.a.a.ViewUtil;
 import dev.pranav.filepicker.FilePickerCallback;
 import dev.pranav.filepicker.FilePickerDialogFragment;
 import dev.pranav.filepicker.FilePickerOptions;
@@ -281,7 +281,7 @@ public class ExtraMenuBean {
     private void defaultMenus(Ss menu) {
         String menuName = menu.getMenuName();
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(logicEditor);
-        View rootView = wB.a(logicEditor, R.layout.property_popup_selector_single);
+        View rootView = ViewUtil.a(logicEditor, R.layout.property_popup_selector_single);
         ViewGroup viewGroup = rootView.findViewById(R.id.rg_content);
         ArrayList<String> menus = new ArrayList<>();
         String title;
@@ -794,7 +794,7 @@ public class ExtraMenuBean {
 
         if (!isEmpty(message)) dialog.setMessage(message);
 
-        View root = wB.a(logicEditor, R.layout.property_popup_input_text);
+        View root = ViewUtil.a(logicEditor, R.layout.property_popup_input_text);
         EditText edittext = root.findViewById(R.id.ed_input);
         edittext.setImeOptions(EditorInfo.IME_ACTION_NONE);
 

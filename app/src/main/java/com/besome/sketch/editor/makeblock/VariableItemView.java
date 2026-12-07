@@ -20,7 +20,7 @@ import java.util.ArrayList;
 
 import a.a.a.kq;
 import a.a.a.UiUtils;
-import a.a.a.wB;
+import a.a.a.ViewUtil;
 import pro.sketchware.R;
 import pro.sketchware.databinding.VarTypeItemBinding;
 import pro.sketchware.databinding.VarTypeSelectorDialogBinding;
@@ -125,7 +125,7 @@ public class VariableItemView extends LinearLayout {
     }
 
     private void initialize(Activity activity) {
-        wB.a(activity, this, R.layout.var_type_spinner);
+        ViewUtil.a(activity, this, R.layout.var_type_spinner);
         tvPreview = findViewById(R.id.tv_preview);
         variableItems = new ArrayList<>();
         viewsVariableList = new ArrayList<>();

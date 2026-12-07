@@ -17,9 +17,9 @@ import java.io.File;
 import a.a.a.RB;
 import a.a.a.SB;
 import a.a.a.VB;
-import a.a.a.bB;
+import a.a.a.ToastUtil;
 import a.a.a.UiUtils;
-import a.a.a.oB;
+import a.a.a.FileHelper;
 import a.a.a.wq;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
@@ -88,7 +88,7 @@ public class NewKeyStoreActivity extends BaseAppCompatActivity implements OnClic
         if (passwordValidator.b() && passwordConfirmValidator.b()) {
             String text = Helper.getText(password);
             if (!text.equals(Helper.getText(passwordConfirm))) {
-                bB.b(getApplicationContext(), Helper.getResString(R.string.myprojects_sign_apk_incorrect_password), 0).show();
+                ToastUtil.b(getApplicationContext(), Helper.getResString(R.string.myprojects_sign_apk_incorrect_password), 0).show();
                 password.setText("");
                 passwordConfirm.setText("");
                 return;
@@ -142,7 +142,7 @@ public class NewKeyStoreActivity extends BaseAppCompatActivity implements OnClic
                         // the dead instance must neither overwrite the keystore nor report
                         // success with credentials the file doesn't match.
                         if (!saveToken.equals(activeSaveToken.get())) return;
-                        new oB().a(keystorePath, keystoreBytes);
+                        new FileHelper().a(keystorePath, keystoreBytes);
                         if (!saveToken.equals(activeSaveToken.get())) return;
                         runOnUiThread(() -> {
                             // The user may have backed out during generation; a dead activity

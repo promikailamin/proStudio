@@ -31,14 +31,14 @@ import java.util.HashMap;
 import java.util.Set;
 
 import a.a.a.Ox;
-import a.a.a.bB;
+import a.a.a.ToastUtil;
 import a.a.a.gB;
 import a.a.a.jC;
 import a.a.a.jq;
 import a.a.a.UiUtils;
 import a.a.a.oq;
 import a.a.a.rs;
-import a.a.a.wB;
+import a.a.a.ViewUtil;
 import dev.chrisbanes.insetter.Insetter;
 import mod.hilal.saif.events.EventsHandler;
 import pro.sketchware.databinding.FrLogicListCategoryIconItemBinding;
@@ -284,9 +284,9 @@ public class AddEventActivity extends BaseAppCompatActivity implements View.OnCl
                             jC.a(sc_id).a(projectFile.getJavaName(), eventBean);
                         }
                         if (eventsToAdd.size() == 1) {
-                            bB.a(getApplicationContext(), getApplicationContext().getString(R.string.event_message_new_event), bB.TOAST_NORMAL).show();
+                            ToastUtil.a(getApplicationContext(), getApplicationContext().getString(R.string.event_message_new_event), ToastUtil.TOAST_NORMAL).show();
                         } else if (eventsToAdd.size() > 1) {
-                            bB.a(getApplicationContext(), getApplicationContext().getString(R.string.event_message_new_events), bB.TOAST_NORMAL).show();
+                            ToastUtil.a(getApplicationContext(), getApplicationContext().getString(R.string.event_message_new_events), ToastUtil.TOAST_NORMAL).show();
                         }
                         jC.a(sc_id).k();
                         setResult(RESULT_OK);
@@ -394,8 +394,8 @@ public class AddEventActivity extends BaseAppCompatActivity implements View.OnCl
             EventBean event = events.get(position);
             ImageView imageView = new ImageView(holder.itemView.getContext());
             LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-            layoutParams.setMargins(0, 0, (int) wB.a(getApplicationContext(), 2.0f), 0);
-            int a = (int) wB.a(getApplicationContext(), 16.0f);
+            layoutParams.setMargins(0, 0, (int) ViewUtil.a(getApplicationContext(), 2.0f), 0);
+            int a = (int) ViewUtil.a(getApplicationContext(), 16.0f);
             layoutParams.width = a;
             layoutParams.height = a;
             imageView.setLayoutParams(layoutParams);
@@ -514,7 +514,7 @@ public class AddEventActivity extends BaseAppCompatActivity implements View.OnCl
             } else {
                 holder.binding.container.setBackgroundResource(R.drawable.border_top_corner_grey_no_stroke);
                 holder.binding.imgIcon.animate().scaleX(0.8f).scaleY(0.8f).alpha(0.6f).start();
-                holder.binding.container.setTranslationY(wB.a(getApplicationContext(), 12.0f));
+                holder.binding.container.setTranslationY(ViewUtil.a(getApplicationContext(), 12.0f));
             }
         }
 
@@ -522,8 +522,8 @@ public class AddEventActivity extends BaseAppCompatActivity implements View.OnCl
         @NonNull
         public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
             FrLogicListCategoryIconItemBinding binding = FrLogicListCategoryIconItemBinding.inflate(LayoutInflater.from(parent.getContext()), parent, false);
-            binding.getRoot().setLayoutParams(new RecyclerView.LayoutParams(parent.getMeasuredWidth() / getItemCount(), (int) wB.a(getApplicationContext(), 44.0f)));
-            binding.getRoot().setTranslationY(wB.a(getApplicationContext(), 12.0f));
+            binding.getRoot().setLayoutParams(new RecyclerView.LayoutParams(parent.getMeasuredWidth() / getItemCount(), (int) ViewUtil.a(getApplicationContext(), 44.0f)));
+            binding.getRoot().setTranslationY(ViewUtil.a(getApplicationContext(), 12.0f));
             binding.imgIcon.setAlpha(0.6f);
             binding.imgIcon.setScaleX(0.8f);
             binding.imgIcon.setScaleY(0.8f);

@@ -22,7 +22,7 @@ import com.besome.sketch.lib.base.BaseAppCompatActivity;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import a.a.a.DeviceUtils;
-import a.a.a.bB;
+import a.a.a.ToastUtil;
 import a.a.a.iC;
 import a.a.a.kv;
 import a.a.a.lv;
@@ -117,7 +117,7 @@ public class FirebaseActivity extends BaseAppCompatActivity implements View.OnCl
                     showGetChromeDialog();
                 }
             } else {
-                bB.a(getApplicationContext(), getString(R.string.common_message_check_network), bB.TOAST_NORMAL).show();
+                ToastUtil.a(getApplicationContext(), getString(R.string.common_message_check_network), ToastUtil.TOAST_NORMAL).show();
             }
         }
     }
@@ -137,7 +137,7 @@ public class FirebaseActivity extends BaseAppCompatActivity implements View.OnCl
                 showGetChromeDialog();
             }
         } else {
-            bB.a(getApplicationContext(), getString(R.string.common_message_check_network), bB.TOAST_NORMAL).show();
+            ToastUtil.a(getApplicationContext(), getString(R.string.common_message_check_network), ToastUtil.TOAST_NORMAL).show();
         }
     }
 

@@ -50,18 +50,18 @@ public class wq {
     }
 
     public static void a(Context context, String preferenceName) {
-        DB dataP17 = new DB(context, "P17_" + preferenceName);
-        DB dataP18 = new DB(context, "P18_" + preferenceName);
-        DB dataP13 = new DB(context, "P13_" + preferenceName);
-        DB dataP14 = new DB(context, "P14_" + preferenceName);
+        SharedPrefsStore dataP17 = new SharedPrefsStore(context, "P17_" + preferenceName);
+        SharedPrefsStore dataP18 = new SharedPrefsStore(context, "P18_" + preferenceName);
+        SharedPrefsStore dataP13 = new SharedPrefsStore(context, "P13_" + preferenceName);
+        SharedPrefsStore dataP14 = new SharedPrefsStore(context, "P14_" + preferenceName);
         dataP17.a();
         dataP18.a();
         dataP13.a();
         dataP14.a();
-        DB dataD03 = new DB(context, "D03_" + preferenceName);
-        DB dataD04 = new DB(context, "D04_" + preferenceName);
-        DB dataD01 = new DB(context, "D01_" + preferenceName);
-        DB dataD02 = new DB(context, "D02_" + preferenceName);
+        SharedPrefsStore dataD03 = new SharedPrefsStore(context, "D03_" + preferenceName);
+        SharedPrefsStore dataD04 = new SharedPrefsStore(context, "D04_" + preferenceName);
+        SharedPrefsStore dataD01 = new SharedPrefsStore(context, "D01_" + preferenceName);
+        SharedPrefsStore dataD02 = new SharedPrefsStore(context, "D02_" + preferenceName);
         dataD03.a();
         dataD04.a();
         dataD01.a();

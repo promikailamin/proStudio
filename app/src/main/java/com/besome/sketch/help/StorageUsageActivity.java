@@ -6,7 +6,7 @@ import android.os.StatFs;
 import android.view.View;
 import android.widget.LinearLayout;
 
-import a.a.a.DB;
+import a.a.a.SharedPrefsStore;
 import a.a.a.wq;
 
 import com.besome.sketch.lib.base.BaseAppCompatActivity;
@@ -27,7 +27,7 @@ public class StorageUsageActivity extends BaseAppCompatActivity {
 
     private ActivityStorageUsageBinding binding;
     private final ExecutorService ioExecutor = Executors.newSingleThreadExecutor();
-    private DB prefs;
+    private SharedPrefsStore prefs;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -42,7 +42,7 @@ public class StorageUsageActivity extends BaseAppCompatActivity {
         }
         binding.toolbar.setNavigationOnClickListener(v -> onBackPressed());
 
-        prefs = new DB(this, StorageConstants.NAME);
+        prefs = new SharedPrefsStore(this, StorageConstants.NAME);
         boolean autoDeleteEnabled = prefs.c(StorageConstants.AUTO_DELETE_ENABLED);
         binding.autoDeleteSwitch.setChecked(autoDeleteEnabled);
         binding.autoDeleteAfterRow.setVisibility(autoDeleteEnabled ? View.VISIBLE : View.GONE);

@@ -36,8 +36,8 @@ import mod.jbk.util.SoundPlayingAdapter;
 
 import a.a.a.jC;
 import a.a.a.UiUtils;
-import a.a.a.oB;
-import a.a.a.qA;
+import a.a.a.FileHelper;
+import a.a.a.BaseFragment;
 
 import pro.sketchware.R;
 import pro.sketchware.databinding.FrManageSoundListBinding;
@@ -46,7 +46,7 @@ import pro.sketchware.databinding.ManageSoundListItemBinding;
 import pro.sketchware.utility.FileUtil;
 import pro.sketchware.utility.SketchwareUtil;
 
-public class ProjectSoundsFragment extends qA {
+public class ProjectSoundsFragment extends BaseFragment {
 
     public ArrayList<ProjectResourceBean> sounds;
     public boolean isSelecting = false;
@@ -120,7 +120,7 @@ public class ProjectSoundsFragment extends qA {
     @Override
     public void onActivityCreated(Bundle savedInstanceState) {
         super.onActivityCreated(savedInstanceState);
-        new oB().f(dirPath);
+        new FileHelper().f(dirPath);
         sounds = new ArrayList<>();
         if (savedInstanceState == null) {
             sc_id = requireActivity().getIntent().getStringExtra("sc_id");

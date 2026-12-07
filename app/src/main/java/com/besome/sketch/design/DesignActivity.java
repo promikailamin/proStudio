@@ -78,12 +78,12 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-import a.a.a.DB;
+import a.a.a.SharedPrefsStore;
 import a.a.a.DeviceUtils;
 import a.a.a.Ox;
 import a.a.a.ProjectBuilder;
 import a.a.a.ViewEditorFragment;
-import a.a.a.bB;
+import a.a.a.ToastUtil;
 import a.a.a.bC;
 import a.a.a.br;
 import a.a.a.cC;
@@ -148,8 +148,8 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
     private CoordinatorLayout coordinatorLayout;
     private DrawerLayout drawer;
     private yq q;
-    private DB r;
-    private DB t;
+    private SharedPrefsStore r;
+    private SharedPrefsStore t;
     private Menu bottomMenu;
     private PopupMenu bottomPopupMenu;
     private MaterialButton btnRun;
@@ -481,8 +481,8 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
             sc_id = savedInstanceState.getString("sc_id");
         }
 
-        r = new DB(getApplicationContext(), "P1");
-        t = new DB(getApplicationContext(), "P12");
+        r = new SharedPrefsStore(getApplicationContext(), "P1");
+        t = new SharedPrefsStore(getApplicationContext(), "P12");
 
         Toolbar toolbar = binding.toolbar;
         toolbar.setSubtitle(sc_id);
@@ -1330,7 +1330,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                 activity.runOnUiThread(() -> {
                     if (!activity.isFinishing() && !activity.isDestroyed()) activity.installBuiltApk(runTarget);
                 });
-                DB storagePrefs = new DB(activity.getApplicationContext(), StorageConstants.NAME);
+                SharedPrefsStore storagePrefs = new SharedPrefsStore(activity.getApplicationContext(), StorageConstants.NAME);
                 if (storagePrefs.c(StorageConstants.AUTO_DELETE_ENABLED)
                         && storagePrefs.d(StorageConstants.AUTO_DELETE_AFTER_DAYS) == StorageConstants.BUILD_SUCCESS) {
                     FileUtil.cleanMyScKeepApk(sc_id, activity.q.finalToInstallApkPath);
@@ -1582,7 +1582,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                 jC.d(sc_id).g();
                 jC.d(sc_id).e();
                 activity.runOnUiThread(() -> {
-                    bB.a(activity.getApplicationContext(), Helper.getResString(R.string.common_message_complete_save), bB.TOAST_NORMAL).show();
+                    ToastUtil.a(activity.getApplicationContext(), Helper.getResString(R.string.common_message_complete_save), ToastUtil.TOAST_NORMAL).show();
                     activity.h();
                 });
             }
@@ -1613,7 +1613,7 @@ public class DesignActivity extends BaseAppCompatActivity implements View.OnClic
                 jC.d(sc_id).h();
                 activity.saveVersionCodeInformationToProject();
                 activity.runOnUiThread(() -> {
-                    bB.a(activity.getApplicationContext(), Helper.getResString(R.string.common_message_complete_save), bB.TOAST_NORMAL).show();
+                    ToastUtil.a(activity.getApplicationContext(), Helper.getResString(R.string.common_message_complete_save), ToastUtil.TOAST_NORMAL).show();
                     activity.h();
                     activity.finish();
                 });

@@ -31,8 +31,8 @@ import mod.jbk.util.AudioMetadata;
 import mod.jbk.util.SoundPlayingAdapter;
 
 import a.a.a.UiUtils;
-import a.a.a.oB;
-import a.a.a.qA;
+import a.a.a.FileHelper;
+import a.a.a.BaseFragment;
 import a.a.a.Qp;
 import a.a.a.wq;
 
@@ -41,7 +41,7 @@ import pro.sketchware.databinding.FrManageSoundListBinding;
 import pro.sketchware.databinding.ManageSoundBinding;
 import pro.sketchware.databinding.ManageSoundListItemBinding;
 
-public class CollectionSoundsFragment extends qA {
+public class CollectionSoundsFragment extends BaseFragment {
     private String sc_id;
     private ArrayList<ProjectResourceBean> sounds;
     private String dirPath = "";
@@ -69,7 +69,7 @@ public class CollectionSoundsFragment extends qA {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        oB fileUtil = new oB();
+        FileHelper fileUtil = new FileHelper();
         // create dirs if they don't exist
         fileUtil.f(dirPath);
         if (savedInstanceState == null) {

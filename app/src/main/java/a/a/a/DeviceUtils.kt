@@ -17,7 +17,7 @@ import java.util.Locale
 @Suppress("DEPRECATION")
 object DeviceUtils {
     @JvmStatic
-    fun a(context: Context): Int = wB.a(context, 48.0f).toInt()
+    fun a(context: Context): Int = ViewUtil.a(context, 48.0f).toInt()
 
     @JvmStatic
     fun a(): String? {

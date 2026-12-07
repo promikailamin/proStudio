@@ -9,7 +9,7 @@ public class Cx {
     public static Cx a;
     public static int b = 10;
     public HashMap<String, ArrayList<String>> c;
-    public DB d;
+    public SharedPrefsStore d;
 
     public static Cx a() {
         if (a == null) {
@@ -32,7 +32,7 @@ public class Cx {
         }
         c.clear();
         if (d == null) {
-            d = new DB(context, "P26");
+            d = new SharedPrefsStore(context, "P26");
         }
     }
 

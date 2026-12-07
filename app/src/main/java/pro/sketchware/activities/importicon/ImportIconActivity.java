@@ -43,10 +43,10 @@ import java.util.Objects;
 import java.util.stream.Stream;
 
 import a.a.a.KB;
-import a.a.a.MA;
+import a.a.a.BaseAsyncTask;
 import a.a.a.ResNameValidator;
 import a.a.a.UiUtils;
-import a.a.a.oB;
+import a.a.a.FileHelper;
 import a.a.a.uq;
 import a.a.a.wq;
 import mod.hey.studios.util.Helper;
@@ -105,7 +105,7 @@ public class ImportIconActivity extends BaseAppCompatActivity implements IconAda
     }
 
     private boolean doExtractedIconsExist() {
-        return new oB().e(wq.getExtractedIconPackStoreLocation());
+        return new FileHelper().e(wq.getExtractedIconPackStoreLocation());
     }
 
     private void extractIcons() {
@@ -470,7 +470,7 @@ public class ImportIconActivity extends BaseAppCompatActivity implements IconAda
         }
     }
 
-    private static class InitialIconLoader extends MA {
+    private static class InitialIconLoader extends BaseAsyncTask {
         private final WeakReference<ImportIconActivity> activity;
 
         public InitialIconLoader(ImportIconActivity activity) {
@@ -501,7 +501,7 @@ public class ImportIconActivity extends BaseAppCompatActivity implements IconAda
 
     }
 
-    private static class IconColorChangedIconLoader extends MA {
+    private static class IconColorChangedIconLoader extends BaseAsyncTask {
         private final WeakReference<ImportIconActivity> activity;
 
         public IconColorChangedIconLoader(ImportIconActivity activity) {

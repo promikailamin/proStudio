@@ -71,7 +71,7 @@ class iI {
         if (!file.exists()) {
             file.mkdirs()
         }
-        oB().a(str, bytes)
+        FileHelper().a(str, bytes)
     }
 
     @Throws(Exception::class)

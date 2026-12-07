@@ -9,12 +9,12 @@ import java.util.Comparator;
 import java.util.HashMap;
 
 public class lC {
-    public static DB a;
+    public static SharedPrefsStore a;
 
     public static ArrayList<HashMap<String, Object>> a() {
         String str = "project";
         ArrayList<HashMap<String, Object>> arrayList = new ArrayList<>();
-        oB oBVar = new oB();
+        FileHelper oBVar = new FileHelper();
         File[] listFiles = new File(wq.n()).listFiles();
         if (listFiles == null) {
             return arrayList;
@@ -47,7 +47,7 @@ public class lC {
     public static void a(Context context, String str) {
         File file = new File(wq.c(str));
         if (file.exists()) {
-            oB oBVar = new oB();
+            FileHelper oBVar = new FileHelper();
             oBVar.a(file);
             oBVar.b(wq.d(str));
             StringBuilder stringBuilder = new StringBuilder();
@@ -75,25 +75,25 @@ public class lC {
             stringBuilder = new StringBuilder();
             stringBuilder.append("D01_");
             stringBuilder.append(str);
-            new DB(context, stringBuilder.toString()).a();
+            new SharedPrefsStore(context, stringBuilder.toString()).a();
             stringBuilder = new StringBuilder();
             stringBuilder.append("D02_");
             stringBuilder.append(str);
-            new DB(context, stringBuilder.toString()).a();
+            new SharedPrefsStore(context, stringBuilder.toString()).a();
             stringBuilder = new StringBuilder();
             stringBuilder.append("D03_");
             stringBuilder.append(str);
-            new DB(context, stringBuilder.toString()).a();
+            new SharedPrefsStore(context, stringBuilder.toString()).a();
             stringBuilder = new StringBuilder();
             stringBuilder.append("D04_");
             stringBuilder.append(str);
-            new DB(context, stringBuilder.toString()).a();
+            new SharedPrefsStore(context, stringBuilder.toString()).a();
         }
     }
 
     public static void a(Context context, boolean z) {
         if (a == null) {
-            a = new DB(context, "P15");
+            a = new SharedPrefsStore(context, "P15");
         }
     }
 
@@ -105,7 +105,7 @@ public class lC {
         str = wq.c(str);
         str = str + File.separator + "project";
         String a = JsonMapUtils.a(hashMap);
-        oB oBVar = new oB();
+        FileHelper oBVar = new FileHelper();
         try {
             oBVar.a(str, oBVar.d(a));
         } catch (Throwable e) {
@@ -123,7 +123,7 @@ public class lC {
 
     public static HashMap<String, Object> b(String str) {
         Throwable e;
-        oB oBVar = new oB();
+        FileHelper oBVar = new FileHelper();
         HashMap<String, Object> hashMap = null;
         try {
             String c = wq.c(str);
@@ -151,7 +151,7 @@ public class lC {
         File file = new File(wq.c(str));
         if (file.exists()) {
             String path = file + File.separator + "project";
-            oB fileUtil = new oB();
+            FileHelper fileUtil = new FileHelper();
             try {
                 HashMap<String, Object> a = JsonMapUtils.a(fileUtil.a(fileUtil.h(path)));
                 if (MapUtils.c(a, "sc_id").equals(str)) {

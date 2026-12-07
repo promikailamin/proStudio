@@ -17,7 +17,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import a.a.a.oq;
-import a.a.a.qA;
+import a.a.a.BaseFragment;
 import mod.hey.studios.util.Helper;
 import mod.hilal.saif.activities.tools.IconSelectorDialog;
 import mod.hilal.saif.events.EventsHandler;
@@ -27,7 +27,7 @@ import pro.sketchware.databinding.FragmentEventsManagerCreatorBinding;
 import pro.sketchware.utility.FileUtil;
 import pro.sketchware.utility.SketchwareUtil;
 
-public class EventsManagerCreatorFragment extends qA {
+public class EventsManagerCreatorFragment extends BaseFragment {
 
     private String _code;
     private String _desc;

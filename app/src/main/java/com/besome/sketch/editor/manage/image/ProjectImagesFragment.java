@@ -54,9 +54,9 @@ import java.util.Objects;
 import a.a.a.iB;
 import a.a.a.jC;
 import a.a.a.kC;
-import a.a.a.oB;
-import a.a.a.qA;
-import a.a.a.bB;
+import a.a.a.FileHelper;
+import a.a.a.BaseFragment;
+import a.a.a.ToastUtil;
 
 import pro.sketchware.R;
 import pro.sketchware.activities.importicon.ImportIconActivity;
@@ -65,7 +65,7 @@ import pro.sketchware.databinding.ManageImageListItemBinding;
 import pro.sketchware.utility.FilePathUtil;
 import pro.sketchware.utility.SvgUtils;
 
-public class ProjectImagesFragment extends qA {
+public class ProjectImagesFragment extends BaseFragment {
 
     private final FilePathUtil fpu = new FilePathUtil();
     public boolean isSelecting = false;
@@ -94,7 +94,7 @@ public class ProjectImagesFragment extends qA {
             addNewColorFilterInfo(selectedColorHex, selectedColor, images.size());
 
             addImage(icon);
-            bB.a(requireActivity(), getString(R.string.design_manager_message_add_complete), bB.TOAST_NORMAL).show();
+            ToastUtil.a(requireActivity(), getString(R.string.design_manager_message_add_complete), ToastUtil.TOAST_NORMAL).show();
         }
     });
     private final ActivityResultLauncher<Intent> showAddImageDialog = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
@@ -110,7 +110,7 @@ public class ProjectImagesFragment extends qA {
             adapter.notifyItemRangeInserted(images.size() - addedImages.size(), addedImages.size());
             updateGuideVisibility();
             ((ManageImageActivity) requireActivity()).l().refreshData();
-            bB.a(requireActivity(), getString(R.string.design_manager_message_add_complete), bB.TOAST_NORMAL).show();
+            ToastUtil.a(requireActivity(), getString(R.string.design_manager_message_add_complete), ToastUtil.TOAST_NORMAL).show();
         }
     });
     private final ActivityResultLauncher<Intent> showImageDetailsDialog = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
@@ -132,7 +132,7 @@ public class ProjectImagesFragment extends qA {
             }
             updateGuideVisibility();
             ((ManageImageActivity) requireActivity()).l().refreshData();
-            bB.a(requireActivity(), getString(R.string.design_manager_message_edit_complete), bB.TOAST_NORMAL).show();
+            ToastUtil.a(requireActivity(), getString(R.string.design_manager_message_edit_complete), ToastUtil.TOAST_NORMAL).show();
         }
     });
 
@@ -320,7 +320,7 @@ public class ProjectImagesFragment extends qA {
             images = savedInstanceState.getParcelableArrayList("images");
         }
         // mkdirs
-        new oB().f(projectImagesDirectory);
+        new FileHelper().f(projectImagesDirectory);
         adapter.notifyDataSetChanged();
         updateGuideVisibility();
     }
@@ -359,7 +359,7 @@ public class ProjectImagesFragment extends qA {
                 deleteSelected();
                 a(false);
                 updateGuideVisibility();
-                bB.a(requireActivity(), getString(R.string.common_message_complete_delete), bB.TOAST_WARNING).show();
+                ToastUtil.a(requireActivity(), getString(R.string.common_message_complete_delete), ToastUtil.TOAST_WARNING).show();
                 fab.show();
             }
         });
@@ -445,10 +445,10 @@ public class ProjectImagesFragment extends qA {
         }
         addImages(imagesToAdd);
         if (!duplicateNames.isEmpty()) {
-            bB.a(requireActivity(), getString(R.string.common_message_name_unavailable) + "\n" +
-                    "[" + String.join(", ", duplicateNames) + "]", bB.TOAST_WARNING).show();
+            ToastUtil.a(requireActivity(), getString(R.string.common_message_name_unavailable) + "\n" +
+                    "[" + String.join(", ", duplicateNames) + "]", ToastUtil.TOAST_WARNING).show();
         } else {
-            bB.a(requireActivity(), getString(R.string.design_manager_message_import_complete), bB.TOAST_WARNING).show();
+            ToastUtil.a(requireActivity(), getString(R.string.design_manager_message_import_complete), ToastUtil.TOAST_WARNING).show();
         }
         adapter.notifyDataSetChanged();
         updateGuideVisibility();

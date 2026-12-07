@@ -33,7 +33,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import a.a.a.DeviceUtils;
-import a.a.a.bB;
+import a.a.a.ToastUtil;
 import a.a.a.jC;
 import a.a.a.sq;
 import a.a.a.wq;
@@ -273,11 +273,11 @@ public class ColorPickerDialog extends PopupWindow {
             colorGroupItem.tvColorName.setOnClickListener(v -> {
                 l = finalJ;
                 if (finalJ == 0 && colorGroups.get(finalJ).length == 0) {
-                    bB.b(activity, activity.getString(R.string.picker_color_custom_color_not_found), 1).show();
+                    ToastUtil.b(activity, activity.getString(R.string.picker_color_custom_color_not_found), 1).show();
                     return;
                 }
                 if (finalJ == 1 && colorGroups.get(finalJ).length == 0) {
-                    bB.b(activity, activity.getString(R.string.picker_color_xml_is_empty), 1).show();
+                    ToastUtil.b(activity, activity.getString(R.string.picker_color_xml_is_empty), 1).show();
                     return;
                 }
                 if (sc_id != null && finalJ == 2 && !material3LibraryManager.isMaterial3Enabled()) {
@@ -576,7 +576,7 @@ public class ColorPickerDialog extends PopupWindow {
     private void savePickedColor(String color) {
         ArrayList<String> savedColors = readCustomColors();
         if (savedColors.contains(color)) {
-            bB.b(activity, activity.getString(R.string.picker_color_already_exist), 0).show();
+            ToastUtil.b(activity, activity.getString(R.string.picker_color_already_exist), 0).show();
         } else {
             savedColors.add(0, color);
             saveCustomColors(savedColors);

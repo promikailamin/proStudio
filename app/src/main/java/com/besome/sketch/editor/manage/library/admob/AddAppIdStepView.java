@@ -12,7 +12,7 @@ import com.besome.sketch.beans.ProjectLibraryBean;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import a.a.a.Uu;
-import a.a.a.bB;
+import a.a.a.ToastUtil;
 import a.a.a.gB;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
@@ -38,7 +38,7 @@ public class AddAppIdStepView extends LinearLayout implements Uu, View.OnClickLi
         if (!isEmpty(Helper.getText(binding.textId))) {
             return true;
         } else {
-            bB.a(getContext(), Helper.getResString(R.string.design_library_admob_setting_message_add_app_id), 1).show();
+            ToastUtil.a(getContext(), Helper.getResString(R.string.design_library_admob_setting_message_add_app_id), 1).show();
             return false;
         }
     }

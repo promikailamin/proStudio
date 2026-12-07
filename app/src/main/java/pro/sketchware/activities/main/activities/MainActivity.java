@@ -38,7 +38,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.Objects;
 
-import a.a.a.DB;
+import a.a.a.SharedPrefsStore;
 import a.a.a.DeviceUtils;
 import mod.hey.studios.project.backup.BackupFactory;
 import mod.hey.studios.project.backup.BackupRestoreManager;
@@ -60,7 +60,7 @@ public class MainActivity extends BasePermissionAppCompatActivity {
     private static final String PROJECTS_FRAGMENT_TAG = "projects_fragment";
     private static final String PROJECTS_STORE_FRAGMENT_TAG = "projects_store_fragment";
     private ActionBarDrawerToggle drawerToggle;
-    private DB u;
+    private SharedPrefsStore u;
     private Snackbar storageAccessDenied;
     private MainBinding binding;
     private final OnBackPressedCallback closeDrawer = new OnBackPressedCallback(false) {
@@ -146,7 +146,7 @@ public class MainActivity extends BasePermissionAppCompatActivity {
         binding.statusBarOverlapper.setMinimumHeight(UI.getStatusBarHeight(this));
         UI.addSystemWindowInsetToPadding(binding.appbar, true, false, true, false);
 
-        u = new DB(getApplicationContext(), "U1");
+        u = new SharedPrefsStore(getApplicationContext(), "U1");
         int u1I0 = u.a("U1I0", -1);
         long u1I1 = u.e("U1I1");
         if (u1I1 <= 0) {

@@ -26,7 +26,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 
-import a.a.a.DB;
+import a.a.a.SharedPrefsStore;
 import a.a.a.lC;
 import a.a.a.UiUtils;
 import a.a.a.wq;
@@ -42,7 +42,7 @@ import pro.sketchware.databinding.MyprojectsItemBinding;
 public class ProjectsAdapter extends RecyclerView.Adapter<ProjectsAdapter.ProjectViewHolder> {
     private final ProjectsFragment projectsFragment;
     private final Activity activity;
-    private final DB preference;
+    private final SharedPrefsStore preference;
     private List<HashMap<String, Object>> shownProjects = new ArrayList<>();
     private List<HashMap<String, Object>> allProjects;
 
@@ -50,7 +50,7 @@ public class ProjectsAdapter extends RecyclerView.Adapter<ProjectsAdapter.Projec
         this.projectsFragment = projectsFragment;
         activity = projectsFragment.requireActivity();
         this.allProjects = allProjects;
-        preference = new DB(activity, "project");
+        preference = new SharedPrefsStore(activity, "project");
 
     }
 

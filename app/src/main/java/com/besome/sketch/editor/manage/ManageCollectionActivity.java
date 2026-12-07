@@ -54,7 +54,7 @@ import a.a.a.Op;
 import a.a.a.Pp;
 import a.a.a.Qp;
 import a.a.a.Rp;
-import a.a.a.bB;
+import a.a.a.ToastUtil;
 import a.a.a.UiUtils;
 import a.a.a.wq;
 import mod.hey.studios.util.Helper;
@@ -366,7 +366,7 @@ public class ManageCollectionActivity extends BaseAppCompatActivity implements V
             fab.show();
         }
 
-        bB.a(getApplicationContext(), Helper.getResString(R.string.common_message_complete_delete), 1).show();
+        ToastUtil.a(getApplicationContext(), Helper.getResString(R.string.common_message_complete_delete), 1).show();
         collectionAdapter.notifyDataSetChanged();
     }
 

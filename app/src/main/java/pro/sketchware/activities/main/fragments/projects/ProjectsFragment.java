@@ -40,7 +40,7 @@ import java.util.concurrent.Executors;
 import java.util.stream.IntStream;
 
 import a.a.a.DA;
-import a.a.a.DB;
+import a.a.a.SharedPrefsStore;
 import a.a.a.lC;
 import dev.chrisbanes.insetter.Insetter;
 import mod.hey.studios.project.ProjectTracker;
@@ -70,7 +70,7 @@ public class ProjectsFragment extends DA {
             }
         }
     });
-    private DB preference;
+    private SharedPrefsStore preference;
     private SearchView projectsSearchView;
     private MenuProvider menuProvider;
     private int refreshGeneration;
@@ -141,7 +141,7 @@ public class ProjectsFragment extends DA {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        preference = new DB(requireContext(), "project");
+        preference = new SharedPrefsStore(requireContext(), "project");
 
         ExtendedFloatingActionButton fab = requireActivity().findViewById(R.id.create_new_project);
         fab.setOnClickListener((v) -> toProjectSettingsActivity());

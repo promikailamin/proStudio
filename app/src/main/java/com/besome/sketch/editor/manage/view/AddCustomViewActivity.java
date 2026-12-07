@@ -15,7 +15,7 @@ import com.google.android.material.textfield.TextInputEditText;
 import java.util.ArrayList;
 
 import a.a.a.YB;
-import a.a.a.bB;
+import a.a.a.ToastUtil;
 import a.a.a.rq;
 import a.a.a.uq;
 import mod.hey.studios.util.Helper;
@@ -75,7 +75,7 @@ public class AddCustomViewActivity extends BaseDialogActivity implements View.On
             }
 
             setResult(RESULT_OK, intent);
-            bB.a(getApplicationContext(), Helper.getResString(R.string.design_manager_message_add_complete), 0).show();
+            ToastUtil.a(getApplicationContext(), Helper.getResString(R.string.design_manager_message_add_complete), 0).show();
             finish();
         } else if (id == R.id.common_dialog_default_button) {
             Intent intent = new Intent(getApplicationContext(), PresetSettingActivity.class);

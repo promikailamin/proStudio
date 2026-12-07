@@ -33,10 +33,10 @@ import java.lang.ref.WeakReference;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-import a.a.a.By;
+import a.a.a.CompileException;
 import a.a.a.Fw;
-import a.a.a.MA;
-import a.a.a.bB;
+import a.a.a.BaseAsyncTask;
+import a.a.a.ToastUtil;
 import a.a.a.eC;
 import a.a.a.jC;
 import a.a.a.UiUtils;
@@ -234,7 +234,7 @@ public class ManageViewActivity extends BaseAppCompatActivity implements OnClick
                     a(false);
                     activitiesFragment.g();
                     customViewsFragment.g();
-                    bB.a(getApplicationContext(), getString(R.string.common_message_complete_delete), bB.TOAST_WARNING).show();
+                    ToastUtil.a(getApplicationContext(), getString(R.string.common_message_complete_delete), ToastUtil.TOAST_WARNING).show();
                     s.show();
                 }
             } else if (viewId == R.id.fab) {
@@ -340,7 +340,7 @@ public class ManageViewActivity extends BaseAppCompatActivity implements OnClick
         super.onSaveInstanceState(newState);
     }
 
-    private static class a extends MA {
+    private static class a extends BaseAsyncTask {
         private final WeakReference<ManageViewActivity> activity;
 
         public a(ManageViewActivity activity) {
@@ -363,14 +363,14 @@ public class ManageViewActivity extends BaseAppCompatActivity implements OnClick
         }
 
         @Override
-        public void b() throws By {
+        public void b() throws CompileException {
             var activity = this.activity.get();
             try {
                 publishProgress(activity.getString(R.string.common_message_progress));
                 activity.m();
             } catch (Exception e) {
                 e.printStackTrace();
-                throw new By(activity.getString(R.string.common_error_unknown));
+                throw new CompileException(activity.getString(R.string.common_error_unknown));
             }
         }
 

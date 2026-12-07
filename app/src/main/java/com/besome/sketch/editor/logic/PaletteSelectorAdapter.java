@@ -16,7 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import a.a.a.Vs;
-import a.a.a.wB;
+import a.a.a.ViewUtil;
 import pro.sketchware.R;
 import pro.sketchware.databinding.PaletteSelectorItemBinding;
 
@@ -67,7 +67,7 @@ public class PaletteSelectorAdapter extends RecyclerView.Adapter<PaletteSelector
                 position == selectedPosition ?
                         isColorLight(color) ? getColor(context, R.attr.colorOnSurface) : getColor(context, R.attr.colorOnSurfaceInverse)
                         : getColor(context, R.attr.colorOnSurface));
-        holder.binding.bg.getLayoutParams().width = position == selectedPosition ? ViewGroup.LayoutParams.MATCH_PARENT : (int) wB.a(context, 4f);
+        holder.binding.bg.getLayoutParams().width = position == selectedPosition ? ViewGroup.LayoutParams.MATCH_PARENT : (int) ViewUtil.a(context, 4f);
 
         holder.itemView.setOnClickListener(v -> {
             selectedPosition = holder.getAbsoluteAdapterPosition();

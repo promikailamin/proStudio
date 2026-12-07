@@ -77,7 +77,7 @@ import java.util.regex.Pattern;
 import a.a.a.Gx;
 import a.a.a.kC;
 import a.a.a.lC;
-import a.a.a.wB;
+import a.a.a.ViewUtil;
 import a.a.a.wq;
 import a.a.a.MapUtils;
 import a.a.a.NinePatchUtils;
@@ -429,10 +429,10 @@ public class ViewPane extends RelativeLayout {
                 LayoutParams layoutParams = new LayoutParams(
                         ViewGroup.LayoutParams.WRAP_CONTENT,
                         ViewGroup.LayoutParams.WRAP_CONTENT);
-                layoutParams.leftMargin = (int) wB.a(getContext(), (float) viewBean.layout.marginLeft);
-                layoutParams.topMargin = (int) wB.a(getContext(), (float) viewBean.layout.marginTop);
-                layoutParams.rightMargin = (int) wB.a(getContext(), (float) viewBean.layout.marginRight);
-                layoutParams.bottomMargin = (int) wB.a(getContext(), (float) viewBean.layout.marginBottom);
+                layoutParams.leftMargin = (int) ViewUtil.a(getContext(), (float) viewBean.layout.marginLeft);
+                layoutParams.topMargin = (int) ViewUtil.a(getContext(), (float) viewBean.layout.marginTop);
+                layoutParams.rightMargin = (int) ViewUtil.a(getContext(), (float) viewBean.layout.marginRight);
+                layoutParams.bottomMargin = (int) ViewUtil.a(getContext(), (float) viewBean.layout.marginBottom);
                 int layoutGravity = viewBean.layout.layoutGravity;
                 if ((layoutGravity & Gravity.LEFT) == Gravity.LEFT) {
                     layoutParams.addRule(RelativeLayout.ALIGN_PARENT_LEFT);
@@ -507,8 +507,8 @@ public class ViewPane extends RelativeLayout {
                 }
                 view.setRotation(viewBean.image.rotate);
                 view.setAlpha(viewBean.alpha);
-                view.setTranslationX(wB.a(getContext(), viewBean.translationX));
-                view.setTranslationY(wB.a(getContext(), viewBean.translationY));
+                view.setTranslationX(ViewUtil.a(getContext(), viewBean.translationX));
+                view.setTranslationY(ViewUtil.a(getContext(), viewBean.translationY));
                 view.setScaleX(viewBean.scaleX);
                 view.setScaleY(viewBean.scaleY);
                 view.setVisibility(View.VISIBLE);
@@ -517,8 +517,8 @@ public class ViewPane extends RelativeLayout {
             updateLayout(view, viewBean);
             view.setRotation(viewBean.image.rotate);
             view.setAlpha(viewBean.alpha);
-            view.setTranslationX(wB.a(getContext(), viewBean.translationX));
-            view.setTranslationY(wB.a(getContext(), viewBean.translationY));
+            view.setTranslationX(ViewUtil.a(getContext(), viewBean.translationX));
+            view.setTranslationY(ViewUtil.a(getContext(), viewBean.translationY));
             view.setScaleX(viewBean.scaleX);
             view.setScaleY(viewBean.scaleY);
             String backgroundResource = viewBean.layout.backgroundResource;
@@ -1167,16 +1167,16 @@ public class ViewPane extends RelativeLayout {
         int width = layoutBean.width;
         int height = layoutBean.height;
         if (width > 0) {
-            width = (int) wB.a(getContext(), (float) viewBean.layout.width);
+            width = (int) ViewUtil.a(getContext(), (float) viewBean.layout.width);
         }
         if (height > 0) {
-            height = (int) wB.a(getContext(), (float) viewBean.layout.height);
+            height = (int) ViewUtil.a(getContext(), (float) viewBean.layout.height);
         }
 
-        int leftMargin = (int) wB.a(getContext(), (float) viewBean.layout.marginLeft);
-        int topMargin = (int) wB.a(getContext(), (float) viewBean.layout.marginTop);
-        int rightMargin = (int) wB.a(getContext(), (float) viewBean.layout.marginRight);
-        int bottomMargin = (int) wB.a(getContext(), (float) viewBean.layout.marginBottom);
+        int leftMargin = (int) ViewUtil.a(getContext(), (float) viewBean.layout.marginLeft);
+        int topMargin = (int) ViewUtil.a(getContext(), (float) viewBean.layout.marginTop);
+        int rightMargin = (int) ViewUtil.a(getContext(), (float) viewBean.layout.marginRight);
+        int bottomMargin = (int) ViewUtil.a(getContext(), (float) viewBean.layout.marginBottom);
 
         if (viewBean.layout.backgroundResColor == null) {
             view.setBackgroundColor(viewBean.layout.backgroundColor);

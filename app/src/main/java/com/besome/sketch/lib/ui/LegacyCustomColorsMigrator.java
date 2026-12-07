@@ -9,7 +9,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
-import a.a.a.DB;
+import a.a.a.SharedPrefsStore;
 import a.a.a.wq;
 import pro.sketchware.utility.FileUtil;
 import pro.sketchware.utility.GsonUtils;
@@ -18,7 +18,7 @@ import pro.sketchware.utility.GsonUtils;
  * TEMPORARY MIGRATION UTILITY
  *
  * Migrates legacy custom colors & Material 3 attribute names from
- * SharedPreferences (DB "P24" / keys "P24I1", "P24I2") to the new
+ * SharedPreferences (SharedPrefsStore "P24" / keys "P24I1", "P24I2") to the new
  * file-based storage at {@link wq#getCustomColors()}.
  *
  * Why: older versions stored these in SharedPreferences, which get wiped
@@ -43,7 +43,7 @@ final class LegacyCustomColorsMigrator {
     private LegacyCustomColorsMigrator() {}
 
     static void migrateIfNeeded(Context context) {
-        DB pref = new DB(context, PREF_NAME);
+        SharedPrefsStore pref = new SharedPrefsStore(context, PREF_NAME);
 
         String rawColors = pref.f(KEY_COLORS);
         String rawAttrs = pref.f(KEY_ATTRS);

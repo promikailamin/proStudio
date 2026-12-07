@@ -12,7 +12,7 @@ import pro.sketchware.R;
 import pro.sketchware.databinding.CustomToastBinding;
 import pro.sketchware.utility.ThemeUtils;
 
-public class bB {
+public class ToastUtil {
 
     public static final int TOAST_NORMAL = 0;
     public static final int TOAST_WARNING = 1;
@@ -45,8 +45,8 @@ public class bB {
             toast.setDuration(duration);
             toast.setGravity(
                     gravity,
-                    (int) wB.a(themedContext, xOffset),
-                    (int) wB.a(themedContext, yOffset)
+                    (int) ViewUtil.a(themedContext, xOffset),
+                    (int) ViewUtil.a(themedContext, yOffset)
             );
             toast.setView(binding.getRoot());
 

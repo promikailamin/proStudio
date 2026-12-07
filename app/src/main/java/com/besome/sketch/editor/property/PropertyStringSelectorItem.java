@@ -18,7 +18,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import a.a.a.Kw;
 import a.a.a.UiUtils;
 import a.a.a.sq;
-import a.a.a.wB;
+import a.a.a.ViewUtil;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
 import pro.sketchware.databinding.PropertyPopupSelectorSingleBinding;
@@ -180,8 +180,8 @@ public class PropertyStringSelectorItem extends RelativeLayout implements View.O
         LinearLayout.LayoutParams layoutParams = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
-        layoutParams.topMargin = (int) wB.a(getContext(), 4.0f);
-        layoutParams.bottomMargin = (int) wB.a(getContext(), 4.0f);
+        layoutParams.topMargin = (int) ViewUtil.a(getContext(), 4.0f);
+        layoutParams.bottomMargin = (int) ViewUtil.a(getContext(), 4.0f);
         radioButton.setGravity(Gravity.CENTER | Gravity.LEFT);
         radioButton.setLayoutParams(layoutParams);
         return radioButton;

@@ -11,7 +11,7 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import a.a.a.UiUtils;
-import a.a.a.wB;
+import a.a.a.ViewUtil;
 import pro.sketchware.databinding.CommonDialogLayoutBinding;
 
 public class BaseDialogActivity extends BaseAppCompatActivity {
@@ -59,7 +59,7 @@ public class BaseDialogActivity extends BaseAppCompatActivity {
 
     @Override
     public void setContentView(int layoutResID) {
-        wB.a(this, dialogContentView, layoutResID);
+        ViewUtil.a(this, dialogContentView, layoutResID);
     }
 
     public void a(boolean var1) {

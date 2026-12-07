@@ -31,7 +31,7 @@ import a.a.a.Kw;
 import a.a.a.jC;
 import a.a.a.kC;
 import a.a.a.UiUtils;
-import a.a.a.wB;
+import a.a.a.ViewUtil;
 import mod.bobur.VectorDrawableLoader;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
@@ -278,7 +278,7 @@ public class PropertyResourceItem extends RelativeLayout implements View.OnClick
 
     private View setImageViewContent(String image) {
         ImageView imageView = new ImageView(getContext());
-        int size = (int) (48 * wB.a(getContext(), 1f));
+        int size = (int) (48 * ViewUtil.a(getContext(), 1f));
         imageView.setLayoutParams(new LinearLayout.LayoutParams(size, size));
         imageView.setScaleType(ImageView.ScaleType.CENTER_CROP);
         imageView.setBackgroundResource(R.drawable.bg_outline);

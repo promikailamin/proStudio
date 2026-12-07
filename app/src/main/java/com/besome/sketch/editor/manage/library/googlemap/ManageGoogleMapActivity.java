@@ -18,7 +18,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.materialswitch.MaterialSwitch;
 
 import a.a.a.DeviceUtils;
-import a.a.a.bB;
+import a.a.a.ToastUtil;
 import a.a.a.iC;
 import a.a.a.UiUtils;
 import mod.hey.studios.util.Helper;
@@ -50,7 +50,7 @@ public class ManageGoogleMapActivity extends BaseAppCompatActivity implements Vi
                 downloadChromeDialog();
             }
         } else {
-            bB.a(getApplicationContext(), Helper.getResString(R.string.common_message_check_network), 0).show();
+            ToastUtil.a(getApplicationContext(), Helper.getResString(R.string.common_message_check_network), 0).show();
         }
     }
 
@@ -122,7 +122,7 @@ public class ManageGoogleMapActivity extends BaseAppCompatActivity implements Vi
                 intent.putExtra("google_map", googleMapLibraryBean);
                 setResult(RESULT_OK, intent);
                 if (Helper.getText(editApiKey).isEmpty() && libSwitch.isChecked()) {
-                    bB.a(getApplicationContext(), Helper.getResString(R.string.manage_google_map_api_key_cant_be_empty), Toast.LENGTH_SHORT).show();
+                    ToastUtil.a(getApplicationContext(), Helper.getResString(R.string.manage_google_map_api_key_cant_be_empty), Toast.LENGTH_SHORT).show();
                 } else {
                     finish();
                 }

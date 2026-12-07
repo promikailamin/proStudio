@@ -14,7 +14,7 @@ import java.util.Optional;
 import a.a.a.Jp;
 import a.a.a.KB;
 import a.a.a.ProjectBuilder;
-import a.a.a.oB;
+import a.a.a.FileHelper;
 import pro.sketchware.SketchApplication;
 
 public class BuiltInLibraries {
@@ -574,7 +574,7 @@ public class BuiltInLibraries {
         String testkeyDirectoryPath = new File(BuiltInLibraries.EXTRACTED_COMPILE_ASSETS_PATH, "testkey").getAbsolutePath();
 
         String baseAssetsPath = "libs" + File.separator;
-        oB fileUtil = new oB(false);
+        FileHelper fileUtil = new FileHelper(false);
 
         maybeExtractAndroidJar(progressReceivers);
 
@@ -622,7 +622,7 @@ public class BuiltInLibraries {
                 receiver.onProgress("Extracting built-in android.jar...", 7);
             }
             /* Delete android.jar */
-            new oB().c(EXTRACTED_COMPILE_ASSETS_PATH.getAbsolutePath() + File.separator + "android.jar");
+            new FileHelper().c(EXTRACTED_COMPILE_ASSETS_PATH.getAbsolutePath() + File.separator + "android.jar");
             /* Extract android.jar.zip to android.jar */
             new KB().a(androidJarPath, EXTRACTED_COMPILE_ASSETS_PATH.getAbsolutePath());
         }

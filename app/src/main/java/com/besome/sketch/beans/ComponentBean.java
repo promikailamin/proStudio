@@ -160,7 +160,7 @@ public class ComponentBean extends CollapsibleBean implements Parcelable {
             case COMPONENT_TYPE_CALENDAR -> "Calendar";
             case COMPONENT_TYPE_VIBRATOR -> "Vibrator";
             case COMPONENT_TYPE_TIMERTASK -> "Timer";
-            case COMPONENT_TYPE_FIREBASE -> "Firebase DB";
+            case COMPONENT_TYPE_FIREBASE -> "Firebase SharedPrefsStore";
             case COMPONENT_TYPE_DIALOG -> "Dialog";
             case COMPONENT_TYPE_MEDIAPLAYER -> "MediaPlayer";
             case COMPONENT_TYPE_SOUNDPOOL -> "SoundPool";

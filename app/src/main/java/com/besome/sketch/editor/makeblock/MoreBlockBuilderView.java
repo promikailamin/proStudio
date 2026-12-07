@@ -19,10 +19,10 @@ import java.util.regex.Pattern;
 
 import a.a.a.Rs;
 import a.a.a.ZB;
-import a.a.a.bB;
+import a.a.a.ToastUtil;
 import a.a.a.UiUtils;
 import a.a.a.uq;
-import a.a.a.wB;
+import a.a.a.ViewUtil;
 import mod.hey.studios.moreblock.MoreblockValidator;
 import mod.hey.studios.moreblock.ReturnMoreblockManager;
 import mod.hey.studios.util.Helper;
@@ -196,12 +196,12 @@ public class MoreBlockBuilderView extends LinearLayout {
                 width = 0;
             }
 
-            width += (int) wB.a(activity, 4.0f);
+            width += (int) ViewUtil.a(activity, 4.0f);
 
             ImageView removeIcon = new ImageView(activity);
             removeIcon.setImageResource(R.drawable.ic_remove_grey600_24dp);
             removeIcon.setScaleType(ScaleType.CENTER_INSIDE);
-            removeIcon.setPadding(0, (int) wB.a(activity, 4.0F), 0, (int) wB.a(activity, 4.0F));
+            removeIcon.setPadding(0, (int) ViewUtil.a(activity, 4.0F), 0, (int) ViewUtil.a(activity, 4.0F));
             removeIcon.setLayoutParams(new LayoutParams(width, ViewGroup.LayoutParams.MATCH_PARENT));
             removeArea.addView(removeIcon);
             if (i == 0 && binding.edName.getText().length() > 0) {
@@ -241,7 +241,7 @@ public class MoreBlockBuilderView extends LinearLayout {
         if (!Helper.getText(binding.edName).isEmpty() && blockNameValidator.b()) {
             return true;
         } else {
-            bB.b(getContext(), Helper.getResString(R.string.logic_editor_message_name_requied), Toast.LENGTH_SHORT).show();
+            ToastUtil.b(getContext(), Helper.getResString(R.string.logic_editor_message_name_requied), Toast.LENGTH_SHORT).show();
             return false;
         }
     }

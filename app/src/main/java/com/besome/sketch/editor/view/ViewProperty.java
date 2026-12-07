@@ -38,10 +38,10 @@ import a.a.a.NB;
 import a.a.a.Op;
 import a.a.a.Qs;
 import a.a.a.Rp;
-import a.a.a.bB;
+import a.a.a.ToastUtil;
 import a.a.a.jC;
 import a.a.a.UiUtils;
-import a.a.a.wB;
+import a.a.a.ViewUtil;
 import mod.hey.studios.project.ProjectSettings;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
@@ -145,7 +145,7 @@ public class ViewProperty extends LinearLayout implements Kw {
             showAllShower.setInterpolator(new DecelerateInterpolator());
         }
         if (showAllHider == null) {
-            showAllHider = ObjectAnimator.ofFloat(layoutPropertySeeAll, View.TRANSLATION_Y, wB.a(getContext(), 100.0f));
+            showAllHider = ObjectAnimator.ofFloat(layoutPropertySeeAll, View.TRANSLATION_Y, ViewUtil.a(getContext(), 100.0f));
             showAllHider.setDuration(200L);
             showAllHider.setInterpolator(new DecelerateInterpolator());
         }
@@ -216,14 +216,14 @@ public class ViewProperty extends LinearLayout implements Kw {
                             Op.g().a(sc_id, jC.d(sc_id).g(backgroundResource));
                         } catch (Exception e) {
                             e.printStackTrace();
-                            bB.b(getContext(), e.getMessage(), bB.TOAST_NORMAL).show();
+                            ToastUtil.b(getContext(), e.getMessage(), ToastUtil.TOAST_NORMAL).show();
                         }
                     }
                     if (resName != null && !resName.equals("default_image") && !resName.equals("NONE") && jC.d(sc_id).l(resName) && !Op.g().b(resName)) {
                         try {
                             Op.g().a(sc_id, jC.d(sc_id).g(resName));
                         } catch (Exception e) {
-                            bB.b(getContext(), e.getMessage(), bB.TOAST_NORMAL).show();
+                            ToastUtil.b(getContext(), e.getMessage(), ToastUtil.TOAST_NORMAL).show();
                         }
                     }
                 }
@@ -231,7 +231,7 @@ public class ViewProperty extends LinearLayout implements Kw {
                 if (propertyListener != null) {
                     propertyListener.a();
                 }
-                bB.a(getContext(), Helper.getResString(R.string.common_message_complete_save), bB.TOAST_NORMAL).show();
+                ToastUtil.a(getContext(), Helper.getResString(R.string.common_message_complete_save), ToastUtil.TOAST_NORMAL).show();
                 v.dismiss();
             }
         });

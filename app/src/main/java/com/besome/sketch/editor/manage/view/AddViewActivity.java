@@ -24,10 +24,10 @@ import com.google.android.material.button.MaterialButtonToggleGroup;
 import java.util.ArrayList;
 
 import a.a.a.YB;
-import a.a.a.bB;
+import a.a.a.ToastUtil;
 import a.a.a.rq;
 import a.a.a.uq;
-import a.a.a.wB;
+import a.a.a.ViewUtil;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
 import pro.sketchware.databinding.ManageScreenActivityAddTempBinding;
@@ -268,7 +268,7 @@ public class AddViewActivity extends BaseAppCompatActivity {
         Intent intent = new Intent();
         intent.putExtra("project_file", projectFileBean);
         setResult(RESULT_OK, intent);
-        bB.a(getApplicationContext(), getString(R.string.design_manager_message_edit_complete, new Object[0]), bB.TOAST_NORMAL).show();
+        ToastUtil.a(getApplicationContext(), getString(R.string.design_manager_message_edit_complete, new Object[0]), ToastUtil.TOAST_NORMAL).show();
         finish();
     }
 
@@ -286,7 +286,7 @@ public class AddViewActivity extends BaseAppCompatActivity {
             intent.putExtra("preset_views", getPresetData(presetName));
         }
         setResult(RESULT_OK, intent);
-        bB.a(getApplicationContext(), getString(R.string.design_manager_message_add_complete, new Object[0]), bB.TOAST_NORMAL).show();
+        ToastUtil.a(getApplicationContext(), getString(R.string.design_manager_message_add_complete, new Object[0]), ToastUtil.TOAST_NORMAL).show();
         finish();
     }
 
@@ -414,7 +414,7 @@ public class AddViewActivity extends BaseAppCompatActivity {
         @NonNull
         @Override
         public ViewHolder onCreateViewHolder(ViewGroup var1, int var2) {
-            View var3 = wB.a(var1.getContext(), R.layout.manage_screen_activity_add_feature_item);
+            View var3 = ViewUtil.a(var1.getContext(), R.layout.manage_screen_activity_add_feature_item);
             var3.setLayoutParams(new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
             return new ViewHolder(var3);
         }

@@ -16,7 +16,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import a.a.a.DeviceUtils;
 import a.a.a.Uu;
-import a.a.a.bB;
+import a.a.a.ToastUtil;
 import a.a.a.iC;
 import a.a.a.UiUtils;
 import mod.hey.studios.util.Helper;
@@ -165,7 +165,7 @@ public class AdmobActivity extends BaseAppCompatActivity implements View.OnClick
                 showGoogleChromeNotice();
             }
         } else {
-            bB.a(this, Helper.getResString(R.string.common_message_check_network), 0).show();
+            ToastUtil.a(this, Helper.getResString(R.string.common_message_check_network), 0).show();
         }
     }
 
@@ -249,7 +249,7 @@ public class AdmobActivity extends BaseAppCompatActivity implements View.OnClick
                     showGoogleChromeNotice();
                 }
             } else {
-                bB.a(this, Helper.getResString(R.string.common_message_check_network), 0).show();
+                ToastUtil.a(this, Helper.getResString(R.string.common_message_check_network), 0).show();
             }
         }
     }

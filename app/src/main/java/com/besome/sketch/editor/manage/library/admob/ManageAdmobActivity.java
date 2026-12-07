@@ -28,9 +28,9 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import java.util.ArrayList;
 
-import a.a.a.DB;
+import a.a.a.SharedPrefsStore;
 import a.a.a.DeviceUtils;
-import a.a.a.bB;
+import a.a.a.ToastUtil;
 import a.a.a.UiUtils;
 import mod.hey.studios.util.Helper;
 import pro.sketchware.R;
@@ -40,7 +40,7 @@ public class ManageAdmobActivity extends BaseAppCompatActivity implements View.O
 
     private static final int REQUEST_CODE_ENABLE_ADMOB = 8001;
     private static final int REQUEST_CODE_ADMOB_SETTINGS = 8002;
-    private DB A;
+    private SharedPrefsStore A;
     private TestDeviceAdapter testDeviceAdapter;
     private ArrayList<AdTestDeviceBean> testDeviceList = new ArrayList<>();
     private ProjectLibraryBean admobLibraryBean;
@@ -119,7 +119,7 @@ public class ManageAdmobActivity extends BaseAppCompatActivity implements View.O
                 downloadChromeDialog();
             }
         } else {
-            bB.a(getApplicationContext(), Helper.getResString(R.string.common_message_check_network), bB.TOAST_NORMAL).show();
+            ToastUtil.a(getApplicationContext(), Helper.getResString(R.string.common_message_check_network), ToastUtil.TOAST_NORMAL).show();
         }
     }
 
@@ -188,7 +188,7 @@ public class ManageAdmobActivity extends BaseAppCompatActivity implements View.O
             }
         });
 
-        A = new DB(getApplicationContext(), "P1");
+        A = new SharedPrefsStore(getApplicationContext(), "P1");
         admobLibraryBean = getIntent().getParcelableExtra("admob");
         binding.tvEnable.setText(Helper.getResString(R.string.design_library_settings_title_enabled));
         binding.tvTitleBanner.setText(Helper.getResString(R.string.design_library_admob_title_banner));

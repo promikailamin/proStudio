@@ -190,7 +190,7 @@ public class yq {
     public final String importedSoundsPath;
     public final HashMap<String, Object> metadata;
     private final Material3LibraryManager material3LibraryManager;
-    private final oB fileUtil;
+    private final FileHelper fileUtil;
     private final Context context;
     public jq N;
     public boolean generateDataBindingClasses;
@@ -222,7 +222,7 @@ public class yq {
         colorControlNormal = MapUtils.a(metadata, ProjectFile.COLOR_CONTROL_NORMAL, getDefaultColor(ProjectFile.COLOR_CONTROL_NORMAL));
 
         projectSettings = new ProjectSettings(sc_id);
-        fileUtil = new oB(true);
+        fileUtil = new FileHelper(true);
         packageNameAsFolders = packageName.replaceAll("\\.", File.separator);
         binDirectoryPath = projectMyscPath + "bin";
         compiledClassesPath = binDirectoryPath + File.separator + "classes";

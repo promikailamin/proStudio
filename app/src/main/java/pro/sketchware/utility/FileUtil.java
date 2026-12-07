@@ -1,6 +1,6 @@
 package pro.sketchware.utility;
 
-import a.a.a.DB;
+import a.a.a.SharedPrefsStore;
 import a.a.a.wq;
 import com.besome.sketch.help.StorageConstants;
 
@@ -520,7 +520,7 @@ public class FileUtil {
      * Runs at most once per day; the last run time is stored in the storage preferences.
      */
     public static void cleanOldStorageFiles(Context context) {
-        DB storagePrefs = new DB(context, StorageConstants.NAME);
+        SharedPrefsStore storagePrefs = new SharedPrefsStore(context, StorageConstants.NAME);
         if (!storagePrefs.c(StorageConstants.AUTO_DELETE_ENABLED)) {
             return;
         }

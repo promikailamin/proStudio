@@ -30,7 +30,7 @@ import java.util.Optional;
 import java.util.Random;
 import java.util.function.Consumer;
 
-import a.a.a.bB;
+import a.a.a.ToastUtil;
 import mod.hey.studios.util.Helper;
 import mod.jbk.util.LogUtil;
 import pro.sketchware.R;
@@ -64,7 +64,7 @@ public class SketchwareUtil {
     public static void toast(String message, int length) {
         runOnMainThread(() -> {
             try {
-                bB.a(getContext(), message, length).show();
+                ToastUtil.a(getContext(), message, length).show();
             } catch (RuntimeException e) {
                 LogUtil.e("SketchwareUtil", "Failed to toast regular message, " + "Toast's message was: \"" + message + "\"", e);
             }
@@ -100,7 +100,7 @@ public class SketchwareUtil {
     public static void toastError(String message, int length) {
         runOnMainThread(() -> {
             try {
-                bB.b(getContext(), message, length).show();
+                ToastUtil.b(getContext(), message, length).show();
             } catch (RuntimeException e) {
                 LogUtil.e("SketchwareUtil", "Failed to toast regular message, " + "Toast's message was: \"" + message + "\"", e);
             }

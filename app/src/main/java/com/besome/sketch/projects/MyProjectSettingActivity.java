@@ -38,13 +38,13 @@ import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import a.a.a.DeviceUtils;
-import a.a.a.MA;
+import a.a.a.BaseAsyncTask;
 import a.a.a.VB;
 import a.a.a.lC;
 import a.a.a.UiUtils;
 import a.a.a.DateTimeUtils;
-import a.a.a.oB;
-import a.a.a.wB;
+import a.a.a.FileHelper;
+import a.a.a.ViewUtil;
 import a.a.a.wq;
 import a.a.a.MapUtils;
 import mod.hey.studios.project.ProjectSettings;
@@ -260,7 +260,7 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
     public void onStart() {
         super.onStart();
 
-        oB oBVar = new oB();
+        FileHelper oBVar = new FileHelper();
         oBVar.f(wq.e() + File.separator + sc_id);
         oBVar.f(wq.g() + File.separator + sc_id);
         oBVar.f(wq.t() + File.separator + sc_id);
@@ -279,7 +279,7 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
         MaterialAlertDialogBuilder dialog = new MaterialAlertDialogBuilder(this);
         dialog.setIcon(R.drawable.numbers_48);
         dialog.setTitle(R.string.myprojects_settings_version_control_title);
-        View view = wB.a(getApplicationContext(), R.layout.property_popup_version_control);
+        View view = ViewUtil.a(getApplicationContext(), R.layout.property_popup_version_control);
         ((TextView) view.findViewById(R.id.tv_code)).setText(Helper.getResString(R.string.myprojects_settings_version_control_title_code));
         ((TextView) view.findViewById(R.id.tv_name)).setText(Helper.getResString(R.string.common_word_name));
 
@@ -500,13 +500,13 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
 
         private void initialize(Context context, int tag) {
             setTag(tag);
-            wB.a(context, this, R.layout.myproject_color);
+            ViewUtil.a(context, this, R.layout.myproject_color);
             color = findViewById(R.id.color);
             name = findViewById(R.id.name);
         }
     }
 
-    private static class SaveProjectAsyncTask extends MA {
+    private static class SaveProjectAsyncTask extends BaseAsyncTask {
 
         private final WeakReference<MyProjectSettingActivity> activityRef;
 
@@ -567,7 +567,7 @@ public class MyProjectSettingActivity extends BaseAppCompatActivity implements V
                 lC.a(activity.sc_id, data);
                 updateProjectResourcesContents(activity, data);
                 wq.a(activity.getApplicationContext(), activity.sc_id);
-                new oB().b(wq.b(activity.sc_id));
+                new FileHelper().b(wq.b(activity.sc_id));
                 ProjectSettings projectSettings = new ProjectSettings(activity.sc_id);
                 projectSettings.setValue(ProjectSettings.SETTING_NEW_XML_COMMAND, ProjectSettings.SETTING_GENERIC_VALUE_TRUE);
                 projectSettings.setValue(ProjectSettings.SETTING_ENABLE_VIEWBINDING, ProjectSettings.SETTING_GENERIC_VALUE_FALSE);

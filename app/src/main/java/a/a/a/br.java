@@ -35,7 +35,7 @@ import pro.sketchware.databinding.FrComponentListBinding;
 import pro.sketchware.databinding.FrLogicListItemComponentBinding;
 import pro.sketchware.databinding.FrLogicListItemEventPreviewBinding;
 
-public class br extends qA implements View.OnClickListener {
+public class br extends BaseFragment implements View.OnClickListener {
 
     private ProjectFileBean projectFile;
     private Adapter adapter;
@@ -273,7 +273,7 @@ public class br extends qA implements View.OnClickListener {
                                     new LinearLayout.LayoutParams(
                                             ViewGroup.LayoutParams.WRAP_CONTENT,
                                             ViewGroup.LayoutParams.WRAP_CONTENT);
-                            layoutParams.setMargins(0, 0, (int) wB.a(requireContext(), 4.0f), 0);
+                            layoutParams.setMargins(0, 0, (int) ViewUtil.a(requireContext(), 4.0f), 0);
                             previewBinding.getRoot().setLayoutParams(layoutParams);
                             previewBinding.icon.setImageResource(oq.getEventIconResource(event.eventName));
                             previewBinding.iconBg.setBackgroundResource(
@@ -290,7 +290,7 @@ public class br extends qA implements View.OnClickListener {
                                 new LinearLayout.LayoutParams(
                                         ViewGroup.LayoutParams.WRAP_CONTENT,
                                         ViewGroup.LayoutParams.WRAP_CONTENT);
-                        layoutParams2.setMargins(0, 0, (int) wB.a(requireContext(), 4.0f), 0);
+                        layoutParams2.setMargins(0, 0, (int) ViewUtil.a(requireContext(), 4.0f), 0);
                         previewBinding.getRoot().setLayoutParams(layoutParams2);
                         previewBinding.icon.setImageResource(oq.getEventIconResource(eventName));
                         ColorMatrix colorMatrix = new ColorMatrix();
@@ -441,7 +441,7 @@ public class br extends qA implements View.OnClickListener {
                             var component = components.get(getLayoutPosition());
                             var event = new EventBean(EventBean.EVENT_TYPE_COMPONENT, component.type, component.componentId, eventName);
                             jC.a(sc_id).a(projectFile.getJavaName(), event);
-                            bB.a(requireContext(), requireContext().getString(R.string.event_message_new_event), 0).show();
+                            ToastUtil.a(requireContext(), requireContext().getString(R.string.event_message_new_event), 0).show();
                             holder.button.onEventAdded();
                             if (listener != null) {
                                 listener.onEventClick(event);
