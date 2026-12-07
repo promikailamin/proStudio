@@ -19,8 +19,8 @@ import a.a.a.ToastUtil;
 import a.a.a.ViewPresetUtils;
 import a.a.a.ReservedNames;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ManageScreenCustomViewAddBinding;
+import pro.studio.R;
+import pro.studio.databinding.ManageScreenCustomViewAddBinding;
 
 public class AddCustomViewActivity extends BaseDialogActivity implements View.OnClickListener {
 

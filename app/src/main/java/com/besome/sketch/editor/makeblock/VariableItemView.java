@@ -21,9 +21,9 @@ import java.util.ArrayList;
 import a.a.a.kq;
 import a.a.a.UiUtils;
 import a.a.a.ViewUtil;
-import pro.sketchware.R;
-import pro.sketchware.databinding.VarTypeItemBinding;
-import pro.sketchware.databinding.VarTypeSelectorDialogBinding;
+import pro.studio.R;
+import pro.studio.databinding.VarTypeItemBinding;
+import pro.studio.databinding.VarTypeSelectorDialogBinding;
 
 @SuppressLint("ViewConstructor")
 public class VariableItemView extends LinearLayout {

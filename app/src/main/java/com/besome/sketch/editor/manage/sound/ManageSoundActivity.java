@@ -18,8 +18,8 @@ import java.lang.ref.WeakReference;
 import a.a.a.BaseAsyncTask;
 import a.a.a.SoundCollectionManager;
 import a.a.a.UiUtils;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ManageSoundBinding;
+import pro.studio.R;
+import pro.studio.databinding.ManageSoundBinding;
 
 public class ManageSoundActivity extends BaseAppCompatActivity implements ViewPager.OnPageChangeListener {
 

@@ -10,8 +10,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.besome.sketch.beans.ProjectFileBean;
 
 import a.a.a.DataManagerProvider;
-import pro.sketchware.databinding.FileSelectorPopupSelectJavaListItemBinding;
-import pro.sketchware.listeners.ItemClickListener;
+import pro.studio.databinding.FileSelectorPopupSelectJavaListItemBinding;
+import pro.studio.listeners.ItemClickListener;
 
 public class JavaFileAdapter extends RecyclerView.Adapter<JavaFileAdapter.ViewHolder> {
 

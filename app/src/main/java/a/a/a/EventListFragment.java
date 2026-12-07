@@ -53,7 +53,7 @@ import mod.hey.studios.moreblock.ReturnMoreblockManager;
 import mod.hey.studios.moreblock.importer.MoreblockImporterDialog;
 import mod.hey.studios.util.Helper;
 import mod.jbk.editor.manage.MoreblockImporter;
-import pro.sketchware.R;
+import pro.studio.R;
 
 public class EventListFragment extends BaseFragment implements View.OnClickListener, MoreblockImporterDialog.CallBack {
 

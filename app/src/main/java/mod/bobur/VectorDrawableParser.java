@@ -15,9 +15,9 @@ import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 
 import a.a.a.wq;
-import pro.sketchware.SketchApplication;
-import pro.sketchware.activities.resourceseditor.components.utils.ColorsEditorManager;
-import pro.sketchware.utility.FileUtil;
+import pro.studio.ProStudioApplication;
+import pro.studio.activities.resourceseditor.components.utils.ColorsEditorManager;
+import pro.studio.utility.FileUtil;
 
 public class VectorDrawableParser {
 
@@ -404,7 +404,7 @@ public class VectorDrawableParser {
 
     private String resolveColorForSvg(String value) {
         if (isEmpty(value)) return "";
-        String resolved = colors().getColorValue(SketchApplication.getContext(), value, 4);
+        String resolved = colors().getColorValue(ProStudioApplication.getContext(), value, 4);
         if (resolved == null) resolved = "";
         return normalizeColorForSvg(resolved);
     }
@@ -431,7 +431,7 @@ public class VectorDrawableParser {
     }
 
     private int dpToPx(float dp) {
-        return (int) (dp * SketchApplication
+        return (int) (dp * ProStudioApplication
                 .getContext()
                 .getResources()
                 .getDisplayMetrics().density);
@@ -442,7 +442,7 @@ public class VectorDrawableParser {
         if (numeric.isEmpty()) {
             return "0";
         }
-        float px = Float.parseFloat(numeric) * SketchApplication
+        float px = Float.parseFloat(numeric) * ProStudioApplication
                 .getContext()
                 .getResources()
                 .getDisplayMetrics().density;

@@ -69,11 +69,11 @@ import a.a.a.wq;
 import mod.agus.jcoderz.beans.ViewBeans;
 import mod.hey.studios.util.ProjectFile;
 import mod.jbk.util.LogUtil;
-import pro.sketchware.R;
-import pro.sketchware.utility.AnalyticsHelper;
-import pro.sketchware.utility.ThemeUtils;
-import pro.sketchware.widgets.IconCustomWidget;
-import pro.sketchware.widgets.WidgetsCreatorManager;
+import pro.studio.R;
+import pro.studio.utility.AnalyticsHelper;
+import pro.studio.utility.ThemeUtils;
+import pro.studio.widgets.IconCustomWidget;
+import pro.studio.widgets.WidgetsCreatorManager;
 
 @SuppressLint({"ClickableViewAccessibility", "SetTextI18n"})
 public class ViewEditor extends RelativeLayout implements View.OnClickListener, View.OnTouchListener {
@@ -516,7 +516,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             setAccessibilityPaneTitle("ViewEditor");
         }
-        setContentDescription("SketchwarePro_ViewEditor");
+        setContentDescription("ProStudio_ViewEditor");
 
         ViewUtil.a(context, this, R.layout.view_editor);
 
@@ -773,7 +773,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
 
     public ItemView createAndAddView(ViewBean viewBean) {
         View itemView = viewPane.createItemView(viewBean);
-        itemView.setContentDescription("SketchwareItem_" + viewBean.id);
+        itemView.setContentDescription("proStudioItem_" + viewBean.id);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             itemView.setAccessibilityPaneTitle("ItemView: " + viewBean.id);
         }
@@ -1205,7 +1205,7 @@ public class ViewEditor extends RelativeLayout implements View.OnClickListener, 
 
         public void setPaletteGroup(PaletteGroup group) {
             imgGroup.setImageResource(group == PaletteGroup.BASIC ?
-                    R.drawable.selector_palette_tab_ic_sketchware :
+                    R.drawable.selector_palette_tab_ic_prostudio :
                     R.drawable.selector_palette_tab_ic_bookmark);
             setOnClickListener(this);
         }

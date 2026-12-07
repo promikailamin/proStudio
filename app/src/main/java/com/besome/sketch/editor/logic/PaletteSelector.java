@@ -21,9 +21,9 @@ import java.util.concurrent.Executors;
 
 import a.a.a.BlockCategorySelectListener;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.PalettesSearchDialogBinding;
-import pro.sketchware.utility.AnalyticsHelper;
+import pro.studio.R;
+import pro.studio.databinding.PalettesSearchDialogBinding;
+import pro.studio.utility.AnalyticsHelper;
 
 public class PaletteSelector extends RecyclerView {
 

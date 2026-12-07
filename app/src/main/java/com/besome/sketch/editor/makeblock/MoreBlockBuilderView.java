@@ -27,9 +27,9 @@ import mod.hey.studios.moreblock.MoreblockValidator;
 import mod.hey.studios.moreblock.ReturnMoreblockManager;
 import mod.hey.studios.util.Helper;
 import mod.jbk.util.BlockUtil;
-import pro.sketchware.R;
-import pro.sketchware.databinding.MakeBlockLayoutBinding;
-import pro.sketchware.lib.base.BaseTextWatcher;
+import pro.studio.R;
+import pro.studio.databinding.MakeBlockLayoutBinding;
+import pro.studio.lib.base.BaseTextWatcher;
 
 @SuppressLint("ViewConstructor")
 public class MoreBlockBuilderView extends LinearLayout {

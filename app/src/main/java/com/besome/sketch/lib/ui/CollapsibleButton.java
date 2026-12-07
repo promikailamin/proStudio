@@ -12,7 +12,7 @@ import androidx.annotation.StringRes;
 
 import a.a.a.ViewUtil;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
+import pro.studio.R;
 
 public class CollapsibleButton extends LinearLayout {
 

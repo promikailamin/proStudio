@@ -30,12 +30,12 @@ import java.util.List;
 import a.a.a.PropertyValueChangeListener;
 import a.a.a.UiUtils;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.PropertyInputItemBinding;
-import pro.sketchware.databinding.PropertyPopupParentAttrBinding;
-import pro.sketchware.databinding.PropertySwitchItemSinglelineBinding;
-import pro.sketchware.utility.SketchwareUtil;
-import pro.sketchware.utility.relativelayout.CircularDependencyDetector;
+import pro.studio.R;
+import pro.studio.databinding.PropertyInputItemBinding;
+import pro.studio.databinding.PropertyPopupParentAttrBinding;
+import pro.studio.databinding.PropertySwitchItemSinglelineBinding;
+import pro.studio.utility.ProStudioUtil;
+import pro.studio.utility.relativelayout.CircularDependencyDetector;
 
 @SuppressLint("ViewConstructor")
 public class PropertyAttributesItem extends LinearLayout implements View.OnClickListener {
@@ -205,7 +205,7 @@ public class PropertyAttributesItem extends LinearLayout implements View.OnClick
                                                         valueChangeListener.a(key, value);
                                                     adapter.submitList(new ArrayList<>(value.keySet()));
                                                 } else {
-                                                    SketchwareUtil.toastError(Helper.getResString(R.string.property_attributes_item_circular_dependency_error));
+                                                    ProStudioUtil.toastError(Helper.getResString(R.string.property_attributes_item_circular_dependency_error));
                                                 }
                                             })
                                             .setNegativeButton(R.string.common_word_cancel, (d2, which) -> d.dismiss())

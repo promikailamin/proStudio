@@ -37,15 +37,15 @@ import dev.pranav.filepicker.FilePickerDialogFragment;
 import dev.pranav.filepicker.FilePickerOptions;
 import mod.hey.studios.util.Helper;
 import mod.jbk.util.AddMarginOnApplyWindowInsetsListener;
-import pro.sketchware.R;
-import pro.sketchware.databinding.DialogCreateNewFileLayoutBinding;
-import pro.sketchware.databinding.DialogInputLayoutBinding;
-import pro.sketchware.databinding.ManageFileBinding;
-import pro.sketchware.databinding.ManageJavaItemHsBinding;
-import pro.sketchware.utility.FilePathUtil;
-import pro.sketchware.utility.FileResConfig;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.studio.R;
+import pro.studio.databinding.DialogCreateNewFileLayoutBinding;
+import pro.studio.databinding.DialogInputLayoutBinding;
+import pro.studio.databinding.ManageFileBinding;
+import pro.studio.databinding.ManageJavaItemHsBinding;
+import pro.studio.utility.FilePathUtil;
+import pro.studio.utility.FileResConfig;
+import pro.studio.utility.FileUtil;
+import pro.studio.utility.ProStudioUtil;
 
 public class ManageNativelibsActivity extends BaseAppCompatActivity implements View.OnClickListener {
     private FilePickerDialogFragment filePicker;
@@ -215,7 +215,7 @@ public class ManageNativelibsActivity extends BaseAppCompatActivity implements V
 
                 FileUtil.makeDir(path);
                 handleAdapter(nativeLibrariesPath);
-                SketchwareUtil.toast(Helper.getResString(R.string.manage_nativelibs_created_folder_successfully));
+                ProStudioUtil.toast(Helper.getResString(R.string.manage_nativelibs_created_folder_successfully));
 
                 dialog.dismiss();
             });
@@ -245,7 +245,7 @@ public class ManageNativelibsActivity extends BaseAppCompatActivity implements V
                         try {
                             FileUtil.copyDirectory(file, new File(nativeLibrariesPath + File.separator + Uri.fromFile(file).getLastPathSegment()));
                         } catch (IOException e) {
-                            runOnUiThread(() -> SketchwareUtil.toastError(Helper.getResString(R.string.manage_nativelibs_import_library_failed, e.getMessage())));
+                            runOnUiThread(() -> ProStudioUtil.toastError(Helper.getResString(R.string.manage_nativelibs_import_library_failed, e.getMessage())));
                         }
                     }
                     runOnUiThread(() -> {
@@ -272,14 +272,14 @@ public class ManageNativelibsActivity extends BaseAppCompatActivity implements V
                     String newName = Helper.getText(inputText);
                     if (!newName.isEmpty()) {
                         if (FileUtil.renameFile(path, path.substring(0, path.lastIndexOf(File.separator)) + File.separator + newName)) {
-                            SketchwareUtil.toast(Helper.getResString(R.string.common_word_renamed_successfully));
+                            ProStudioUtil.toast(Helper.getResString(R.string.common_word_renamed_successfully));
                         } else {
-                            SketchwareUtil.toastError(Helper.getResString(R.string.manage_nativelibs_renaming_failed));
+                            ProStudioUtil.toastError(Helper.getResString(R.string.manage_nativelibs_renaming_failed));
                         }
                         handleAdapter(nativeLibrariesPath);
                         handleFab();
                     } else {
-                        SketchwareUtil.toast(Helper.getResString(R.string.common_word_nothing_changed));
+                        ProStudioUtil.toast(Helper.getResString(R.string.common_word_nothing_changed));
                     }
                     dialogInterface.dismiss();
                 })
@@ -382,7 +382,7 @@ public class ManageNativelibsActivity extends BaseAppCompatActivity implements V
                     if (!isFinishing() && !isDestroyed()) {
                         handleAdapter(nativeLibrariesPath);
                         if (showDeletedToast) {
-                            SketchwareUtil.toast(Helper.getResString(R.string.str_deleted));
+                            ProStudioUtil.toast(Helper.getResString(R.string.str_deleted));
                         }
                     }
                 });

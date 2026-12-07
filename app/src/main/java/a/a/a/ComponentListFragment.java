@@ -30,10 +30,10 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Set;
 
-import pro.sketchware.R;
-import pro.sketchware.databinding.FrComponentListBinding;
-import pro.sketchware.databinding.FrLogicListItemComponentBinding;
-import pro.sketchware.databinding.FrLogicListItemEventPreviewBinding;
+import pro.studio.R;
+import pro.studio.databinding.FrComponentListBinding;
+import pro.studio.databinding.FrLogicListItemComponentBinding;
+import pro.studio.databinding.FrLogicListItemEventPreviewBinding;
 
 public class ComponentListFragment extends BaseFragment implements View.OnClickListener {
 

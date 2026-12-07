@@ -11,7 +11,7 @@ import com.besome.sketch.beans.BlockBean;
 
 import java.util.ArrayList;
 
-import pro.sketchware.utility.ThemeUtils;
+import pro.studio.utility.ThemeUtils;
 
 public class CollectionBlockView extends Rs {
 

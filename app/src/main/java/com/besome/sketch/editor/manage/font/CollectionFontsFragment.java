@@ -28,10 +28,10 @@ import a.a.a.BaseFragment;
 import a.a.a.wq;
 
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.FrManageFontListBinding;
-import pro.sketchware.databinding.ManageFontBinding;
-import pro.sketchware.databinding.ManageFontListItemBinding;
+import pro.studio.R;
+import pro.studio.databinding.FrManageFontListBinding;
+import pro.studio.databinding.ManageFontBinding;
+import pro.studio.databinding.ManageFontListItemBinding;
 
 public class CollectionFontsFragment extends BaseFragment {
 

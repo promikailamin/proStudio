@@ -17,11 +17,11 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ActivityStorageUsageBinding;
-import pro.sketchware.dialogs.ProgressDialog;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.studio.R;
+import pro.studio.databinding.ActivityStorageUsageBinding;
+import pro.studio.dialogs.ProgressDialog;
+import pro.studio.utility.FileUtil;
+import pro.studio.utility.ProStudioUtil;
 
 public class StorageUsageActivity extends BaseAppCompatActivity {
 
@@ -127,7 +127,7 @@ public class StorageUsageActivity extends BaseAppCompatActivity {
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed()) return;
                 progressDialog.dismiss();
-                SketchwareUtil.toast(Helper.getResString(R.string.storage_clean_done));
+                ProStudioUtil.toast(Helper.getResString(R.string.storage_clean_done));
                 refreshSizes();
             });
         });
@@ -136,7 +136,7 @@ public class StorageUsageActivity extends BaseAppCompatActivity {
     private void refreshSizes() {
         String calculating = Helper.getResString(R.string.storage_calculating);
         binding.otherSize.setText(calculating);
-        binding.sketchwareSize.setText(calculating);
+        binding.prostudioSize.setText(calculating);
         binding.freeSize.setText(calculating);
         binding.usedFolderSize.setText(calculating);
         binding.usedFilesSize.setText(calculating);
@@ -153,29 +153,29 @@ public class StorageUsageActivity extends BaseAppCompatActivity {
 
             long tempSize = FileUtil.getMyScTempSize();
             long cacheSize = FileUtil.getFileSize(getCacheDir());
-            long sketchwareFolderSize = FileUtil.getFileSize(new File(wq.q()));
+            long prostudioFolderSize = FileUtil.getFileSize(new File(wq.q()));
             long appFilesSize = FileUtil.getFileSize(getFilesDir());
             long appDatabasesSize = FileUtil.getFileSize(new File(getFilesDir().getParentFile(), "databases"));
-            long sketchwareSize = sketchwareFolderSize + appFilesSize + appDatabasesSize + cacheSize;
-            long otherSize = Math.max(0, used - sketchwareSize);
+            long prostudioSize = prostudioFolderSize + appFilesSize + appDatabasesSize + cacheSize;
+            long otherSize = Math.max(0, used - prostudioSize);
 
             runOnUiThread(() -> {
                 if (isFinishing() || isDestroyed()) return;
-                renderSizes(total, sketchwareSize, free, otherSize, tempSize, cacheSize,
-                        sketchwareFolderSize, appFilesSize, appDatabasesSize);
+                renderSizes(total, prostudioSize, free, otherSize, tempSize, cacheSize,
+                        prostudioFolderSize, appFilesSize, appDatabasesSize);
             });
         });
     }
 
-    private void renderSizes(long total, long sketchwareSize, long free, long otherSize, long tempSize, long cacheSize,
-                             long sketchwareFolderSize, long appFilesSize, long appDatabasesSize) {
+    private void renderSizes(long total, long prostudioSize, long free, long otherSize, long tempSize, long cacheSize,
+                             long prostudioFolderSize, long appFilesSize, long appDatabasesSize) {
         setSegmentWeight(binding.progressOther, otherSize, total);
-        setSegmentWeight(binding.progressSketchware, sketchwareSize, total);
+        setSegmentWeight(binding.progressProstudio, prostudioSize, total);
         setSegmentWeight(binding.progressFree, free, total);
         binding.otherSize.setText(FileUtil.formatFileSize(otherSize));
-        binding.sketchwareSize.setText(FileUtil.formatFileSize(sketchwareSize));
+        binding.prostudioSize.setText(FileUtil.formatFileSize(prostudioSize));
         binding.freeSize.setText(FileUtil.formatFileSize(free));
-        binding.usedFolderSize.setText(FileUtil.formatFileSize(sketchwareFolderSize));
+        binding.usedFolderSize.setText(FileUtil.formatFileSize(prostudioFolderSize));
         binding.usedFilesSize.setText(FileUtil.formatFileSize(appFilesSize));
         binding.usedDatabasesSize.setText(FileUtil.formatFileSize(appDatabasesSize));
         binding.usedCacheSize.setText(FileUtil.formatFileSize(cacheSize));

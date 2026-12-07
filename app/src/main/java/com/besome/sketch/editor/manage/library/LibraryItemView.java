@@ -11,8 +11,8 @@ import com.besome.sketch.beans.ProjectLibraryBean;
 import com.google.android.material.divider.MaterialDivider;
 
 import a.a.a.ViewUtil;
-import pro.sketchware.R;
-import pro.sketchware.utility.ThemeUtils;
+import pro.studio.R;
+import pro.studio.utility.ThemeUtils;
 
 public class LibraryItemView extends FrameLayout {
     public final ViewGroup container;

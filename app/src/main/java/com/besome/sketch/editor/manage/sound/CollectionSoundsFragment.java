@@ -36,10 +36,10 @@ import a.a.a.BaseFragment;
 import a.a.a.SoundCollectionManager;
 import a.a.a.wq;
 
-import pro.sketchware.R;
-import pro.sketchware.databinding.FrManageSoundListBinding;
-import pro.sketchware.databinding.ManageSoundBinding;
-import pro.sketchware.databinding.ManageSoundListItemBinding;
+import pro.studio.R;
+import pro.studio.databinding.FrManageSoundListBinding;
+import pro.studio.databinding.ManageSoundBinding;
+import pro.studio.databinding.ManageSoundListItemBinding;
 
 public class CollectionSoundsFragment extends BaseFragment {
     private String sc_id;

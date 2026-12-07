@@ -8,9 +8,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 
 import mod.hilal.saif.activities.tools.ConfigActivity;
-import pro.sketchware.R;
-import pro.sketchware.blocks.ExtraBlocks;
-import pro.sketchware.utility.ThemeUtils;
+import pro.studio.R;
+import pro.studio.blocks.ExtraBlocks;
+import pro.studio.utility.ThemeUtils;
 
 public class BlocksHandler {
 
@@ -336,7 +336,7 @@ public class BlocksHandler {
         hashMap = new HashMap<>();
         hashMap.put("name", "imageCrop");
         hashMap.put("type", " ");
-        hashMap.put("code", "SketchwareUtil.CropImage(this, %s, (int) %s);");
+        hashMap.put("code", "ProStudioUtil.CropImage(this, %s, (int) %s);");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
         hashMap.put("spec", "CropImageView fromFilePath %s RequestCode %d");
@@ -345,7 +345,7 @@ public class BlocksHandler {
         hashMap = new HashMap<>();
         hashMap.put("name", "isConnected");
         hashMap.put("type", " ");
-        hashMap.put("code", "SketchwareUtil.isConnected(getApplicationContext())");
+        hashMap.put("code", "ProStudioUtil.isConnected(getApplicationContext())");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
         hashMap.put("spec", "isConnected");
@@ -374,8 +374,8 @@ public class BlocksHandler {
         hashMap.put("type", " ");
         hashMap.put(
                 "code",
-                "SketchwareUtil.CustomToast(getApplicationContext(), %s, %s, %s, %s, %s,"
-                        + " SketchwareUtil.%s);");
+                "ProStudioUtil.CustomToast(getApplicationContext(), %s, %s, %s, %s, %s,"
+                        + " ProStudioUtil.%s);");
         hashMap.put("color", "#8A55D7");
         hashMap.put("palette", "-1");
         hashMap.put(
@@ -389,8 +389,8 @@ public class BlocksHandler {
         hashMap.put("type", " ");
         hashMap.put(
                 "code",
-                "SketchwareUtil.CustomToastWithIcon(getApplicationContext(), %s, %s, %s, %s, %s,"
-                        + " SketchwareUtil.%s, R.drawable.%s);");
+                "ProStudioUtil.CustomToastWithIcon(getApplicationContext(), %s, %s, %s, %s, %s,"
+                        + " ProStudioUtil.%s, R.drawable.%s);");
         hashMap.put("color", "#8A55D7");
         hashMap.put("palette", "-1");
         hashMap.put(
@@ -414,7 +414,7 @@ public class BlocksHandler {
         hashMap = new HashMap<>();
         hashMap.put("name", "hideKeyboard");
         hashMap.put("type", " ");
-        hashMap.put("code", "SketchwareUtil.hideKeyboard(getApplicationContext());");
+        hashMap.put("code", "ProStudioUtil.hideKeyboard(getApplicationContext());");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
         hashMap.put("spec", "Hide keyboard");
@@ -423,7 +423,7 @@ public class BlocksHandler {
         hashMap = new HashMap<>();
         hashMap.put("name", "showKeyboard");
         hashMap.put("type", " ");
-        hashMap.put("code", "SketchwareUtil.showKeyboard(getApplicationContext());");
+        hashMap.put("code", "ProStudioUtil.showKeyboard(getApplicationContext());");
         hashMap.put("color", "#2CA5E2");
         hashMap.put("palette", "-1");
         hashMap.put("spec", "Show keyboard");
@@ -687,7 +687,7 @@ public class BlocksHandler {
         hashMap = new HashMap<>();
         hashMap.put("name", "copyAssetFile");
         hashMap.put("type", "s");
-        hashMap.put("code", "SketchwareUtil.copyFromInputStream(%s)");
+        hashMap.put("code", "ProStudioUtil.copyFromInputStream(%s)");
         hashMap.put("color", "#A1887F");
         hashMap.put("palette", "-1");
         hashMap.put("spec", "%m.inputstream to String");
@@ -696,7 +696,7 @@ public class BlocksHandler {
         hashMap = new HashMap<>();
         hashMap.put("name", "sortListmap");
         hashMap.put("type", " ");
-        hashMap.put("code", "SketchwareUtil.sortListMap(%s, %s, %s, %s);");
+        hashMap.put("code", "ProStudioUtil.sortListMap(%s, %s, %s, %s);");
         hashMap.put("color", "#CC5B21");
         hashMap.put("palette", "-1");
         hashMap.put("spec", "sort %m.listMap key %s isNumber %b isAscending %b");
@@ -2579,7 +2579,7 @@ public class BlocksHandler {
                 "if (%1$s != null) {\r\n"
                         + "%1$s.show(%2$s.this);\r\n"
                         + "} else {\r\n"
-                        + "SketchwareUtil.showMessage(getApplicationContext(), \"Error: InterstitialAd"
+                        + "ProStudioUtil.showMessage(getApplicationContext(), \"Error: InterstitialAd"
                         + " %1$s hasn't been loaded yet!\");\r\n"
                         + "}");
         hashMap.put("color", "#2aa4e2");

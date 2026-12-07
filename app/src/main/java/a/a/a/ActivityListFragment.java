@@ -24,8 +24,8 @@ import com.besome.sketch.editor.manage.view.PresetSettingActivity;
 
 import java.util.ArrayList;
 
-import pro.sketchware.R;
-import pro.sketchware.databinding.ManageViewListItemBinding;
+import pro.studio.R;
+import pro.studio.databinding.ManageViewListItemBinding;
 
 public class ActivityListFragment extends BaseFragment {
 

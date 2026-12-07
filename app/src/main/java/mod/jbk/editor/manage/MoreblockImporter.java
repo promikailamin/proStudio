@@ -34,7 +34,7 @@ import a.a.a.ViewUtil;
 import a.a.a.wq;
 import mod.hey.studios.moreblock.ReturnMoreblockManager;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
+import pro.studio.R;
 
 public class MoreblockImporter {
     private final Activity activity;

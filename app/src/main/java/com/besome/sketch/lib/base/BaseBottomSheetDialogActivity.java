@@ -19,8 +19,8 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior;
 
 import a.a.a.UiUtils;
 import a.a.a.ViewUtil;
-import pro.sketchware.R;
-import pro.sketchware.databinding.CommonBottomSheetDialogLayoutBinding;
+import pro.studio.R;
+import pro.studio.databinding.CommonBottomSheetDialogLayoutBinding;
 
 public class BaseBottomSheetDialogActivity extends BaseAppCompatActivity {
 

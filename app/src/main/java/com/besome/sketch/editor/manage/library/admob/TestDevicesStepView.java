@@ -30,7 +30,7 @@ import a.a.a.ToastUtil;
 import a.a.a.ViewAnimationUtils;
 import a.a.a.ViewUtil;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
+import pro.studio.R;
 
 public class TestDevicesStepView extends LinearLayout implements AdMobStepView, View.OnClickListener {
     private TestDeviceAdapter adapter;
@@ -48,7 +48,7 @@ public class TestDevicesStepView extends LinearLayout implements AdMobStepView, 
 
     @Override
     public String getDocUrl() {
-        return "https://docs.sketchware.io/docs/admob-adding-test-device.html";
+        return "https://docs.prostudio.io/docs/admob-adding-test-device.html";
     }
 
     @Override

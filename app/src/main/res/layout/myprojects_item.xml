@@ -35,7 +35,7 @@
                 android:contentDescription="@null"
                 android:foreground="@drawable/shadow_gradient_bottom_top"
                 android:scaleType="centerCrop"
-                android:src="@drawable/sketch_app_icon" />
+                android:src="@drawable/prostudio_app_icon" />
 
             <TextView
                 android:id="@+id/tv_published"
@@ -74,7 +74,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textAppearance="?attr/textAppearanceBodyLargeEmphasized"
-            tools:text="Sketchware Pro Demo" />
+            tools:text="proStudio Demo" />
 
         <TextView
             android:id="@+id/app_name"

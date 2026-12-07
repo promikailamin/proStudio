@@ -28,7 +28,7 @@ import java.util.ArrayList;
 import a.a.a.BaseAsyncTask;
 import a.a.a.ProjectListManager;
 import dev.chrisbanes.insetter.Insetter;
-import pro.sketchware.dialogs.ProgressDialog;
+import pro.studio.dialogs.ProgressDialog;
 
 public abstract class BaseAppCompatActivity extends AppCompatActivity {
 

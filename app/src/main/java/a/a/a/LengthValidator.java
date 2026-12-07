@@ -4,7 +4,7 @@ import android.content.Context;
 
 import com.google.android.material.textfield.TextInputLayout;
 
-import pro.sketchware.R;
+import pro.studio.R;
 
 public class LengthValidator extends BaseInputValidator {
 

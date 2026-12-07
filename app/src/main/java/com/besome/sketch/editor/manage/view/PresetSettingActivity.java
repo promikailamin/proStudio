@@ -14,8 +14,8 @@ import java.util.ArrayList;
 
 import a.a.a.ViewPresetUtils;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ManageScreenActivityAddViewPresetSettingBinding;
+import pro.studio.R;
+import pro.studio.databinding.ManageScreenActivityAddViewPresetSettingBinding;
 
 public class PresetSettingActivity extends BaseDialogActivity implements View.OnClickListener {
 

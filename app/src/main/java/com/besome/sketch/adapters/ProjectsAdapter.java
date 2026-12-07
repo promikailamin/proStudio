@@ -34,10 +34,10 @@ import a.a.a.MapUtils;
 import mod.hey.studios.project.ProjectSettingsDialog;
 import mod.hey.studios.project.backup.BackupRestoreManager;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.activities.main.fragments.projects.ProjectsFragment;
-import pro.sketchware.databinding.BottomSheetProjectOptionsBinding;
-import pro.sketchware.databinding.MyprojectsItemBinding;
+import pro.studio.R;
+import pro.studio.activities.main.fragments.projects.ProjectsFragment;
+import pro.studio.databinding.BottomSheetProjectOptionsBinding;
+import pro.studio.databinding.MyprojectsItemBinding;
 
 public class ProjectsAdapter extends RecyclerView.Adapter<ProjectsAdapter.ProjectViewHolder> {
     private final ProjectsFragment projectsFragment;
@@ -147,8 +147,8 @@ public class ProjectsAdapter extends RecyclerView.Adapter<ProjectsAdapter.Projec
             ProjectListManager.b(scId, projectMap);
         }
 
-        if (MapUtils.b(projectMap, "sketchware_ver") <= 0) {
-            projectMap.put("sketchware_ver", 61);
+        if (MapUtils.b(projectMap, "prostudio_ver") <= 0) {
+            projectMap.put("prostudio_ver", 61);
             ProjectListManager.b(scId, projectMap);
         }
 

@@ -84,11 +84,11 @@ jobs:
 
           PROJECT CONTEXT:
 
-          This repository is Sketchware Pro (proStudio), a Java/Kotlin Android application built with Gradle.
+          This repository is proStudio, a Java/Kotlin Android application built with Gradle.
           - AGP 9.x, Java 17, minSdk 26, targetSdk 28, compileSdk 37.
           - Build with the Gradle wrapper: ./gradlew assembleDebug (release builds may require extra secrets).
           - Follow the contribution rules and source layout documented in README.md and .coderabbit.yaml.
-          - Prefer changes scoped to the pro.sketchware package and respect the existing legacy packages (a.a, com.besome, mod.*).
+          - Prefer changes scoped to the pro.studio package and respect the existing legacy packages (a.a, com.besome, mod.*).
 
           SYSTEM INSTRUCTIONS:
 

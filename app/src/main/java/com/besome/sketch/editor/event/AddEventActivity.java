@@ -1,6 +1,6 @@
 package com.besome.sketch.editor.event;
 
-import pro.sketchware.R;
+import pro.studio.R;
 
 import android.animation.Animator;
 import android.content.Intent;
@@ -41,10 +41,10 @@ import a.a.a.EventListFragment;
 import a.a.a.ViewUtil;
 import dev.chrisbanes.insetter.Insetter;
 import mod.hilal.saif.events.EventsHandler;
-import pro.sketchware.databinding.FrLogicListCategoryIconItemBinding;
-import pro.sketchware.databinding.FrLogicListItemAddeventBinding;
-import pro.sketchware.databinding.FrLogicListPreviewWithEventItemBinding;
-import pro.sketchware.databinding.LogicPopupAddEventBinding;
+import pro.studio.databinding.FrLogicListCategoryIconItemBinding;
+import pro.studio.databinding.FrLogicListItemAddeventBinding;
+import pro.studio.databinding.FrLogicListPreviewWithEventItemBinding;
+import pro.studio.databinding.LogicPopupAddEventBinding;
 
 public class AddEventActivity extends BaseAppCompatActivity implements View.OnClickListener {
     private ArrayList<EventBean> addableDrawerViewEvents;

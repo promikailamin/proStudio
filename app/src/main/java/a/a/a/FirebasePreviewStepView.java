@@ -8,9 +8,9 @@ import com.besome.sketch.editor.manage.library.firebase.FirebaseActivity;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ManageLibraryFirebasePreviewBinding;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.studio.R;
+import pro.studio.databinding.ManageLibraryFirebasePreviewBinding;
+import pro.studio.utility.ProStudioUtil;
 
 public class FirebasePreviewStepView extends LinearLayout implements FirebaseStepView {
 
@@ -41,7 +41,7 @@ public class FirebasePreviewStepView extends LinearLayout implements FirebaseSte
                     firebaseLibraryBean.useYn = "Y";
                 }
             } else {
-                SketchwareUtil.toast(Helper.getResString(R.string.firebase_configure_firebase_first), Toast.LENGTH_LONG);
+                ProStudioUtil.toast(Helper.getResString(R.string.firebase_configure_firebase_first), Toast.LENGTH_LONG);
             }
         });
     }

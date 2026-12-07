@@ -24,8 +24,8 @@ import a.a.a.ToastUtil;
 import a.a.a.DataManagerProvider;
 import a.a.a.EventRegistry;
 import a.a.a.ViewUtil;
-import pro.sketchware.R;
-import pro.sketchware.databinding.EventGridItemBinding;
+import pro.studio.R;
+import pro.studio.databinding.EventGridItemBinding;
 
 public class ViewEvents extends LinearLayout {
     private final ArrayList<EventBean> events = new ArrayList<>();

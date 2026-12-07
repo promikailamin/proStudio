@@ -1,6 +1,6 @@
 package com.besome.sketch.editor;
 
-import static pro.sketchware.utility.SketchwareUtil.getDip;
+import static pro.studio.utility.ProStudioUtil.getDip;
 
 import android.content.Context;
 import android.content.Intent;
@@ -17,8 +17,8 @@ import java.util.ArrayList;
 import a.a.a.CollectionBlockView;
 import mod.hey.studios.util.Helper;
 import mod.hilal.saif.activities.tools.AppSettings;
-import pro.sketchware.R;
-import pro.sketchware.databinding.LogicEditorDrawerBinding;
+import pro.studio.R;
+import pro.studio.databinding.LogicEditorDrawerBinding;
 
 public class LogicEditorDrawer extends LinearLayout {
 

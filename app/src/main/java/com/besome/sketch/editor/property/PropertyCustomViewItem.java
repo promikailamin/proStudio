@@ -22,9 +22,9 @@ import a.a.a.PropertyValueChangeListener;
 import a.a.a.UiUtils;
 import a.a.a.ViewUtil;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.PropertyPopupSelectorSingleBinding;
-import pro.sketchware.databinding.PropertySelectorItemBinding;
+import pro.studio.R;
+import pro.studio.databinding.PropertyPopupSelectorSingleBinding;
+import pro.studio.databinding.PropertySelectorItemBinding;
 
 @SuppressLint("ViewConstructor")
 public class PropertyCustomViewItem extends RelativeLayout implements View.OnClickListener {

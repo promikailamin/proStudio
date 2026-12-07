@@ -17,7 +17,7 @@ import java.util.ArrayList;
 import a.a.a.PropertyTargetChangeListener;
 import a.a.a.ViewUtil;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
+import pro.studio.R;
 
 public class ViewProperties extends RelativeLayout implements AdapterView.OnItemSelectedListener {
 

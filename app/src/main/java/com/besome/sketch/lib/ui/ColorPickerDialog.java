@@ -39,18 +39,18 @@ import a.a.a.BlockPropertyConstants;
 import a.a.a.wq;
 import a.a.a.ProjectFilePaths;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.activities.resourceseditor.components.models.ColorModel;
-import pro.sketchware.activities.resourceseditor.components.utils.ColorsEditorManager;
-import pro.sketchware.databinding.ColorPickerBinding;
-import pro.sketchware.databinding.ColorPickerCustomAttrBinding;
-import pro.sketchware.databinding.ColorPickerSimpleHexBinding;
-import pro.sketchware.databinding.ItemAttrBinding;
-import pro.sketchware.lib.validator.ColorInputValidator;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.GsonUtils;
-import pro.sketchware.utility.PropertiesUtil;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.studio.R;
+import pro.studio.activities.resourceseditor.components.models.ColorModel;
+import pro.studio.activities.resourceseditor.components.utils.ColorsEditorManager;
+import pro.studio.databinding.ColorPickerBinding;
+import pro.studio.databinding.ColorPickerCustomAttrBinding;
+import pro.studio.databinding.ColorPickerSimpleHexBinding;
+import pro.studio.databinding.ItemAttrBinding;
+import pro.studio.lib.validator.ColorInputValidator;
+import pro.studio.utility.FileUtil;
+import pro.studio.utility.GsonUtils;
+import pro.studio.utility.PropertiesUtil;
+import pro.studio.utility.ProStudioUtil;
 
 public class ColorPickerDialog extends PopupWindow {
 
@@ -281,7 +281,7 @@ public class ColorPickerDialog extends PopupWindow {
                     return;
                 }
                 if (sc_id != null && finalJ == 2 && !material3LibraryManager.isMaterial3Enabled()) {
-                    SketchwareUtil.toastError(Helper.getResString(R.string.color_picker_enable_material3_first));
+                    ProStudioUtil.toastError(Helper.getResString(R.string.color_picker_enable_material3_first));
                     return;
                 }
                 if (sc_id != null && finalJ == 1) {
@@ -410,7 +410,7 @@ public class ColorPickerDialog extends PopupWindow {
                 String attributeName = ((TextView) dialogBinding.getRoot().findViewById(R.id.tvAttrName)).getText().toString();
 
                 if (isAttrExist(attributeName)) {
-                    SketchwareUtil.toastError(Helper.getResString(R.string.attr_already_exist));
+                    ProStudioUtil.toastError(Helper.getResString(R.string.attr_already_exist));
                     return;
                 }
 
@@ -425,7 +425,7 @@ public class ColorPickerDialog extends PopupWindow {
                 binding.colorList.smoothScrollToPosition(attributes.size());
                 dialog.dismiss();
             } else {
-                SketchwareUtil.toastError(Helper.getResString(R.string.unknown_attr));
+                ProStudioUtil.toastError(Helper.getResString(R.string.unknown_attr));
             }
         });
     }

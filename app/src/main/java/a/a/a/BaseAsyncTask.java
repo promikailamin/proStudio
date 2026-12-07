@@ -5,7 +5,7 @@ import android.content.Context;
 import android.os.AsyncTask;
 import android.util.Log;
 
-import pro.sketchware.R;
+import pro.studio.R;
 
 @SuppressLint("StaticFieldLeak")
 public abstract class BaseAsyncTask extends AsyncTask<Void, String, String> {

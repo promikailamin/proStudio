@@ -6,8 +6,8 @@ import android.widget.LinearLayout;
 import com.besome.sketch.beans.ProjectLibraryBean;
 import com.besome.sketch.editor.manage.library.firebase.FirebaseActivity;
 
-import pro.sketchware.R;
-import pro.sketchware.databinding.ManageLibraryFirebaseProjectSettingsBinding;
+import pro.studio.R;
+import pro.studio.databinding.ManageLibraryFirebaseProjectSettingsBinding;
 
 public class FirebaseProjectSettingsView extends LinearLayout implements FirebaseStepView {
 
@@ -43,7 +43,7 @@ public class FirebaseProjectSettingsView extends LinearLayout implements Firebas
 
     @Override
     public String getDocUrl() {
-        return "https://docs.sketchware.io/docs/firebase-project-settings.html";
+        return "https://docs.prostudio.io/docs/firebase-project-settings.html";
     }
 
     @Override

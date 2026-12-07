@@ -41,12 +41,12 @@ import a.a.a.UiUtils;
 import mod.hey.studios.build.BuildSettings;
 import mod.hey.studios.project.ProjectSettings;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.ManageLocallibrariesBinding;
-import pro.sketchware.databinding.ViewItemLocalLibBinding;
-import pro.sketchware.databinding.ViewItemLocalLibSearchBinding;
-import pro.sketchware.utility.AnalyticsHelper;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.studio.R;
+import pro.studio.databinding.ManageLocallibrariesBinding;
+import pro.studio.databinding.ViewItemLocalLibBinding;
+import pro.studio.databinding.ViewItemLocalLibSearchBinding;
+import pro.studio.utility.AnalyticsHelper;
+import pro.studio.utility.ProStudioUtil;
 
 public class ManageLocalLibraryActivity extends BaseAppCompatActivity {
     private final LibraryAdapter adapter = new LibraryAdapter();
@@ -176,7 +176,7 @@ public class ManageLocalLibraryActivity extends BaseAppCompatActivity {
                     runOnUiThread(() -> {
                         if (isFinishing() || isDestroyed()) return;
                         h();
-                        SketchwareUtil.toast(Helper.getResString(R.string.common_word_deleted_successfully));
+                        ProStudioUtil.toast(Helper.getResString(R.string.common_word_deleted_successfully));
                         adapter.isSelectionModeEnabled = false;
                         adapter.notifyDataSetChanged();
                         collapseContextualToolbar();

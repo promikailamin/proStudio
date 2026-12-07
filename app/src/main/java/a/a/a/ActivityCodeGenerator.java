@@ -28,7 +28,7 @@ import mod.hilal.saif.android_manifest.AndroidManifestInjector;
 import mod.hilal.saif.blocks.CommandBlock;
 import mod.hilal.saif.events.LogicHandler;
 import mod.pranav.viewbinding.ViewBindingBuilder;
-import pro.sketchware.control.logic.PermissionManager;
+import pro.studio.control.logic.PermissionManager;
 
 public class ActivityCodeGenerator {
 
@@ -519,7 +519,7 @@ public class ActivityCodeGenerator {
 
         if (applyWindowInsets && !isFragment) {
             sb.append(EOL);
-            sb.append("SketchwareUtil.applyEdgeToEdgeInsets(this, ")
+            sb.append("ProStudioUtil.applyEdgeToEdgeInsets(this, ")
                     .append(hasDrawer)
                     .append(", ")
                     .append(hasBottomNavigation)

@@ -34,10 +34,10 @@ import a.a.a.ImageCollectionManager;
 import a.a.a.BaseFragment;
 import a.a.a.wq;
 
-import pro.sketchware.R;
-import pro.sketchware.databinding.FrManageImageListBinding;
-import pro.sketchware.databinding.ManageImageListItemBinding;
-import pro.sketchware.utility.SvgUtils;
+import pro.studio.R;
+import pro.studio.databinding.FrManageImageListBinding;
+import pro.studio.databinding.ManageImageListItemBinding;
+import pro.studio.utility.SvgUtils;
 
 public class CollectionImagesFragment extends BaseFragment implements View.OnClickListener {
 

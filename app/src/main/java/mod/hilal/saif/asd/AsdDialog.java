@@ -17,10 +17,10 @@ import a.a.a.Ss;
 import io.github.rosemoe.sora.widget.component.EditorAutoCompletion;
 import mod.hey.studios.code.SrcCodeEditor;
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.databinding.CodeEditorHsAsdBinding;
-import pro.sketchware.utility.EditorUtils;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.studio.R;
+import pro.studio.databinding.CodeEditorHsAsdBinding;
+import pro.studio.utility.EditorUtils;
+import pro.studio.utility.ProStudioUtil;
 
 public class AsdDialog extends Dialog implements DialogInterface.OnDismissListener {
     private SharedPreferences pref;
@@ -83,7 +83,7 @@ public class AsdDialog extends Dialog implements DialogInterface.OnDismissListen
                     code = ComponentCodeGenerator.j(code, true);
                 } catch (Exception e) {
                     failed = true;
-                    SketchwareUtil.toastError(Helper.getResString(R.string.asd_incorrectly_nested_parentheses));
+                    ProStudioUtil.toastError(Helper.getResString(R.string.asd_incorrectly_nested_parentheses));
                 }
                 if (!failed) {
                     binding.editor.setText(code);

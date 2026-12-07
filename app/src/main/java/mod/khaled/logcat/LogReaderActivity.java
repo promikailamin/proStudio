@@ -1,6 +1,6 @@
 package mod.khaled.logcat;
 
-import static pro.sketchware.utility.FileUtil.createNewFileIfNotPresent;
+import static pro.studio.utility.FileUtil.createNewFileIfNotPresent;
 
 import android.content.BroadcastReceiver;
 import android.content.ClipData;
@@ -30,17 +30,17 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import mod.hey.studios.util.Helper;
-import pro.sketchware.R;
-import pro.sketchware.core.debug.RemoteDebugManager;
-import pro.sketchware.core.debug.RemoteDebugSettings;
-import pro.sketchware.core.debug.RemoteLogBuffer;
+import pro.studio.R;
+import pro.studio.core.debug.RemoteDebugManager;
+import pro.studio.core.debug.RemoteDebugSettings;
+import pro.studio.core.debug.RemoteLogBuffer;
 import android.os.Environment;
-import pro.sketchware.databinding.ActivityLogcatreaderBinding;
-import pro.sketchware.databinding.DialogLogcatFilterBinding;
-import pro.sketchware.databinding.ViewLogcatItemBinding;
-import pro.sketchware.lib.base.BaseTextWatcher;
-import pro.sketchware.utility.FileUtil;
-import pro.sketchware.utility.SketchwareUtil;
+import pro.studio.databinding.ActivityLogcatreaderBinding;
+import pro.studio.databinding.DialogLogcatFilterBinding;
+import pro.studio.databinding.ViewLogcatItemBinding;
+import pro.studio.lib.base.BaseTextWatcher;
+import pro.studio.utility.FileUtil;
+import pro.studio.utility.ProStudioUtil;
 
 public class LogReaderActivity extends BaseAppCompatActivity {
     public static final String EXTRA_REMOTE = "remote_logcat";
@@ -54,7 +54,7 @@ public class LogReaderActivity extends BaseAppCompatActivity {
     private final Pattern logPattern = Pattern.compile("^(.*\\d) ([VAFDEIW]) (.*): (.*)");
     private final ArrayList<HashMap<String, Object>> mainList = new ArrayList<>();
     private String pkgFilter = "";
-    private String packageName = "pro.sketchware";
+    private String packageName = "pro.studio";
     private boolean autoScroll = true;
     private ArrayList<String> pkgFilterList = new ArrayList<>();
 
@@ -83,7 +83,7 @@ public class LogReaderActivity extends BaseAppCompatActivity {
         binding.topAppBar.getMenu().findItem(R.id.action_auto_scroll).setChecked(autoScroll);
 
         if (!remoteMode) {
-            IntentFilter intentFilter = new IntentFilter("pro.sketchware.ACTION_NEW_DEBUG_LOG");
+            IntentFilter intentFilter = new IntentFilter("pro.studio.ACTION_NEW_DEBUG_LOG");
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
                 registerReceiver(logger, intentFilter, Context.RECEIVER_EXPORTED);
             } else {
@@ -109,14 +109,14 @@ public class LogReaderActivity extends BaseAppCompatActivity {
                 exportLogcat(mainList);
             } else if (id == R.id.action_remote_capture && remoteMode) {
                 if (remoteManager.isBusy()) {
-                    SketchwareUtil.toast(getString(R.string.remote_debug_busy));
+                    ProStudioUtil.toast(getString(R.string.remote_debug_busy));
                 } else if (remoteManager.isLogging()) {
                     remoteManager.stopLogs();
                 } else {
                     try {
                         remoteManager.readLogs(new RemoteDebugSettings(this).getTarget(), packageName);
                     } catch (IllegalArgumentException missingDevice) {
-                        SketchwareUtil.toast(getString(R.string.remote_debug_select_device));
+                        ProStudioUtil.toast(getString(R.string.remote_debug_select_device));
                     }
                 }
             }
@@ -192,12 +192,12 @@ public class LogReaderActivity extends BaseAppCompatActivity {
 
     private void exportLogcat(ArrayList<HashMap<String, Object>> logs) {
         if (logs.isEmpty()) {
-            SketchwareUtil.toastError(Helper.getResString(R.string.log_reader_nothing_to_export));
+            ProStudioUtil.toastError(Helper.getResString(R.string.log_reader_nothing_to_export));
             return;
         }
         try {
             String fileName = Calendar.getInstance(Locale.ENGLISH).getTimeInMillis() + ".txt";
-            String filePath = Environment.getExternalStorageDirectory() + "/.sketchware/logcat/" + packageName + "/" + fileName;
+            String filePath = Environment.getExternalStorageDirectory() + "/.prostudio/logcat/" + packageName + "/" + fileName;
             String stars = "*".repeat(95);
             String blank = " ".repeat(87);
             createNewFileIfNotPresent(filePath);
@@ -230,9 +230,9 @@ public class LogReaderActivity extends BaseAppCompatActivity {
 
             }
             FileUtil.writeFile(filePath, contentBuilder.toString());
-            SketchwareUtil.toast(Helper.getResString(R.string.log_reader_logcat_exported_successfully, filePath));
+            ProStudioUtil.toast(Helper.getResString(R.string.log_reader_logcat_exported_successfully, filePath));
         } catch (Exception ex) {
-            SketchwareUtil.toastError(Helper.getResString(R.string.log_reader_something_went_wrong));
+            ProStudioUtil.toastError(Helper.getResString(R.string.log_reader_something_went_wrong));
         }
     }
 
@@ -385,7 +385,7 @@ public class LogReaderActivity extends BaseAppCompatActivity {
                 binding.dateHeader.setVisibility(View.GONE);
             }
             binding.getRoot().setOnLongClickListener(v -> {
-                SketchwareUtil.toast(Helper.getResString(R.string.log_reader_copied_to_clipboard));
+                ProStudioUtil.toast(Helper.getResString(R.string.log_reader_copied_to_clipboard));
                 ((ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE)).setPrimaryClip(ClipData.newPlainText("clipboard", safeGet(item, "logRaw")));
                 return true;
             });

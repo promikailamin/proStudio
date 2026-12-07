@@ -15,8 +15,8 @@ import android.view.WindowManager;
 
 import com.google.android.material.progressindicator.CircularProgressIndicator;
 
-import pro.sketchware.R;
-import pro.sketchware.databinding.WindowProgressBinding;
+import pro.studio.R;
+import pro.studio.databinding.WindowProgressBinding;
 
 public class FloatingProgressWindow {
 
@@ -37,7 +37,7 @@ public class FloatingProgressWindow {
             if (!Settings.canDrawOverlays(context)) return;
             if (binding == null) {
                 windowManager = (WindowManager) context.getSystemService(Context.WINDOW_SERVICE);
-                Context themedContext = new ContextThemeWrapper(context, R.style.Theme_SketchwarePro);
+                Context themedContext = new ContextThemeWrapper(context, R.style.Theme_ProStudio);
                 binding = WindowProgressBinding.inflate(LayoutInflater.from(themedContext));
 
                 CircularProgressIndicator progress = binding.progress;

@@ -20,9 +20,9 @@ import com.besome.sketch.editor.manage.view.PresetSettingActivity;
 import java.util.ArrayList;
 import java.util.Iterator;
 
-import pro.sketchware.R;
-import pro.sketchware.databinding.FrManageViewListBinding;
-import pro.sketchware.databinding.ManageViewCustomListItemBinding;
+import pro.studio.R;
+import pro.studio.databinding.FrManageViewListBinding;
+import pro.studio.databinding.ManageViewCustomListItemBinding;
 
 public class CustomViewListFragment extends BaseFragment {
 
